@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Python 入門">
+<meta name="theme-color" content="#0b0f17">
+<title>Python 從零開始</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="plat-m">
+<header class="top">
+  <div class="seg">
+    <button id="tabM" class="segbtn active-m" data-plat="m">📱 手機版</button>
+    <button id="tabD" class="segbtn" data-plat="d">💻 電腦版</button>
+  </div>
+  <div class="subbar">
+    <div class="brand">🐍 Python 從零開始 <span class="ver">v1.0</span></div>
+    <div class="pyst" id="pyStatus"><span class="dot"></span><span id="pyText">執行器待命</span></div>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<nav class="bottom">
+  <button data-nav="home" class="nav on"><span>🏠</span>總覽</button>
+  <button data-nav="lessons" class="nav"><span>📚</span>課程</button>
+  <button data-nav="symbols" class="nav"><span>🔣</span>符號</button>
+  <button data-nav="play" class="nav"><span>✏️</span>練習</button>
+  <button data-nav="errors" class="nav"><span>🚨</span>錯誤</button>
+</nav>
+
+<script src="lessons.js"></script>
+<script src="checker.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
