@@ -132,7 +132,7 @@ _r`);
 async function runCheck(src, out) {
   out.className = "out show";
   if (!src.trim()) { out.innerHTML = `<span class="dim">沒有程式碼可以檢查。請先貼上或輸入程式。</span>`; return; }
-  out.innerHTML = `<span class="dim">🩺 檢查中…（第一次需要下載 Python 執行器）</span>`;
+  out.innerHTML = `<span class="dim">檢查中…（第一次需要下載 Python 執行器）</span>`;
   const issues = checkCode(src);
   if (typeof logAct === "function") { logAct("c"); issues.forEach(i => logWeak(i.msg)); }
   const py = await pySyntaxCheck(src);
@@ -141,11 +141,11 @@ async function runCheck(src, out) {
   if (py && !py.failed) bad.add(py.ln);
   let h = "";
   const errs = issues.filter(i => i.lvl === "err").length, warns = issues.length - errs;
-  if (!issues.length && !py) h += `<div class="chk ok">✅ 沒有發現常見錯誤，Python 也確認語法正確。<br><span class="dim">提醒：檢查器只能抓「寫法」錯誤。程式「算錯」或「邏輯不對」要靠執行看結果。</span></div>`;
+  if (!issues.length && !py) h += `<div class="chk ok">沒有發現常見錯誤，Python 也確認語法正確。<br><span class="dim">提醒：檢查器只能抓「寫法」錯誤。程式「算錯」或「邏輯不對」要靠執行看結果。</span></div>`;
   else h += `<div class="chk sum">發現 <b style="color:#ff8fa3">${errs + (py && !py.failed && !issues.some(i => i.ln === py.ln) ? 1 : 0)}</b> 個錯誤、<b style="color:#ffd479">${warns}</b> 個提醒</div>`;
-  if (py && !py.failed) h += `<div class="chk err"><b>🐍 Python 官方語法檢查：第 ${py.ln} 行</b><div class="mono" style="font-size:14px;color:#ff8fa3">${esc(py.text)}</div><div>🈶 ${translateError(py.text)}</div></div>`;
-  if (py && py.failed) h += `<div class="chk warn">⚠️ Python 執行器載入失敗，只做了基本檢查。</div>`;
-  issues.forEach(i => h += `<div class="chk ${i.lvl}"><b>${i.lvl === "err" ? "❌ 錯誤" : "⚠️ 提醒"}：第 ${i.ln} 行</b><div class="mono src">${esc(lines[i.ln - 1] || "")}</div><div>${i.msg}</div><div class="fix">🔧 ${i.fix}</div></div>`);
-  h += `<details style="margin-top:10px"><summary>📄 看加上行號的程式碼</summary><div class="mono" style="font-size:14px;white-space:pre;overflow-x:auto">${lines.map((l, i) => `<span style="${bad.has(i + 1) ? "background:#4a1520;" : ""}display:block"><span class="dim">${String(i + 1).padStart(3)} │ </span>${esc(l)}</span>`).join("")}</div></details>`;
+  if (py && !py.failed) h += `<div class="chk err"><b>Python 官方語法檢查：第 ${py.ln} 行</b><div class="mono" style="font-size:14px;color:#ff8fa3">${esc(py.text)}</div><div>${translateError(py.text)}</div></div>`;
+  if (py && py.failed) h += `<div class="chk warn">Python 執行器載入失敗，只做了基本檢查。</div>`;
+  issues.forEach(i => h += `<div class="chk ${i.lvl}"><b>${i.lvl === "err" ? "錯誤" : "提醒"}：第 ${i.ln} 行</b><div class="mono src">${esc(lines[i.ln - 1] || "")}</div><div>${i.msg}</div><div class="fix">${i.fix}</div></div>`);
+  h += `<details style="margin-top:10px"><summary>看加上行號的程式碼</summary><div class="mono" style="font-size:14px;white-space:pre;overflow-x:auto">${lines.map((l, i) => `<span style="${bad.has(i + 1) ? "background:#4a1520;" : ""}display:block"><span class="dim">${String(i + 1).padStart(3)} │ </span>${esc(l)}</span>`).join("")}</div></details>`;
   out.innerHTML = h;
 }

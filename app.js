@@ -71,9 +71,9 @@ function homePage() {
   const ni = next === -1 ? n - 1 : next;
   const t = state.log[today()] || {};
   const tasks = [
-    [t.l > 0, "完成一課", `上完一課並按「✅ 我學會了」（下一課：第 ${ni} 課）`, `lesson-${ni}`],
-    [t.r > 0, "執行一次程式", "在課程或練習區按「▶ 執行」跑任何一段程式", "play"],
-    [t.c > 0, "健檢一次程式碼", "在練習區按「🩺 幫我檢查」，看看自己哪裡寫錯", "play"]];
+    [t.l > 0, "完成一課", `上完一課並按「我學會了」（下一課：第 ${ni} 課）`, `lesson-${ni}`],
+    [t.r > 0, "執行一次程式", "在課程或練習區按「執行」跑任何一段程式", "play"],
+    [t.c > 0, "健檢一次程式碼", "在練習區按「幫我檢查」，看看自己哪裡寫錯", "play"]];
   const okN = tasks.filter(x => x[0]).length;
   // 7 天
   const days = [...Array(7)].map((_, i) => { const dt = new Date(); dt.setDate(dt.getDate() - 6 + i); return dt; });
@@ -90,8 +90,8 @@ function homePage() {
     ${tasks.map(([ok, tt, ts, h]) => `<button class="task ${ok ? "ok" : ""}" onclick="go('${h}')"><div class="ck">${ok ? "✓" : ""}</div><div><div class="tt">${tt}</div><div class="ts">${ts}</div></div></button>`).join("")}
   </div>
   <div class="card cont">
-    <div class="ct">繼續上課：${LESSONS[ni].emoji} 第 ${ni} 課　${LESSONS[ni].title}</div>
-    <div class="cs">已完成 ${d} / ${n} 課　·　${state.plat === "m" ? "📱 手機版" : "💻 電腦版"}（最上方可切換）</div>
+    <div class="ct">繼續上課：第 ${ni} 課　${LESSONS[ni].title}</div>
+    <div class="cs">已完成 ${d} / ${n} 課　·　${state.plat === "m" ? "手機版" : "電腦版"}（最上方可切換）</div>
     <div class="bar"><div style="width:${Math.round(d / n * 100)}%"></div></div>
     <button class="btn" onclick="go('lesson-${ni}')">繼續上課</button>
   </div>
@@ -100,7 +100,7 @@ function homePage() {
     ${weak ? `<div style="font-weight:800;font-size:22px;margin-top:6px">${weak[0]}</div>
       <div class="label" style="font-size:16px">累計出現 ${weak[1]} 次</div>
       <div class="weak"><button class="btn gray" style="flex:0 0 42%" onclick="go('play')">去練習</button><button class="btn" onclick="go('errors')">看錯誤字典</button></div>`
-    : `<div class="label" style="font-size:16px">還沒有資料。在練習區用「🩺 幫我檢查」或執行程式出錯後，這裡會統計你最常犯的錯。</div>`}
+    : `<div class="label" style="font-size:16px">還沒有資料。在練習區用「幫我檢查」或執行程式出錯後，這裡會統計你最常犯的錯。</div>`}
   </div>
   <div class="card">
     <h2>這 7 天的學習報告<small>${md(days[0])}～${md(days[6])}・有練習 ${active} 天</small></h2>
@@ -114,27 +114,27 @@ function homePage() {
     <p class="label" style="margin-bottom:0">紀錄只存在這台裝置的瀏覽器裡。</p>
   </div>
   <div class="card">
-    <h2>📖 怎麼使用這個網站</h2>
-    <div class="step"><div class="n">1</div><div>最上方選 <b>📱 手機版</b> 或 <b>💻 電腦版</b>。兩個版本的課程內容一樣，差別在「怎麼打字、按哪裡」的說明。</div></div>
-    <div class="step"><div class="n">2</div><div>點下方 <b>📚 課程</b>，從第 0 課開始照順序上。</div></div>
-    <div class="step"><div class="n">3</div><div>看到藍色框框的程式碼，按 <b>▶ 執行</b> 就能看到結果。按 <b>✏️ 改改看</b> 會把程式碼搬到練習區讓你自己修改。</div></div>
-    <div class="step"><div class="n">4</div><div>看不懂符號就點下方 <b>🔣 符號</b>；程式出現紅字錯誤就點 <b>🚨 錯誤</b> 查中文解釋。</div></div>
-    <div class="step"><div class="n">5</div><div>自己寫的程式或從別處複製的程式碼，貼到 <b>✏️ 練習</b> 頁按 <b>🩺 幫我檢查</b>，會逐行告訴你哪裡錯、怎麼改。</div></div>
-    <div class="step"><div class="n">6</div><div>每課最後按 <b>✅ 我學會了</b>，進度就會記錄下來。</div></div>
-    <div class="note warn"><b class="h">⚠️ 第一次按「▶ 執行」要等一下</b>網站要先下載 Python 執行器（約十幾 MB），右上角會顯示「載入中」，變成綠燈「可以執行」就好了。建議第一次在 Wi-Fi 下使用。之後瀏覽器通常會快取，比較快。</div>
+    <h2>怎麼使用這個網站</h2>
+    <div class="step"><div class="n">1</div><div>最上方選 <b>手機版</b> 或 <b>電腦版</b>。兩個版本的課程內容一樣，差別在「怎麼打字、按哪裡」的說明。</div></div>
+    <div class="step"><div class="n">2</div><div>點下方 <b>課程</b>，從第 0 課開始照順序上。</div></div>
+    <div class="step"><div class="n">3</div><div>看到藍色框框的程式碼，按 <b>執行</b> 就能看到結果。按 <b>改改看</b> 會把程式碼搬到練習區讓你自己修改。</div></div>
+    <div class="step"><div class="n">4</div><div>看不懂符號就點下方 <b>符號</b>；程式出現紅字錯誤就點 <b>錯誤</b> 查中文解釋。</div></div>
+    <div class="step"><div class="n">5</div><div>自己寫的程式或從別處複製的程式碼，貼到 <b>練習</b> 頁按 <b>幫我檢查</b>，會逐行告訴你哪裡錯、怎麼改。</div></div>
+    <div class="step"><div class="n">6</div><div>每課最後按 <b>我學會了</b>，進度就會記錄下來。</div></div>
+    <div class="note warn"><b class="h">第一次按「執行」要等一下</b>網站要先下載 Python 執行器（約十幾 MB），右上角會顯示「載入中」，變成綠燈「可以執行」就好了。建議第一次在 Wi-Fi 下使用。之後瀏覽器通常會快取，比較快。</div>
   </div>
-  <button class="btn gray" style="margin:0 0 14px" onclick="document.getElementById('res').scrollIntoView({behavior:'smooth'})">📎 看推薦學習資源（Python Tutor、pygame…）</button>
+  <button class="btn gray" style="margin:0 0 14px" onclick="document.getElementById('res').scrollIntoView({behavior:'smooth'})">看推薦學習資源（Python Tutor、pygame…）</button>
   <div class="card only-m">
-    <h2>📲 把這個網站放到 iPhone 主畫面</h2>
+    <h2>把這個網站放到 iPhone 主畫面</h2>
     <p>這樣以後點圖示就能打開，像 App 一樣。</p>
     <div class="step"><div class="n">1</div><div>用 <b>Safari</b> 打開這個網頁（其他瀏覽器步驟不同）。</div></div>
-    <div class="step"><div class="n">2</div><div>點畫面最下方中間的 <b>分享按鈕</b>（一個方框，上面有向上的箭頭 <span class="key">⬆︎</span>）。如果看不到工具列，先往上滑一下網頁讓它出現。</div></div>
+    <div class="step"><div class="n">2</div><div>點畫面最下方中間的 <b>分享按鈕</b>（一個方框，上面有向上的箭頭 <span class="key"></span>）。如果看不到工具列，先往上滑一下網頁讓它出現。</div></div>
     <div class="step"><div class="n">3</div><div>在跳出來的選單往下滑，點 <b>「加入主畫面」</b>。</div></div>
     <div class="step"><div class="n">4</div><div>右上角點 <b>「新增」</b>。回到主畫面就會看到圖示。</div></div>
-    <div class="note guess"><b class="h">💭 推論（未逐一驗證）</b>不同 iOS 版本的分享按鈕位置可能略有不同（例如在網址列右邊的「⋯」裡）。找不到的話截圖給 Claude 看。</div>
+    <div class="note guess"><b class="h">推論（未逐一驗證）</b>不同 iOS 版本的分享按鈕位置可能略有不同（例如在網址列右邊的「⋯」裡）。找不到的話截圖給 Claude 看。</div>
   </div>
   <div class="card only-d">
-    <h2>🔖 把這個網站加入書籤</h2>
+    <h2>把這個網站加入書籤</h2>
     <div class="step"><div class="n">1</div><div>在這個網頁上，同時按鍵盤 <span class="key">Ctrl</span> + <span class="key">D</span>。</div></div>
     <div class="step"><div class="n">2</div><div>跳出小視窗後按 <b>「完成」</b>。之後在瀏覽器書籤列就找得到。</div></div>
   </div>
@@ -142,24 +142,24 @@ function homePage() {
 }
 
 function resourcesCard() {
-  return `<div class="card" id="res"><h2>📎 推薦學習資源</h2>
+  return `<div class="card" id="res"><h2>推薦學習資源</h2>
   <p class="label" style="margin-top:0">以下網站都在 2026-12-12 上網查證過。點連結會開新分頁。</p>
   ${RESOURCES.map(g => `<h3>${g.cat}</h3>` + g.items.map(r => `
     <div style="background:var(--card2);border-radius:12px;padding:12px;margin:8px 0">
       <div style="font-weight:800">${r.n} ${r.tag ? `<span class="ptag d">${r.tag}</span>` : ""}</div>
-      <div class="label">🌐 ${r.lang}</div>
+      <div class="label">${r.lang}</div>
       <div style="font-size:15px;margin:4px 0">${r.d}</div>
       <a href="${r.u}" target="_blank" rel="noopener" style="color:#8fc1ff;word-break:break-all;font-size:14px">${r.u}</a>
     </div>`).join("")).join("")}
-  <div class="note guess" style="margin-bottom:0"><b class="h">💭 建議順序（推論）</b>本站 19 課 → 不懂的地方用 Python Tutor 看 → Program Arcade Games 開始做有畫面的遊戲 → 有興趣再上 CS50P / CS50G。</div></div>`;
+  <div class="note guess" style="margin-bottom:0"><b class="h">建議順序（推論）</b>本站 19 課 → 不懂的地方用 Python Tutor 看 → Program Arcade Games 開始做有畫面的遊戲 → 有興趣再上 CS50P / CS50G。</div></div>`;
 }
 
 /* ---------- 頁面：課程列表 ---------- */
 function lessonList() {
-  return `<h2 style="margin:4px 4px 12px">📚 全部課程</h2>` + LESSONS.map((l, i) => `
+  return `<h2 style="margin:4px 4px 12px">全部課程</h2>` + LESSONS.map((l, i) => `
     <button class="litem ${state.done.includes(i) ? "done" : ""}" onclick="go('lesson-${i}')">
       <div class="num">${state.done.includes(i) ? "✓" : i}</div>
-      <div><div class="t">${l.emoji} ${l.title}</div><div class="s">${l.goal}</div></div>
+      <div><div class="t">${l.title}</div><div class="s">${l.goal}</div></div>
       <div class="arr">›</div>
     </button>`).join("");
 }
@@ -170,11 +170,11 @@ function lessonPage(i) {
   const done = state.done.includes(i);
   return `<div class="lesson">
     <div class="label">第 ${i} 課（共 ${LESSONS.length} 課：第 0～${LESSONS.length - 1} 課）</div>
-    <h1>${l.emoji} ${l.title}</h1>
-    <div class="goal">🎯 這課目標：${l.goal}</div>
+    <h1>${l.title}</h1>
+    <div class="goal">這課目標：${l.goal}</div>
     ${l.body}
     <div class="card" style="margin-top:20px">
-      <button class="btn ${done ? "gray" : "green"}" onclick="toggleDone(${i})">${done ? "↩︎ 取消完成標記" : "✅ 我學會了，標記完成"}</button>
+      <button class="btn ${done ? "gray" : "green"}" onclick="toggleDone(${i})">${done ? "取消完成標記" : "我學會了，標記完成"}</button>
       <div class="navrow">
         ${i > 0 ? `<button class="btn gray" onclick="go('lesson-${i - 1}')">‹ 上一課</button>` : ""}
         ${i < LESSONS.length - 1 ? `<button class="btn" onclick="go('lesson-${i + 1}')">下一課 ›</button>` : ""}
@@ -190,9 +190,9 @@ function toggleDone(i) {
 
 /* ---------- 頁面：符號字典 ---------- */
 function symbolsPage() {
-  return `<h2 style="margin:4px">🔣 符號與英文單字字典</h2>
+  return `<h2 style="margin:4px">符號與英文單字字典</h2>
   <p class="label" style="margin:4px 4px 10px">程式裡每個符號、英文字的意思。可以搜尋，例如輸入「冒號」或「print」。</p>
-  <input class="search" id="symq" placeholder="🔍 搜尋符號或中文…" autocapitalize="off" autocorrect="off">
+  <input class="search" id="symq" placeholder="搜尋符號或中文…" autocapitalize="off" autocorrect="off">
   <div id="symlist">${symItems("")}</div>`;
 }
 function symItems(q) {
@@ -201,20 +201,20 @@ function symItems(q) {
     <div class="card sym"><div class="s">${esc(s.s)}</div><div class="d">
       <b>${s.name}</b>${s.desc}
       ${s.ex ? `<div class="ex2">例：<span class="k">${esc(s.ex)}</span></div>` : ""}
-      ${s.kbm ? `<div class="ex2 only-m">📱 iPhone 怎麼打：${s.kbm}</div>` : ""}
-      ${s.kbd ? `<div class="ex2 only-d">💻 電腦怎麼打：${s.kbd}</div>` : ""}
+      ${s.kbm ? `<div class="ex2 only-m">iPhone 怎麼打：${s.kbm}</div>` : ""}
+      ${s.kbd ? `<div class="ex2 only-d">電腦怎麼打：${s.kbd}</div>` : ""}
     </div></div>`).join("") || `<p class="label">找不到，換個關鍵字試試。</p>`;
 }
 function bindSymSearch() { const q = $("#symq"); q.oninput = () => $("#symlist").innerHTML = symItems(q.value); }
 
 /* ---------- 頁面：錯誤字典 ---------- */
 function errorsPage() {
-  return `<h2 style="margin:4px">🚨 錯誤訊息中文字典</h2>
+  return `<h2 style="margin:4px">錯誤訊息中文字典</h2>
   <div class="card"><p style="margin:0">程式出錯時，Python 會印出一段紅色英文。<b>先看最後一行</b>，冒號前面是「錯誤種類」，冒號後面是「原因」。下面依種類解釋。</p></div>
-  <div class="card"><h2>🔝 新手最常犯的錯（網路整理）</h2>
-  ${MISTAKES.map((m, i) => `<details><summary>${i + 1}. ${m.t}</summary><p>${m.d}</p>${m.bad ? `<div class="label">❌ 錯誤寫法</div><div class="runbox"><pre>${esc(m.bad)}</pre></div>` : ""}${m.good ? `<div class="label">✅ 正確寫法</div><div class="runbox"><pre>${esc(m.good)}</pre></div>` : ""}<div class="label">來源：${m.src.map(u => `<a href="${u}" target="_blank" rel="noopener" style="color:#8fc1ff;word-break:break-all">${u.replace(/^https?:\/\//, "").split("/")[0]}</a>`).join("、")}</div></details>`).join("")}
-  <p class="label" style="margin-bottom:0">有程式碼想確認？到 ✏️ 練習 頁貼上，按 🩺 幫我檢查。</p></div>
-  <h2 style="margin:16px 4px 8px">📖 錯誤訊息逐一解釋</h2>
+  <div class="card"><h2>新手最常犯的錯（網路整理）</h2>
+  ${MISTAKES.map((m, i) => `<details><summary>${i + 1}. ${m.t}</summary><p>${m.d}</p>${m.bad ? `<div class="label">錯誤寫法</div><div class="runbox"><pre>${esc(m.bad)}</pre></div>` : ""}${m.good ? `<div class="label">正確寫法</div><div class="runbox"><pre>${esc(m.good)}</pre></div>` : ""}<div class="label">來源：${m.src.map(u => `<a href="${u}" target="_blank" rel="noopener" style="color:#8fc1ff;word-break:break-all">${u.replace(/^https?:\/\//, "").split("/")[0]}</a>`).join("、")}</div></details>`).join("")}
+  <p class="label" style="margin-bottom:0">有程式碼想確認？到 練習 頁貼上，按 幫我檢查。</p></div>
+  <h2 style="margin:16px 4px 8px">錯誤訊息逐一解釋</h2>
   ${ERRORS.map(e => `<div class="card"><h2 class="mono" style="color:#ff8fa3;font-size:18px;word-break:break-all">${e.name}</h2>
     <div class="label">${e.zh}</div><p>${e.desc}</p>
     ${e.ex ? `<div class="runbox"><pre>${esc(e.ex)}</pre></div>` : ""}
@@ -227,36 +227,36 @@ function symbar(target) {
   return `<div class="symbar">${SYMS.map(s => `<button data-t="${target}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
 }
 function playPage() {
-  return `<h2 style="margin:4px">✏️ 練習 ＆ 🩺 程式健檢</h2>
-  <p class="label" style="margin:4px">在下面寫程式或<b>貼上別處的程式碼</b>，按「🩺 幫我檢查」會逐行找出錯誤並教你怎麼改；按「▶ 執行」實際跑跑看。內容會自動暫存在這台裝置。</p>
-  <div class="note tip only-m"><b class="h">📱 怎麼把程式碼貼進來</b>
+  return `<h2 style="margin:4px">練習 ＆ 程式健檢</h2>
+  <p class="label" style="margin:4px">在下面寫程式或<b>貼上別處的程式碼</b>，按「幫我檢查」會逐行找出錯誤並教你怎麼改；按「執行」實際跑跑看。內容會自動暫存在這台裝置。</p>
+  <div class="note tip only-m"><b class="h">怎麼把程式碼貼進來</b>
     ① 在別的地方（例如備忘錄、LINE、Claude 的回覆）長按程式碼 →「全選」或拖曳選取範圍 →「拷貝」。<br>
     ② 回到這頁，點一下下面的黑色輸入框，再點一次（或長按）→ 出現選單後點「貼上」。<br>
-    也可以直接按下方「📋 貼上」按鈕，iPhone 會跳出「貼上」小按鈕，點它就好。<br><br>
+    也可以直接按下方「貼上」按鈕，iPhone 會跳出「貼上」小按鈕，點它就好。<br><br>
     輸入框上方那排符號按鈕可以直接打出半形符號（可左右滑），<b>⇥縮排</b> 會輸入 4 個空格。</div>
-  <div class="note tip only-d"><b class="h">💻 怎麼把程式碼貼進來</b>
+  <div class="note tip only-d"><b class="h">怎麼把程式碼貼進來</b>
     ① 在別的地方用滑鼠選取程式碼，按 <span class="key">Ctrl</span> + <span class="key">C</span> 複製。<br>
     ② 點一下下面的黑色輸入框，按 <span class="key">Ctrl</span> + <span class="key">A</span>（全選舊內容）再按 <span class="key">Ctrl</span> + <span class="key">V</span> 貼上。<br><br>
     快捷鍵：<span class="key">Tab</span> 輸入 4 個空格、<span class="key">Ctrl</span> + <span class="key">Enter</span> 執行、<span class="key">Ctrl</span> + <span class="key">Shift</span> + <span class="key">Enter</span> 檢查。</div>
   ${symbar("ed")}
   <textarea id="ed" class="editor" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="在這裡輸入或貼上程式碼…">${esc(state.play)}</textarea>
   <div class="row" style="margin-top:10px">
-    <button class="btn green" id="chkEd">🩺 幫我檢查</button>
-    <button class="btn" id="runEd">▶ 執行</button>
+    <button class="btn green" id="chkEd">幫我檢查</button>
+    <button class="btn" id="runEd">執行</button>
   </div>
   <div class="row" style="margin-top:10px">
-    <button class="btn gray" id="pasteEd">📋 貼上</button>
-    <button class="btn gray" id="clrEd">🗑 清空</button>
+    <button class="btn gray" id="pasteEd">貼上</button>
+    <button class="btn gray" id="clrEd">清空</button>
   </div>
   <div class="out" id="outEd" style="border-radius:14px;margin-top:10px;border:1px solid var(--line)"></div>
-  <div class="card" style="margin-top:14px"><h2>🩺 健檢會檢查哪些東西</h2>
+  <div class="card" style="margin-top:14px"><h2>健檢會檢查哪些東西</h2>
   <ul style="padding-left:20px;margin:0">
    <li>全形符號、彎引號</li><li>括號、引號沒成對</li><li>if / for / while / def 少了冒號</li>
    <li>縮排沒對齊、Tab 和空格混用、冒號下一行沒縮排</li><li>Print、If、true 等大小寫錯誤</li>
    <li>if 裡把 == 寫成 =</li><li>input() 的文字沒轉成數字就拿去算</li><li>f 字串忘了加 f</li>
    <li>用 x 當乘號、^ 當次方</li><li>變數名稱違規、蓋掉內建函式（例如 print = 5）</li>
    <li>while True 沒有 break（無限迴圈）</li><li>最後再用真正的 Python 做一次語法檢查</li></ul>
-  <div class="note guess" style="margin-bottom:0"><b class="h">💭 限制</b>這是規則式的檢查，不是 AI。它抓得到「寫法」錯誤，抓不到「邏輯」錯誤（例如公式寫錯、算出來的數字不對）。偶爾也可能誤報，看不懂的話把程式碼和結果貼給 Claude 問。</div></div>`;
+  <div class="note guess" style="margin-bottom:0"><b class="h">限制</b>這是規則式的檢查，不是 AI。它抓得到「寫法」錯誤，抓不到「邏輯」錯誤（例如公式寫錯、算出來的數字不對）。偶爾也可能誤報，看不懂的話把程式碼和結果貼給 Claude 問。</div></div>`;
 }
 function bindPlay() {
   const ed = $("#ed");
@@ -337,7 +337,7 @@ async function runInto(code, out) {
     code = code.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
     note = `<span class="dim">（提醒：你的程式裡有「彎引號」“ ”，已自動換成直引號 " 再執行。請到 iPhone「設定」→「一般」→「鍵盤」關掉「智慧型標點符號」。）</span>\n`;
   }
-  out.innerHTML = `<span class="dim">⏳ ${pyReady ? "執行中…" : "第一次使用，正在下載 Python 執行器，請稍候（可能要 10～30 秒）…"}</span>`;
+  out.innerHTML = `<span class="dim">${pyReady ? "執行中…" : "第一次使用，正在下載 Python 執行器，請稍候（可能要 10～30 秒）…"}</span>`;
   let py;
   try { py = await loadPy(); }
   catch (e) { out.innerHTML = `<span class="e">執行器載入失敗。請確認有網路，然後重新整理網頁再試一次。</span>`; return; }
@@ -364,7 +364,7 @@ function explainError(msg) {
   const lineNo = (msg.match(/File "<exec>", line (\d+)/g) || []).pop();
   const ln = lineNo ? lineNo.match(/\d+/)[0] : null;
   const zh = translateError(last);
-  return `<span class="e">${esc(shown)}</span><span class="zh">🈶 中文解釋${ln ? `（問題在第 ${ln} 行附近）` : ""}：<br>${zh}</span>`;
+  return `<span class="e">${esc(shown)}</span><span class="zh">中文解釋${ln ? `（問題在第 ${ln} 行附近）` : ""}：<br>${zh}</span>`;
 }
 
 function translateError(last) {
@@ -389,8 +389,8 @@ function translateError(last) {
   if (m(/TypeError: 'str' object is not callable|'int' object is not callable/)) return "你把變數取了和函式一樣的名字（例如 print = 5 或 input = ...），把原本的功能蓋掉了。換個變數名稱，再重新執行。";
   if (m(/SyntaxError/)) return "語法錯誤：寫法不符合 Python 規則。常見原因：少了引號或括號、用了全形符號、少了冒號、= 和 == 搞混。看箭頭 ^ 指的位置附近。";
   if (m(/IndentationError/)) return "縮排錯誤：每行開頭的空格不對。";
-  if (m(/TypeError/)) return "資料種類用錯了，例如把文字當數字算。查看 🚨 錯誤 頁的 TypeError。";
-  if (m(/ValueError/)) return "值不合理，例如 int(\"abc\")。查看 🚨 錯誤 頁的 ValueError。";
+  if (m(/TypeError/)) return "資料種類用錯了，例如把文字當數字算。查看 錯誤 頁的 TypeError。";
+  if (m(/ValueError/)) return "值不合理，例如 int(\"abc\")。查看 錯誤 頁的 ValueError。";
   return "這個錯誤沒有內建中文解釋。把整段紅字複製給 Claude，請它幫你看。";
 }
 

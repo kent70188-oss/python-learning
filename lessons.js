@@ -7,7 +7,7 @@ function R(code, cap) {
   return `<div class="runbox" data-code="${encodeURIComponent(code)}">
     ${cap ? `<div class="label" style="padding:8px 14px 0">${cap}</div>` : ""}
     <pre>${_e(code)}</pre>
-    <div class="acts"><button class="b-run">▶ 執行</button><button class="b-edit">✏️ 改改看</button></div>
+    <div class="acts"><button class="b-run">執行</button><button class="b-edit">改改看</button></div>
     <div class="out"></div></div>`;
 }
 /* 程式解剖：parts = [[文字, 編號]]，notes = [[編號, 名稱, 說明]] */
@@ -22,9 +22,9 @@ const M = h => `<div class="only-m">${h}</div>`;
 const D = h => `<div class="only-d">${h}</div>`;
 const K = s => `<span class="k">${_e(s)}</span>`;
 const KEY = s => `<span class="key">${s}</span>`;
-const X = (q, hint, ans, explain) => `<div class="ex"><div class="q">📝 練習：${q}</div>
-  <details><summary>💡 提示</summary>${hint}</details>
-  <details><summary>✅ 參考答案</summary>${R(ans)}${explain || ""}</details></div>`;
+const X = (q, hint, ans, explain) => `<div class="ex"><div class="q">練習：${q}</div>
+  <details><summary>提示</summary>${hint}</details>
+  <details><summary>參考答案</summary>${R(ans)}${explain || ""}</details></div>`;
 const FIG = (svg, cap) => `<div class="fig">${svg}<div class="cap">${cap}</div></div>`;
 
 /* ---------- 圖 ---------- */
@@ -34,7 +34,7 @@ const FIG_KB123 = `<svg viewBox="0 0 350 170" xmlns="http://www.w3.org/2000/svg"
 ${kbRow(["1","2","3","4","5","6","7","8","9","0"], 8, [])}
 ${kbRow(["-","/",":",";","(",")","$","&","@",'"'], 48, [":", "(", ")", '"'])}
 ${svgKey(6, 88, 56, "#+=", true)}${kbRow([".",",","?","!","'"], 88, ["'"], 76, 40, 6)}${svgKey(300, 88, 44, "⌫")}
-${svgKey(6, 128, 56, "ABC")}${svgKey(68, 128, 30, "🌐")}${svgKey(104, 128, 170, "space")}${svgKey(280, 128, 64, "return")}</svg>`;
+${svgKey(6, 128, 56, "ABC")}${svgKey(68, 128, 30, "")}${svgKey(104, 128, 170, "space")}${svgKey(280, 128, 64, "return")}</svg>`;
 const FIG_KBSYM = `<svg viewBox="0 0 350 130" xmlns="http://www.w3.org/2000/svg"><rect width="350" height="130" rx="10" fill="#1c2030"/>
 ${kbRow(["[","]","{","}","#","%","^","*","+","="], 8, ["[", "]", "#", "*", "+", "="])}
 ${kbRow(["_","\\","|","~","<",">","€","£","¥","•"], 48, ["_", "<", ">"])}
@@ -76,8 +76,8 @@ const FIG_FUNC = `<svg viewBox="0 0 340 140" xmlns="http://www.w3.org/2000/svg" 
 const FIG_RUNBOX = `<svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" font-size="14" fill="#eee">
 <rect x="10" y="10" width="320" height="150" rx="12" fill="#1a1a1c" stroke="#3d3d40"/>
 <text x="26" y="45" font-family="Menlo,monospace" fill="#eee">print("哈囉")</text>
-<rect x="10" y="70" width="160" height="40" fill="#2a2a2d"/><text x="90" y="95" text-anchor="middle" font-weight="bold">▶ 執行</text>
-<rect x="170" y="70" width="160" height="40" fill="#2a2a2d"/><text x="250" y="95" text-anchor="middle" font-weight="bold">✏️ 改改看</text>
+<rect x="10" y="70" width="160" height="40" fill="#2a2a2d"/><text x="90" y="95" text-anchor="middle" font-weight="bold">執行</text>
+<rect x="170" y="70" width="160" height="40" fill="#2a2a2d"/><text x="250" y="95" text-anchor="middle" font-weight="bold">改改看</text>
 <rect x="10" y="110" width="320" height="50" fill="#111113"/><text x="26" y="140" font-family="Menlo,monospace">哈囉</text>
 <text x="90" y="185" text-anchor="middle" fill="#f5c542" font-size="13">① 按這裡跑程式</text><text x="250" y="185" text-anchor="middle" fill="#f5c542" font-size="13">② 搬到練習區修改</text>
 <text x="324" y="140" text-anchor="end" fill="#7ee0a1" font-size="12">③ 結果在這</text></svg>`;
@@ -85,7 +85,7 @@ const FIG_RUNBOX = `<svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg
 /* ======================================================== */
 const LESSONS = [
 /* ---------- 0 ---------- */
-{ emoji: "🌱", title: "開始之前：程式是什麼？", goal: "知道「程式」和「Python」是什麼，不用寫任何東西",
+{ emoji: "", title: "開始之前：程式是什麼？", goal: "知道「程式」和「Python」是什麼，不用寫任何東西",
 body: `
 <div class="card"><h2>程式＝給電腦的食譜</h2>
 <p>電腦很快，但<b>非常笨</b>：它不會猜你的意思，只會一行一行、照字面去做。</p>
@@ -97,18 +97,18 @@ body: `
 <li><b>執行（run）</b>：叫電腦照著程式碼做一次。</li>
 <li><b>輸出（output）</b>：電腦做完後顯示給你看的結果。</li></ul>
 </div>
-${N("tip", "💡 學習心態", "出錯是正常的，專業工程師每天也會出錯幾十次。重點不是不出錯，而是學會<b>看懂錯誤訊息</b>，這個網站的 🚨 錯誤頁會幫你翻譯。")}
-${N("fact", "📌 在這個網站學習的方式", "每課都有可以直接執行的程式框。不需要安裝任何軟體，手機和電腦都能用。")}
+${N("tip", "學習心態", "出錯是正常的，專業工程師每天也會出錯幾十次。重點不是不出錯，而是學會<b>看懂錯誤訊息</b>，這個網站的 錯誤頁會幫你翻譯。")}
+${N("fact", "在這個網站學習的方式", "每課都有可以直接執行的程式框。不需要安裝任何軟體，手機和電腦都能用。")}
 `},
 /* ---------- 1 ---------- */
-{ emoji: "🧰", title: "準備練習環境與鍵盤", goal: "會按「執行」，並且會打出程式需要的半形符號",
+{ emoji: "", title: "準備練習環境與鍵盤", goal: "會按「執行」，並且會打出程式需要的半形符號",
 body: `
 <div class="card"><h2>步驟 1：認識程式框</h2>
 <p>這個網站的每一課都有像下面這樣的框框：</p>
 ${FIG(FIG_RUNBOX, "示意圖：程式框的三個部分")}
-<p>現在就試試看，按下面的 <b>▶ 執行</b>：</p>
+<p>現在就試試看，按下面的 <b>執行</b>：</p>
 ${R(`print("哈囉，我開始學 Python 了")`)}
-${N("warn", "⚠️ 第一次要等", "第一次按會看到「正在下載 Python 執行器」，大約 10～30 秒（看網路速度）。畫面最上方右邊的燈變成<b>綠色「可以執行」</b>就完成了。之後再按就會很快。")}
+${N("warn", "第一次要等", "第一次按會看到「正在下載 Python 執行器」，大約 10～30 秒（看網路速度）。畫面最上方右邊的燈變成<b>綠色「可以執行」</b>就完成了。之後再按就會很快。")}
 </div>
 
 <div class="card"><h2>步驟 2：最重要的觀念——半形 vs 全形</h2>
@@ -125,26 +125,26 @@ ${S(1, "回到主畫面，打開灰色齒輪圖示的 <b>「設定」</b> App。
 ${S(2, "往下滑，點 <b>「一般」</b>。")}
 ${S(3, "點 <b>「鍵盤」</b>。")}
 ${S(4, "找到 <b>「智慧型標點符號」</b>，把右邊的開關關掉（從綠色變灰色）。")}
-${N("fact", "📌 已查證", "「設定」→「一般」→「鍵盤」頁面中確實有「智慧型標點符號」選項（來源：koc.com.tw/archives/274821）。")}
-${N("tip", "💡 也可以關掉「自動大寫」", "同一頁的「自動大寫」也建議關掉，不然打 print 時第一個字母會被自動變成大寫 Print，Python 會看不懂。")}
-${N("guess", "💭 推論", "這個網站的練習區已經設定成不自動大寫，而且遇到彎引號會自動幫你換掉並提醒你。但在其他地方寫程式時，還是建議關掉這兩個設定。")}
+${N("fact", "已查證", "「設定」→「一般」→「鍵盤」頁面中確實有「智慧型標點符號」選項（來源：koc.com.tw/archives/274821）。")}
+${N("tip", "也可以關掉「自動大寫」", "同一頁的「自動大寫」也建議關掉，不然打 print 時第一個字母會被自動變成大寫 Print，Python 會看不懂。")}
+${N("guess", "推論", "這個網站的練習區已經設定成不自動大寫，而且遇到彎引號會自動幫你換掉並提醒你。但在其他地方寫程式時，還是建議關掉這兩個設定。")}
 </div>
 <div class="card"><h2>步驟 4（iPhone）：用英文鍵盤打符號</h2>
 ${S(1, "點任何輸入框叫出鍵盤。")}
-${S(2, "如果是注音鍵盤，按左下角的 <b>地球 🌐</b> 鍵，切換到 <b>English</b> 鍵盤。（按住 🌐 會跳出清單可以直接選）")}
+${S(2, "如果是注音鍵盤，按左下角的 <b>地球 </b> 鍵，切換到 <b>English</b> 鍵盤。（按住 會跳出清單可以直接選）")}
 ${S(3, "按左下角 <b>「123」</b>，會看到下面這一頁。黃色的是寫程式最常用的：")}
 ${FIG(FIG_KB123, "示意圖：iPhone 英文鍵盤按「123」後的畫面（黃色＝常用）")}
 ${S(4, "再按左邊的 <b>「#+=」</b>，會看到更多符號，等號 = 、加號 + 、方括號 [ ] 、井字號 # 都在這：")}
 ${FIG(FIG_KBSYM, "示意圖：按「#+=」後的畫面")}
-${N("guess", "💭 推論", "以上鍵盤排列是 iPhone 美式英文鍵盤的常見樣子，不同 iOS 版本可能略有差異。")}
-${N("tip", "💡 偷懶方法", "這個網站的 <b>✏️ 練習</b> 頁，輸入框上方有一排符號按鈕，直接點就能輸入，保證是半形。")}
+${N("guess", "推論", "以上鍵盤排列是 iPhone 美式英文鍵盤的常見樣子，不同 iOS 版本可能略有差異。")}
+${N("tip", "偷懶方法", "這個網站的 <b>練習</b> 頁，輸入框上方有一排符號按鈕，直接點就能輸入，保證是半形。")}
 </div>`)}
 
 ${D(`<div class="card"><h2>步驟 3（電腦）：切換到英文輸入</h2>
 ${S(1, "看螢幕右下角工作列，如果顯示 <b>「中」</b>，代表是中文輸入。")}
 ${S(2, "按一下鍵盤左下方的 " + KEY("Shift") + "，變成 <b>「英」</b> 就是英文輸入。（微軟注音的預設切換鍵）")}
 ${S(3, "如果打出來的英文字母很「寬」，代表在全形模式，按 " + KEY("Shift") + " + " + KEY("空白鍵") + " 切回半形。")}
-${N("guess", "💭 推論", "以上是 Windows 內建「微軟注音」的預設行為。如果你用其他輸入法（例如新酷音），切換鍵可能不同。")}
+${N("guess", "推論", "以上是 Windows 內建「微軟注音」的預設行為。如果你用其他輸入法（例如新酷音），切換鍵可能不同。")}
 </div>
 <div class="card"><h2>步驟 4（電腦）：常用符號在鍵盤哪裡</h2>
 ${FIG(FIG_PCKB, "示意圖：電腦鍵盤，黃色是寫程式常用的鍵")}
@@ -169,12 +169,12 @@ ${M(S(1, "打開 <b>Safari</b>，在網址列輸入 " + K("programiz.com/python-
 ${D(S(1, "打開 <b>Edge</b> 或 <b>Chrome</b>，在網址列輸入 " + K("programiz.com/python-programming/online-compiler") + "，按 Enter。"))}
 ${S(2, "標著 <b>main.py</b> 的區域是寫程式的地方，把原本的範例刪掉再輸入。")}
 ${S(3, "按編輯區附近的 <b>Run</b>，結果出現在 <b>Output</b> 區塊。")}
-${N("fact", "📌 已查證", "該頁面編輯區標示為 main.py，Run 按鈕在 Visualize 旁邊，結果顯示在 Output 區（2026-12-12 查詢）。")}
+${N("fact", "已查證", "該頁面編輯區標示為 main.py，Run 按鈕在 Visualize 旁邊，結果顯示在 Output 區（2026-12-12 查詢）。")}
 </div>
-${X("把上面那行程式改成印出你自己的名字。按「✏️ 改改看」搬到練習區修改，再按執行。", "只要改引號裡面的字就好，引號和括號都不要動。", `print("我是Seb")`)}
+${X("把上面那行程式改成印出你自己的名字。按「改改看」搬到練習區修改，再按執行。", "只要改引號裡面的字就好，引號和括號都不要動。", `print("我是Seb")`)}
 `},
 /* ---------- 2 ---------- */
-{ emoji: "💬", title: "第一行程式：print", goal: "完全看懂 print(\"…\") 每個符號的意思，並能印出任何文字",
+{ emoji: "", title: "第一行程式：print", goal: "完全看懂 print(\"…\") 每個符號的意思，並能印出任何文字",
 body: `
 <div class="card"><h2>逐字拆解</h2>
 ${A([["print", 1], ["(", 2], ['"', 3], ["哈囉", 4], ['"', 3], [")", 2]], [
@@ -201,17 +201,17 @@ print(3 + 5)
 print("3 + 5")`)}
 <p>注意第 2 行和第 3 行的差別：沒有引號，Python 會<b>計算</b>得到 8；有引號，Python 把它當<b>文字</b>，原樣印出「3 + 5」。</p>
 </div>
-${N("warn", "⚠️ 初學者最常犯的 4 個錯", `<ol><li>大寫：${K("Print")} ✗ → ${K("print")} ✓</li><li>全形括號：${K("print（\"哈囉\"）")} ✗</li><li>少了引號：${K("print(哈囉)")} ✗</li><li>引號不成對：${K("print(\"哈囉)")} ✗</li></ol>下一課會教你看懂這些錯誤。`)}
+${N("warn", "初學者最常犯的 4 個錯", `<ol><li>大寫：${K("Print")} ✗ → ${K("print")} ✓</li><li>全形括號：${K("print（\"哈囉\"）")} ✗</li><li>少了引號：${K("print(哈囉)")} ✗</li><li>引號不成對：${K("print(\"哈囉)")} ✗</li></ol>下一課會教你看懂這些錯誤。`)}
 ${X("印出三行：你的名字、你住的城市、你最喜歡的食物。", "寫三行 print，每行一個。", `print("Seb")
 print("台灣")
 print("牛肉麵")`)}
 ${X("用一個 print 印出「1 + 1 = 2」，其中 2 要讓 Python 自己算出來。", "前半段是文字（要引號），後半段是算式（不要引號），中間用逗號隔開。", `print("1 + 1 =", 1 + 1)`)}
 `},
 /* ---------- 3 ---------- */
-{ emoji: "🚨", title: "看懂錯誤訊息", goal: "看到紅字不慌張，知道錯在哪一行、什麼原因",
+{ emoji: "", title: "看懂錯誤訊息", goal: "看到紅字不慌張，知道錯在哪一行、什麼原因",
 body: `
 <div class="card"><h2>故意犯錯看看</h2>
-<p>按下面每一個的 ▶ 執行，看看會出現什麼。這個網站會在紅字下方加上<b>黃色的中文解釋</b>。</p>
+<p>按下面每一個的 執行，看看會出現什麼。這個網站會在紅字下方加上<b>黃色的中文解釋</b>。</p>
 ${R(`Print("哈囉")`, "錯誤 1：P 大寫了")}
 ${R(`print("哈囉)`, "錯誤 2：少了右邊的引號")}
 ${R(`print（"哈囉"）`, "錯誤 3：用了全形括號")}
@@ -225,14 +225,14 @@ ${A([["line 1", 1], [" ... ", 0], ["NameError", 2], [": ", 0], ["name 'Print' is
   [1, "line 1", "錯誤發生在<b>第 1 行</b>。程式很長時，先看這個數字找位置。"],
   [2, "NameError", "<b>錯誤種類</b>。NameError 是「名字錯誤」，Python 不認識這個名字。"],
   [3, "冒號後面", "<b>錯誤原因</b>。這裡是說：「Print 這個名字沒有被定義」，也就是 Python 不知道 Print 是什麼（因為正確的是小寫 print）。"]])}
-${N("tip", "💡 三步驟", "① 看<b>最後一行</b>的錯誤種類　② 看 <b>line 幾</b>　③ 到 🚨 錯誤 頁查中文，或把整段紅字複製給 Claude 問。")}
-${N("fact", "📌 補充", "SyntaxError（語法錯誤）會有一個 <span class='k'>^</span> 符號，指著 Python「覺得怪怪的」位置。真正的錯誤常在箭頭附近或前面一點。")}
+${N("tip", "三步驟", "① 看<b>最後一行</b>的錯誤種類　② 看 <b>line 幾</b>　③ 到 錯誤 頁查中文，或把整段紅字複製給 Claude 問。")}
+${N("fact", "補充", "SyntaxError（語法錯誤）會有一個 <span class='k'>^</span> 符號，指著 Python「覺得怪怪的」位置。真正的錯誤常在箭頭附近或前面一點。")}
 </div>
 ${X("下面的程式有 2 個錯，修好它讓它能執行。<br><span class='k'>print(\"早安\"</span><br><span class='k'>print(晚安)</span>", "第 1 行少了什麼括號？第 2 行的晚安是文字還是指令？", `print("早安")
 print("晚安")`)}
 `},
 /* ---------- 4 ---------- */
-{ emoji: "📝", title: "註解 #：寫給自己看的筆記", goal: "會用 # 寫筆記，並知道 Python 會跳過它",
+{ emoji: "", title: "註解 #：寫給自己看的筆記", goal: "會用 # 寫筆記，並知道 Python 會跳過它",
 body: `
 <div class="card"><h2># 後面的字，Python 不會執行</h2>
 ${A([["print(\"買進\")", 0], ["  ", 0], ["# 這是我的筆記", 1]], [[1, "#　井字號", "從 # 開始到這行結束，都是<b>註解</b>。Python 完全忽略，是寫給「人」看的說明。"]])}
@@ -244,14 +244,14 @@ print("C")`)}
 <ul><li>提醒自己這段程式在做什麼（一個月後你一定會忘）。</li>
 <li>暫時「關掉」某一行程式，不用刪掉它（工程師叫這個「註解掉」）。</li></ul>
 </div>
-${M(N("tip", "📱 iPhone 打 #", "英文鍵盤 → 「123」→「#+=」→ 第一排中間的 #。或用練習區上方的 # 按鈕。"))}
-${D(N("tip", "💻 電腦打 #", KEY("Shift") + " + " + KEY("3")))}
+${M(N("tip", "iPhone 打 #", "英文鍵盤 → 「123」→「#+=」→ 第一排中間的 #。或用練習區上方的 # 按鈕。"))}
+${D(N("tip", "電腦打 #", KEY("Shift") + " + " + KEY("3")))}
 ${X("下面的程式會印出 1、2、3。只加一個 # 讓它只印出 1 和 3。<br><span class='k'>print(1)</span><br><span class='k'>print(2)</span><br><span class='k'>print(3)</span>", "在不想執行的那行最前面加 #。", `print(1)
 # print(2)
 print(3)`)}
 `},
 /* ---------- 5 ---------- */
-{ emoji: "📦", title: "變數：貼了標籤的盒子", goal: "會建立變數、修改變數，並看懂 = 的真正意思",
+{ emoji: "", title: "變數：貼了標籤的盒子", goal: "會建立變數、修改變數，並看懂 = 的真正意思",
 body: `
 <div class="card"><h2>變數是什麼</h2>
 <p>變數就像一個<b>貼了名字標籤的盒子</b>，可以把資料放進去，之後用名字拿出來用。</p>
@@ -283,8 +283,8 @@ print(price)`)}
 <tr><td>不能有空格</td><td class="mono">my_name</td><td class="mono">my name</td></tr>
 <tr><td>大小寫算不同的名字</td><td colspan="2">${K("Age")} 和 ${K("age")} 是兩個不同的盒子</td></tr>
 <tr><td>不要跟指令同名</td><td class="mono">text</td><td class="mono">print</td></tr></table>
-${N("tip", "💡 好習慣", "名字要看得懂意思。用 <span class='k'>buy_price</span> 比 <span class='k'>a</span> 好太多。多個英文字用底線 _ 連起來。")}
-${N("guess", "💭 補充", "Python 技術上允許中文變數名稱（例如 價格 = 100），但實務上幾乎沒人這樣做，建議用英文。")}
+${N("tip", "好習慣", "名字要看得懂意思。用 <span class='k'>buy_price</span> 比 <span class='k'>a</span> 好太多。多個英文字用底線 _ 連起來。")}
+${N("guess", "補充", "Python 技術上允許中文變數名稱（例如 價格 = 100），但實務上幾乎沒人這樣做，建議用英文。")}
 </div>
 ${X("建立變數 city 放你住的城市、變數 year 放 2027，然後用一個 print 把兩個一起印出來。", "print(city, year)，逗號隔開。", `city = "台北"
 year = 2027
@@ -295,7 +295,7 @@ x = x - 3
 print(x)`, "<p>答案是 7。</p>")}
 `},
 /* ---------- 6 ---------- */
-{ emoji: "🏷️", title: "資料的種類（型別）", goal: "分得出文字、整數、小數、真假四種資料",
+{ emoji: "", title: "資料的種類（型別）", goal: "分得出文字、整數、小數、真假四種資料",
 body: `
 <div class="card"><h2>四種最基本的資料</h2>
 <table class="t"><tr><th>中文</th><th>Python 名稱</th><th>例子</th><th>說明</th></tr>
@@ -332,7 +332,7 @@ print("30" + str(30))`)}
 ${X("讓 <span class='k'>print(\"我今年\" + 30 + \"歲\")</span> 不要出錯。", "30 是數字，要先轉成文字才能跟文字接在一起。", `print("我今年" + str(30) + "歲")`)}
 `},
 /* ---------- 7 ---------- */
-{ emoji: "🧮", title: "數學運算", goal: "會用 Python 當計算機，看懂 + - * / // % **",
+{ emoji: "", title: "數學運算", goal: "會用 Python 當計算機，看懂 + - * / // % **",
 body: `
 <div class="card"><h2>運算符號一覽</h2>
 <table class="t"><tr><th>符號</th><th>意思</th><th>例子</th><th>結果</th></tr>
@@ -360,7 +360,7 @@ ${R(`price = 9.7      # 每股價格（美元）
 shares = 30      # 買幾股
 cost = price * shares
 print("總成本：", cost)`)}
-${N("fact", "📌 小數的小怪癖", "電腦算小數偶爾會出現像 0.30000000000000004 這種結果，這是電腦儲存小數的方式造成的，不是你寫錯。可以用 <span class='k'>round(數字, 2)</span> 四捨五入到小數第 2 位。")}
+${N("fact", "小數的小怪癖", "電腦算小數偶爾會出現像 0.30000000000000004 這種結果，這是電腦儲存小數的方式造成的，不是你寫錯。可以用 <span class='k'>round(數字, 2)</span> 四捨五入到小數第 2 位。")}
 ${R(`print(0.1 + 0.2)
 print(round(0.1 + 0.2, 2))`)}
 </div>
@@ -373,7 +373,7 @@ print("每人：", candy // people)
 print("剩下：", candy % people)`)}
 `},
 /* ---------- 8 ---------- */
-{ emoji: "⌨️", title: "input：讓使用者輸入", goal: "會用 input() 問問題，並把答案轉成數字來計算",
+{ emoji: "⌨", title: "input：讓使用者輸入", goal: "會用 input() 問問題，並把答案轉成數字來計算",
 body: `
 <div class="card"><h2>input 拆解</h2>
 ${A([["name", 1], [" = ", 0], ["input", 2], ["(", 0], ['"你叫什麼名字？"', 3], [")", 0]], [
@@ -382,8 +382,8 @@ ${A([["name", 1], [" = ", 0], ["input", 2], ["(", 0], ['"你叫什麼名字？"'
   [3, '"你叫什麼名字？"', "顯示給使用者看的問題（提示文字）。"]])}
 ${R(`name = input("你叫什麼名字？")
 print("你好，" + name)`)}
-${M(N("tip", "📱 在這個網站上", "按執行後，畫面會跳出一個小視窗讓你輸入，打完按「好」。"))}
-${D(N("tip", "💻 在這個網站上", "按執行後，瀏覽器上方會跳出一個小視窗讓你輸入，打完按「確定」或 Enter。"))}
+${M(N("tip", "在這個網站上", "按執行後，畫面會跳出一個小視窗讓你輸入，打完按「好」。"))}
+${D(N("tip", "在這個網站上", "按執行後，瀏覽器上方會跳出一個小視窗讓你輸入，打完按「確定」或 Enter。"))}
 </div>
 <div class="card"><h2>超重要：input 拿到的一定是「文字」</h2>
 <p>就算使用者輸入 30，input 給你的也是文字 <span class="k">"30"</span>。直接拿去算會出錯：</p>
@@ -395,14 +395,14 @@ ${A([["age", 1], [" = ", 0], ["int", 2], ["(", 2], ["input(\"你幾歲？\")", 3
 <p>執行順序是<b>從最裡面往外</b>：先 input 拿到文字 → 再 int 轉成數字 → 最後放進 age。</p>
 ${R(`age = int(input("你幾歲？"))
 print("明年你", age + 1, "歲")`)}
-${N("tip", "💡 什麼時候用 int、什麼時候用 float", "會有小數點（例如股價 9.7）用 <span class='k'>float()</span>；一定是整數（例如股數）用 <span class='k'>int()</span>。")}
+${N("tip", "什麼時候用 int、什麼時候用 float", "會有小數點（例如股價 9.7）用 <span class='k'>float()</span>；一定是整數（例如股數）用 <span class='k'>int()</span>。")}
 </div>
 ${X("問使用者兩個數字，印出兩個數字的總和。", "兩次 int(input(...))，再相加。", `a = int(input("第一個數字："))
 b = int(input("第二個數字："))
 print("總和是", a + b)`)}
 `},
 /* ---------- 9 ---------- */
-{ emoji: "✨", title: "f 字串：把變數放進句子裡", goal: "會用 f\"...{變數}...\" 漂亮地組合文字",
+{ emoji: "", title: "f 字串：把變數放進句子裡", goal: "會用 f\"...{變數}...\" 漂亮地組合文字",
 body: `
 <div class="card"><h2>為什麼需要 f 字串</h2>
 <p>用 + 接文字很麻煩，數字還要 str() 轉換。f 字串可以直接把變數塞進句子：</p>
@@ -428,14 +428,14 @@ print(f"獲利 {profit:.0f} 美元")`)}
 <h3>加上千分位逗號</h3>
 ${R(`money = 3289025
 print(f"總資產 NT\${money:,}")`)}
-${N("warn", "⚠️ 常見錯誤", "忘了寫最前面的 f，大括號就會被原樣印出來，例如印出「我叫{name}」。")}
+${N("warn", "常見錯誤", "忘了寫最前面的 f，大括號就會被原樣印出來，例如印出「我叫{name}」。")}
 </div>
 ${X("問使用者名字和城市，用 f 字串印出「Seb 住在 台北」這樣的句子。", "兩個 input，再用 f\"{name} 住在 {city}\"。", `name = input("名字：")
 city = input("城市：")
 print(f"{name} 住在 {city}")`)}
 `},
 /* ---------- 10 ---------- */
-{ emoji: "🔀", title: "if 判斷：讓程式做選擇", goal: "會寫 if / elif / else，看懂冒號和縮排",
+{ emoji: "", title: "if 判斷：讓程式做選擇", goal: "會寫 if / elif / else，看懂冒號和縮排",
 body: `
 <div class="card"><h2>流程</h2>
 ${FIG(FIG_IF, "示意圖：if 判斷的流程")}
@@ -452,8 +452,8 @@ ${A([["    ", 1], ["print(\"及格\")", 2]], [
   [1, "4 個空格（縮排）", "表示這一行<b>屬於上面的 if</b>，只有條件成立才會執行。縮排就是 Python 用來分「哪幾行是一組」的方法。"],
   [2, "要做的事", "可以有很多行，每行都要同樣縮排 4 格。"]])}
 ${A([["else", 1], [":", 2]], [[1, "else", "英文「否則」。上面的條件<b>不成立</b>時，做這裡。不用寫條件。"], [2, ":", "一樣要冒號，下一行一樣要縮排。"]])}
-${M(N("tip", "📱 iPhone 怎麼縮排", "空白鍵按 4 下，或用練習區上方的 <b>⇥縮排</b> 按鈕（一次 4 格）。"))}
-${D(N("tip", "💻 電腦怎麼縮排", "在本站練習區按 " + KEY("Tab") + " 會輸入 4 個空格。"))}
+${M(N("tip", "iPhone 怎麼縮排", "空白鍵按 4 下，或用練習區上方的 <b>⇥縮排</b> 按鈕（一次 4 格）。"))}
+${D(N("tip", "電腦怎麼縮排", "在本站練習區按 " + KEY("Tab") + " 會輸入 4 個空格。"))}
 </div>
 <div class="card"><h2>比較符號</h2>
 <table class="t"><tr><th>符號</th><th>意思</th><th>例子</th></tr>
@@ -463,7 +463,7 @@ ${D(N("tip", "💻 電腦怎麼縮排", "在本站練習區按 " + KEY("Tab") + 
 <tr><td class="mono">&lt;</td><td>小於</td><td class="mono">x &lt; 5</td></tr>
 <tr><td class="mono">&gt;=</td><td>大於或等於</td><td class="mono">x &gt;= 5</td></tr>
 <tr><td class="mono">&lt;=</td><td>小於或等於</td><td class="mono">x &lt;= 5</td></tr></table>
-${N("warn", "⚠️ = 和 == 是完全不同的東西", "<span class='k'>=</span>（一個）是「放進盒子」；<span class='k'>==</span>（兩個）是「問：兩邊相等嗎？」。if 裡面要用 ==。")}
+${N("warn", "= 和 == 是完全不同的東西", "<span class='k'>=</span>（一個）是「放進盒子」；<span class='k'>==</span>（兩個）是「問：兩邊相等嗎？」。if 裡面要用 ==。")}
 </div>
 <div class="card"><h2>超過兩種情況：elif</h2>
 <p><span class="k">elif</span> 是 else if 的縮寫，「不然的話，如果…」。Python 會<b>從上往下</b>檢查，第一個成立的就執行，後面的都跳過。</p>
@@ -504,7 +504,7 @@ else:
     print("打平")`)}
 `},
 /* ---------- 11 ---------- */
-{ emoji: "📋", title: "串列 list：一次裝很多東西", goal: "會建立串列、用編號拿東西、新增和計算長度",
+{ emoji: "", title: "串列 list：一次裝很多東西", goal: "會建立串列、用編號拿東西、新增和計算長度",
 body: `
 <div class="card"><h2>串列長這樣</h2>
 ${FIG(FIG_LIST, "示意圖：串列裡每一格都有編號，從 0 開始")}
@@ -517,7 +517,7 @@ print(stocks[2])
 print(len(stocks))`)}
 <p><span class="k">stocks[0]</span>：方括號裡放<b>編號</b>，拿出那一格。<b>編號從 0 開始</b>，所以第一個是 [0]。</p>
 <p><span class="k">len()</span>：英文 length（長度），算串列裡有幾個東西。</p>
-${N("tip", "💡 小技巧", "<span class='k'>stocks[-1]</span> 可以拿到<b>最後一個</b>，不用知道總共有幾個。")}
+${N("tip", "小技巧", "<span class='k'>stocks[-1]</span> 可以拿到<b>最後一個</b>，不用知道總共有幾個。")}
 </div>
 <div class="card"><h2>修改串列</h2>
 ${R(`prices = [100, 105, 98]
@@ -537,7 +537,7 @@ print("最低", min(close))
 print("平均", sum(close) / len(close))`)}
 `},
 /* ---------- 12 ---------- */
-{ emoji: "🔁", title: "for 迴圈：重複做事", goal: "會用 for 走過串列中每一個東西，以及用 range 重複固定次數",
+{ emoji: "", title: "for 迴圈：重複做事", goal: "會用 for 走過串列中每一個東西，以及用 range 重複固定次數",
 body: `
 <div class="card"><h2>for 走過串列</h2>
 ${FIG(FIG_LOOP, "示意圖：每一圈，s 會依序裝進下一個元素")}
@@ -580,7 +580,7 @@ for c in changes:
 print("上漲天數：", up)`, "<p>注意 if 在 for 裡面，所以 if 縮排 4 格，if 下面那行要縮排 <b>8 格</b>。</p>")}
 `},
 /* ---------- 13 ---------- */
-{ emoji: "♾️", title: "while 迴圈：條件成立就一直做", goal: "會用 while 和 break，並知道怎麼避免無限迴圈",
+{ emoji: "", title: "while 迴圈：條件成立就一直做", goal: "會用 while 和 break，並知道怎麼避免無限迴圈",
 body: `
 <div class="card"><h2>while：只要條件成立，就重複</h2>
 ${R(`money = 1000
@@ -591,7 +591,7 @@ while money < 2000:
 print(f"第 {year} 年翻倍，變成 {money:.0f}")`)}
 ${A([["while", 1], [" ", 0], ["money < 2000", 2], [":", 3]], [
   [1, "while", "英文「當…的時候」。每一圈開始前都會檢查條件"], [2, "條件", "成立就再跑一圈，不成立就離開迴圈"], [3, ":", "冒號 + 下面縮排"]])}
-${N("warn", "⚠️ 無限迴圈", "如果條件永遠成立（例如忘了在迴圈裡改變 money），程式會永遠跑不完，網頁會卡住。<b>遇到時：重新整理網頁</b>（手機：網址列旁的 ↻；電腦：按 F5）。")}
+${N("warn", "無限迴圈", "如果條件永遠成立（例如忘了在迴圈裡改變 money），程式會永遠跑不完，網頁會卡住。<b>遇到時：重新整理網頁</b>（手機：網址列旁的 ↻；電腦：按 F5）。")}
 </div>
 <div class="card"><h2>for 和 while 怎麼選</h2>
 <table class="t"><tr><td><b>for</b></td><td>知道要跑幾次，或要走過一個串列</td></tr>
@@ -614,7 +614,7 @@ while True:
     print("不對，再猜")`)}
 `},
 /* ---------- 14 ---------- */
-{ emoji: "⚙️", title: "函式 def：自己做指令", goal: "會用 def 包裝一段程式，並用 return 回傳結果",
+{ emoji: "", title: "函式 def：自己做指令", goal: "會用 def 包裝一段程式，並用 return 回傳結果",
 body: `
 <div class="card"><h2>函式＝會做事的小機器</h2>
 ${FIG(FIG_FUNC, "示意圖：放進材料（參數），機器處理後吐出結果（return）")}
@@ -632,7 +632,7 @@ ${A([["def", 1], [" ", 0], ["add", 2], ["(", 0], ["a, b", 3], [")", 0], [":", 4]
   [4, ":", "冒號，下面縮排的是函式內容"]])}
 ${A([["    ", 0], ["return", 1], [" ", 0], ["a + b", 2]], [
   [1, "return", "英文「回傳」。把結果交回給呼叫的人，並<b>結束</b>函式"], [2, "a + b", "要回傳的值"]])}
-${N("fact", "📌 定義 ≠ 執行", "寫 def 只是「做好機器」，不會執行。要寫 <span class='k'>add(3, 4)</span> 這樣「呼叫」它才會動。")}
+${N("fact", "定義 ≠ 執行", "寫 def 只是「做好機器」，不會執行。要寫 <span class='k'>add(3, 4)</span> 這樣「呼叫」它才會動。")}
 </div>
 <div class="card"><h2>為什麼要用函式</h2>
 <ul><li><b>不用重複寫</b>：同樣的計算寫一次，到處呼叫。</li>
@@ -653,7 +653,7 @@ ${X("寫一個函式 bmi(weight, height)，回傳 體重 ÷ 身高(公尺)²，�
 print(f"{bmi(70, 1.75):.1f}")`)}
 `},
 /* ---------- 15 ---------- */
-{ emoji: "🎲", title: "亂數 random：遊戲的靈魂", goal: "會用 random 產生隨機數字、隨機挑選，做出每次都不一樣的結果",
+{ emoji: "", title: "亂數 random：遊戲的靈魂", goal: "會用 random 產生隨機數字、隨機挑選，做出每次都不一樣的結果",
 body: `
 <div class="card"><h2>為什麼遊戲需要亂數</h2>
 <p>擲骰子、抽卡、敵人出現的位置、攻擊有沒有爆擊，全都是「隨機」。沒有亂數，遊戲每次玩都一模一樣，就不好玩了。</p>
@@ -667,7 +667,7 @@ ${R(`import random
 
 dice = random.randint(1, 6)
 print("你擲出了", dice)`)}
-<p>多按幾次 ▶ 執行，每次結果都不同。</p>
+<p>多按幾次 執行，每次結果都不同。</p>
 </div>
 <div class="card"><h2>常用的亂數工具</h2>
 <table class="t"><tr><th>寫法</th><th>做什麼</th></tr>
@@ -689,7 +689,7 @@ else:
 cards = ["A", "K", "Q", "J"]
 random.shuffle(cards)
 print("洗牌後：", cards)`)}
-${N("tip", "💡 機率的寫法", "random.random() 會給 0～1 的小數。「小於 0.3」的機率剛好是 30%。要 5% 就寫 &lt; 0.05。")}
+${N("tip", "機率的寫法", "random.random() 會給 0～1 的小數。「小於 0.3」的機率剛好是 30%。要 5% 就寫 &lt; 0.05。")}
 </div>
 ${X("模擬擲兩顆骰子 10 次，每次印出兩顆的點數和總和。", "for i in range(10)，裡面兩次 random.randint(1, 6)。", `import random
 
@@ -699,14 +699,14 @@ for i in range(10):
     print(f"第{i + 1}次：{a} + {b} = {a + b}")`)}
 `},
 /* ---------- 16 ---------- */
-{ emoji: "✊", title: "遊戲專題 1：剪刀石頭布", goal: "做出第一個完整的小遊戲：輸入、亂數、判斷、計分、重玩",
+{ emoji: "", title: "遊戲專題 1：剪刀石頭布", goal: "做出第一個完整的小遊戲：輸入、亂數、判斷、計分、重玩",
 body: `
 <div class="card"><h2>遊戲規則（先想清楚再寫）</h2>
 <ol><li>玩家輸入 剪刀 / 石頭 / 布，輸入 q 結束。</li>
 <li>電腦用 random.choice 隨機出拳。</li>
 <li>判斷輸贏，記錄比分。</li>
 <li>結束時印出總比分。</li></ol>
-${N("tip", "💡 寫遊戲的第一步", "先用中文把規則一條一條寫下來，再翻譯成程式。這個習慣在寫大遊戲時一樣重要。")}
+${N("tip", "寫遊戲的第一步", "先用中文把規則一條一條寫下來，再翻譯成程式。這個習慣在寫大遊戲時一樣重要。")}
 </div>
 ${R(`import random
 
@@ -779,7 +779,7 @@ else:
     print("💀 電腦獲勝")`, "<p>參考答案偷偷用了「字典」<span class='k'>{ }</span>：beats[\"剪刀\"] 會拿到 \"布\"，意思是剪刀打得贏布。字典下一個階段會正式教。</p>")}
 `},
 /* ---------- 17 ---------- */
-{ emoji: "⚔️", title: "遊戲專題 2：文字版打怪 RPG", goal: "用變數管理血量、用函式處理攻擊、用迴圈做回合制戰鬥",
+{ emoji: "", title: "遊戲專題 2：文字版打怪 RPG", goal: "用變數管理血量、用函式處理攻擊、用迴圈做回合制戰鬥",
 body: `
 <div class="card"><h2>設計</h2>
 <ul><li>勇者：HP 30，攻擊 4～8，可以喝藥水回 10 HP（3 瓶）。</li>
@@ -848,11 +848,11 @@ elif hp <= 0:
 <tr><td class="mono">while hp &gt; 0 and m_hp &gt; 0</td><td><b>遊戲迴圈</b>：雙方都還活著就繼續下一回合</td></tr>
 <tr><td class="mono">\\n</td><td>在文字裡代表「換行」，讓每回合之間空一行比較好讀</td></tr>
 <tr><td class="mono">continue</td><td>輸入錯誤或沒藥水時，不讓怪物攻擊，直接重來這回合</td></tr></table>
-${N("tip", "💡 挑戰改造", "① 打倒怪物後獲得經驗值，累積到 20 升級（攻擊力提高）② 連續打 3 隻怪物 ③ 加入「防禦」指令，這回合受到的傷害減半 ④ 加入商店，用打怪得到的金幣買藥水。")}
+${N("tip", "挑戰改造", "① 打倒怪物後獲得經驗值，累積到 20 升級（攻擊力提高）② 連續打 3 隻怪物 ③ 加入「防禦」指令，這回合受到的傷害減半 ④ 加入商店，用打怪得到的金幣買藥水。")}
 </div>
 `},
 /* ---------- 18 ---------- */
-{ emoji: "🎮", title: "下一步：通往真正的遊戲", goal: "知道從文字遊戲走到有畫面的遊戲，要學哪些東西、依什麼順序",
+{ emoji: "", title: "下一步：通往真正的遊戲", goal: "知道從文字遊戲走到有畫面的遊戲，要學哪些東西、依什麼順序",
 body: `
 <div class="card"><h2>你現在的位置</h2>
 <p>學完前面的課，你已經會遊戲最核心的東西：<b>變數（狀態）、判斷（規則）、迴圈（遊戲迴圈）、亂數（不確定性）、函式（整理程式）</b>。有畫面的遊戲用的也是同樣的觀念，只是「輸出」從文字變成圖片。</p>
@@ -863,13 +863,13 @@ ${S(2, "<b>在電腦安裝 Python</b><br>有畫面的遊戲需要在電腦上執
 ${S(3, "<b>學 pygame</b><br>pygame 是 Python 最常被用來入門 2D 遊戲的套件：開視窗、畫圖片、讀鍵盤滑鼠、播音效。第一個作品通常是「接住掉下來的東西」或「打磚塊」。")}
 ${S(4, "<b>做自己的小遊戲</b><br>例如貪食蛇、太空射擊、平台跳躍。")}
 ${S(5, "<b>（選擇性）換到遊戲引擎</b><br>想做更大型或 3D 的遊戲時，業界常用 Unity（C#）、Godot（GDScript，語法很像 Python）、Unreal（C++）。Python 學到的邏輯可以直接帶過去。")}
-${N("guess", "💭 推論", "以上路線是一般常見的學習順序，不是唯一正解。哪一步要花多久因人而異。")}
+${N("guess", "推論", "以上路線是一般常見的學習順序，不是唯一正解。哪一步要花多久因人而異。")}
 </div>
-<div class="card"><h2>📎 推薦資源</h2><p>遊戲開發的書和教學網站整理在 <b>🏠 總覽</b> 頁最下方「推薦學習資源」。下一步最推薦 <b>Program Arcade Games</b>：從零基礎教到用 pygame 做出有畫面的遊戲，網站版免費。</p>
-<button class="btn" onclick="go('home');setTimeout(()=>document.getElementById('res').scrollIntoView(),50)">📎 打開推薦資源</button></div>
+<div class="card"><h2>推薦資源</h2><p>遊戲開發的書和教學網站整理在 <b>總覽</b> 頁最下方「推薦學習資源」。下一步最推薦 <b>Program Arcade Games</b>：從零基礎教到用 pygame 做出有畫面的遊戲，網站版免費。</p>
+<button class="btn" onclick="go('home');setTimeout(()=>document.getElementById('res').scrollIntoView(),50)">打開推薦資源</button></div>
 <div class="card"><h2>關於在電腦安裝 Python</h2>
-${N("fact", "📌 已查證（2026-12-12）", "python.org 的 Windows 下載頁目前推薦使用新的「<b>Python install manager</b>」安裝（版本 26.5），最新的 Python 版本是 3.15.3。來源：python.org/downloads/windows/")}
-${N("guess", "💭 尚未查證", "新版 install manager 的實際安裝畫面、以及 pygame 目前支援哪些 Python 版本，我都還沒確認，所以這裡先不寫步驟。學到這裡時，請跟 Claude 說「教我安裝 Python 和 pygame」，會再查最新資料給你一步步的說明。")}
+${N("fact", "已查證（2026-12-12）", "python.org 的 Windows 下載頁目前推薦使用新的「<b>Python install manager</b>」安裝（版本 26.5），最新的 Python 版本是 3.15.3。來源：python.org/downloads/windows/")}
+${N("guess", "尚未查證", "新版 install manager 的實際安裝畫面、以及 pygame 目前支援哪些 Python 版本，我都還沒確認，所以這裡先不寫步驟。學到這裡時，請跟 Claude 說「教我安裝 Python 和 pygame」，會再查最新資料給你一步步的說明。")}
 </div>
 `},
 ];
@@ -957,16 +957,16 @@ const MISTAKES = [
 
 /* 學習資源（2026-12-12 上網查證） */
 const RESOURCES = [
-{ cat: "🔰 現在就能用（初學）", items: [
+{ cat: "現在就能用（初學）", items: [
  { n: "Python Tutor（程式視覺化）", u: "https://pythontutor.com/", lang: "英文介面", d: "貼上程式按 Visualize，可以一步一步往前、往後看每一行執行時變數怎麼變。看不懂迴圈時特別好用。免費、不用註冊，手機瀏覽器也能開。", tag: "強烈推薦" },
  { n: "Python 官方教學（繁體中文）", u: "https://docs.python.org/zh-tw/3/tutorial/", lang: "繁體中文", d: "Python 官方的入門教學，有正體中文翻譯。內容偏正式，適合學完本站後當作查詢用的參考書。" },
  { n: "常見的 Python 錯誤訊息（王一哲）", u: "https://hackmd.io/@yizhewang/rJ0FImAg9", lang: "繁體中文", d: "台灣老師整理學生最常遇到的錯誤訊息，附截圖與解法，例如縮排錯誤、括號不成對。" },
 ]},
-{ cat: "🎓 免費完整課程", items: [
+{ cat: "免費完整課程", items: [
  { n: "CS50P：哈佛 Python 入門課", u: "https://cs50.harvard.edu/python/", lang: "英文（影片可開字幕）", d: "哈佛大學的免費課程，給有或沒有程式經驗的人，內容涵蓋函式、變數、判斷、迴圈到物件導向。證書要付費，課程本身免費。適合學完本站後挑戰。" },
  { n: "CS50G：哈佛 2D 遊戲開發入門", u: "https://pll.harvard.edu/subject/programming", lang: "英文", d: "哈佛的免費遊戲開發課程，以超級瑪利歐、寶可夢、憤怒鳥等遊戲為主題。程度比較高，建議會 Python 和 class 之後再看。（連結是哈佛課程列表頁，在裡面找 CS50G）" },
 ]},
-{ cat: "🎮 遊戲開發（你的最終目標）", items: [
+{ cat: "遊戲開發（你的最終目標）", items: [
  { n: "Program Arcade Games（用 Python 和 Pygame 做街機遊戲）", u: "https://programarcadegames.com/", lang: "英文，有中文等多語版本", d: "不需要程式基礎，從零教到用 pygame 做出有畫面的遊戲：猜數字遊戲、畫圖、動畫、遊戲手把。作者曾在遊戲業工作 15 年。網站版免費。<b>最適合你的下一本書。</b>", tag: "強烈推薦" },
  { n: "pygame 官方文件", u: "https://www.pygame.org/docs/", lang: "英文", d: "pygame 官方網站，有快速入門範例（開視窗、遊戲迴圈、用 WASD 移動圓形）、新手指南與完整說明。安裝指令是 pip install pygame。" },
  { n: "PyGame 入門（Real Python）", u: "https://realpython.com/tutorials/pygame/", lang: "英文", d: "一步步做出一個完整小遊戲，先講遊戲設計，再講程式碼，每一行都有編號說明。" },
