@@ -206,3 +206,5 @@ body.plat-d .only-m{display:none!important}
 .why{font-size:15px;margin-top:6px;color:#d1d1d6}
 .why b{margin-right:6px}
 .qscore{margin-top:6px}
+
+.afig{margin:4px 0 10px}.afig svg{width:100%;height:auto;display:block;border-radius:14px}
