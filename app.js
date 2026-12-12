@@ -62,6 +62,8 @@ function render() {
   else if (h === "errors") { setNav("errors"); v.innerHTML = errorsPage(); }
   else { setNav("home"); v.innerHTML = homePage(); }
   bindRunboxes();
+  bindExtras();
+  bindSymbar();
 }
 
 /* ---------- 頁面：總覽 ---------- */
@@ -117,10 +119,12 @@ function homePage() {
     <h2>怎麼使用這個網站</h2>
     <div class="step"><div class="n">1</div><div>最上方選 <b>手機版</b> 或 <b>電腦版</b>。兩個版本的課程內容一樣，差別在「怎麼打字、按哪裡」的說明。</div></div>
     <div class="step"><div class="n">2</div><div>點下方 <b>課程</b>，從第 0 課開始照順序上。</div></div>
-    <div class="step"><div class="n">3</div><div>看到藍色框框的程式碼，按 <b>執行</b> 就能看到結果。按 <b>改改看</b> 會把程式碼搬到練習區讓你自己修改。</div></div>
-    <div class="step"><div class="n">4</div><div>看不懂符號就點下方 <b>符號</b>；程式出現紅字錯誤就點 <b>錯誤</b> 查中文解釋。</div></div>
-    <div class="step"><div class="n">5</div><div>自己寫的程式或從別處複製的程式碼，貼到 <b>練習</b> 頁按 <b>幫我檢查</b>，會逐行告訴你哪裡錯、怎麼改。</div></div>
-    <div class="step"><div class="n">6</div><div>每課最後按 <b>我學會了</b>，進度就會記錄下來。</div></div>
+    <div class="step"><div class="n">3</div><div>看到黑色框框的程式碼，按 <b>執行</b> 就能看到結果；按 <b>逐步看</b> 可以一行一行看電腦怎麼執行，旁邊有中文說明；按 <b>改改看</b> 會把程式碼搬到練習區讓你自己修改。</div></div>
+    <div class="step"><div class="n">4</div><div>每課開頭有 <b>生活比喻</b>，最後有 <b>小步驟練習</b>（寫完會自動判斷對錯）和 <b>小測驗</b>（選擇題）。</div></div>
+    <div class="step"><div class="n">3+</div><div><b>看不懂就按「逐步看」</b>：電腦會一行一行執行，黃色標出正在做哪一行、旁邊用中文說明這行在做什麼，變數盒子和畫面輸出也會跟著變。每課的「生活比喻」、「小步驟練習」（會自動判斷對錯）和「小測驗」都在課文前後。</div></div>
+    <div class="step"><div class="n">5</div><div>看不懂符號就點下方 <b>符號</b>；程式出現紅字錯誤就點 <b>錯誤</b> 查中文解釋。</div></div>
+    <div class="step"><div class="n">6</div><div>自己寫的程式或從別處複製的程式碼，貼到 <b>練習</b> 頁按 <b>幫我檢查</b>，會逐行告訴你哪裡錯、怎麼改。</div></div>
+    <div class="step"><div class="n">7</div><div>每課最後按 <b>我學會了</b>，進度就會記錄下來。</div></div>
     <div class="note warn"><b class="h">第一次按「執行」要等一下</b>網站要先下載 Python 執行器（約十幾 MB），右上角會顯示「載入中」，變成綠燈「可以執行」就好了。建議第一次在 Wi-Fi 下使用。之後瀏覽器通常會快取，比較快。</div>
   </div>
   <button class="btn gray" style="margin:0 0 14px" onclick="document.getElementById('res').scrollIntoView({behavior:'smooth'})">看推薦學習資源（Python Tutor、pygame…）</button>
@@ -172,7 +176,9 @@ function lessonPage(i) {
     <div class="label">第 ${i} 課（共 ${LESSONS.length} 課：第 0～${LESSONS.length - 1} 課）</div>
     <h1>${l.title}</h1>
     <div class="goal">這課目標：${l.goal}</div>
+    ${extraTop(i)}
     ${l.body}
+    ${extraBottom(i)}
     <div class="card" style="margin-top:20px">
       <button class="btn ${done ? "gray" : "green"}" onclick="toggleDone(${i})">${done ? "取消完成標記" : "我學會了，標記完成"}</button>
       <div class="navrow">
@@ -181,6 +187,80 @@ function lessonPage(i) {
       </div>
     </div></div>`;
 }
+/* ---------- 每課補充 ---------- */
+function extraTop(i) {
+  const x = EXTRA[i]; if (!x || !x.analogy) return "";
+  return `<div class="card analogy"><div class="tagline">生活比喻</div>${x.analogy}</div>`;
+}
+function extraBottom(i) {
+  const x = EXTRA[i]; if (!x) return "";
+  let h = "";
+  if (x.trace) h += `<div class="card"><h2>一步一步看電腦怎麼執行</h2>
+    <p class="label" style="margin-top:0">${x.traceNote || "按「開始逐步執行」，再一直按「下一步」，看電腦一行一行做了什麼。"}</p>
+    <div class="runbox" data-code="${encodeURIComponent(x.trace)}"><pre>${esc(x.trace)}</pre>
+    <div class="acts"><button class="b-trace">開始逐步執行</button><button class="b-run">直接執行</button><button class="b-edit">改改看</button></div><div class="out"></div></div>
+    <p class="label" style="margin-bottom:0">小提醒：上面每個程式框都有「逐步看」按鈕，看不懂的範例都可以這樣一步一步看。</p></div>`;
+  if (x.practice && x.practice.length) h += `<div class="card"><h2>小步驟練習<small>寫好按「執行並檢查」，會自動判斷對不對</small></h2>
+    ${x.practice.map((p, k) => `<div class="prac" data-i="${i}" data-k="${k}">
+      <div class="q"><b>第 ${k + 1} 題</b>　${p.q}</div>
+      ${symbar("pr" + i + "_" + k)}
+      <textarea id="pr${i}_${k}" class="editor small" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">${esc(p.starter)}</textarea>
+      <div class="row" style="margin-top:8px"><button class="btn green p-chk">執行並檢查</button><button class="btn gray p-trace" style="flex:0 0 30%">逐步看</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn gray p-hint">提示</button><button class="btn gray p-ans">看答案</button><button class="btn gray p-reset">重來</button></div>
+      <div class="out p-out"></div><div class="trace-host"></div></div>`).join("")}</div>`;
+  if (x.quiz && x.quiz.length) h += `<div class="card"><h2>小測驗<small>點選你覺得對的答案</small></h2>
+    ${x.quiz.map((q, k) => `<div class="quiz" data-i="${i}" data-k="${k}"><div class="q"><b>${k + 1}.</b> ${q.q}</div>
+      ${q.o.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}<div class="why"></div></div>`).join("")}
+    <div class="qscore label"></div></div>`;
+  return h;
+}
+function normOut(s) { return s.replace(/\r/g, "").split("\n").map(l => l.replace(/\s+$/, "")).join("\n").trim(); }
+async function runCapture(code) {
+  code = code.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+  const py = await loadPy(); let buf = "";
+  py.setStdout({ batched: s => { buf += s + "\n"; } }); py.setStderr({ batched: s => { buf += s + "\n"; } });
+  try { const ns = py.globals.get("dict")(); py.runPython(code, { globals: ns }); return { out: buf, err: null }; }
+  catch (e) { return { out: buf, err: String(e.message || e) }; }
+}
+function bindExtras() {
+  $$(".prac").forEach(el => {
+    const p = EXTRA[el.dataset.i].practice[el.dataset.k];
+    const ta = $("textarea", el), out = $(".p-out", el);
+    ta.onkeydown = e => { if (e.key === "Tab") { e.preventDefault(); insertAt(ta, "    "); } };
+    const show = h => { out.className = "out p-out show"; out.innerHTML = h; };
+    $(".p-chk", el).onclick = async () => {
+      show(`<span class="dim">${pyReady ? "檢查中…" : "第一次使用，正在下載 Python 執行器（10～30 秒）…"}</span>`);
+      logAct("r");
+      const issues = checkCode(ta.value).filter(x => x.lvl === "err");
+      let r; try { r = await runCapture(ta.value); } catch (e) { show(`<span class="e">執行器載入失敗，請確認網路後重新整理。</span>`); return; }
+      const got = normOut(r.out), want = normOut(p.expect);
+      if (!r.err && got === want) { show(`<div class="chk ok"><b>答對了！</b><br>畫面輸出：<span class="mono">${esc(got).replace(/\n/g, "<br>")}</span></div>`); el.classList.add("done"); return; }
+      let h = `<div class="chk err"><b>還不對，再試試看</b>`;
+      if (r.err) { logWeak(r.err.trim().split("\n").pop()); h += `<div style="margin-top:4px">程式出錯了：</div>${explainError(r.err)}`; }
+      else h += `<div style="margin-top:6px">你的輸出：</div><div class="mono src">${esc(got) || "（沒有輸出）"}</div><div>應該要是：</div><div class="mono src">${esc(want)}</div>`;
+      if (issues.length) h += `<div style="margin-top:6px"><b>健檢發現：</b>第 ${issues[0].ln} 行　${issues[0].msg}<div class="fix">${issues[0].fix}</div></div>`;
+      show(h + `</div>`);
+    };
+    $(".p-trace", el).onclick = () => traceUI($(".trace-host", el), ta.value);
+    $(".p-hint", el).onclick = () => show(`<div class="chk sum"><b>提示：</b>${esc(p.hint)}</div>`);
+    $(".p-ans", el).onclick = () => show(`<div class="chk sum"><b>參考答案：</b><div class="mono src" style="white-space:pre">${esc(p.ans)}</div>可以按「重來」自己再打一次，記得比較快。</div>`);
+    $(".p-reset", el).onclick = () => { ta.value = p.starter; out.className = "out p-out"; };
+  });
+  const quizzes = $$(".quiz");
+  quizzes.forEach(el => {
+    const q = EXTRA[el.dataset.i].quiz[el.dataset.k];
+    $$(".opt", el).forEach(b => b.onclick = () => {
+      if (el.dataset.ans) return;
+      const j = +b.dataset.j; el.dataset.ans = j === q.a ? "ok" : "no";
+      $$(".opt", el).forEach(x => { if (+x.dataset.j === q.a) x.classList.add("right"); });
+      if (j !== q.a) b.classList.add("wrong");
+      $(".why", el).innerHTML = `<b>${j === q.a ? "答對了！" : "不對喔。"}</b>${q.why}`;
+      const done = quizzes.filter(z => z.dataset.ans), ok = done.filter(z => z.dataset.ans === "ok").length;
+      const sc = $(".qscore"); if (sc) sc.textContent = `已作答 ${done.length} / ${quizzes.length} 題，答對 ${ok} 題` + (done.length === quizzes.length ? (ok === quizzes.length ? "。全對，可以按下面的「我學會了」！" : "。答錯的題目可以回頭看一下課文，或重新整理頁面再做一次。") : "");
+    });
+  });
+}
+
 function toggleDone(i) {
   if (!state.done.includes(i)) logAct("l");
   state.done = state.done.includes(i) ? state.done.filter(x => x !== i) : [...state.done, i];
@@ -244,11 +324,13 @@ function playPage() {
     <button class="btn green" id="chkEd">幫我檢查</button>
     <button class="btn" id="runEd">執行</button>
   </div>
+  <button class="btn gray" id="trEd" style="margin-top:10px">逐步看（一行一行看電腦怎麼執行）</button>
   <div class="row" style="margin-top:10px">
     <button class="btn gray" id="pasteEd">貼上</button>
     <button class="btn gray" id="clrEd">清空</button>
   </div>
   <div class="out" id="outEd" style="border-radius:14px;margin-top:10px;border:1px solid var(--line)"></div>
+  <div id="trHost"></div>
   <div class="card" style="margin-top:14px"><h2>健檢會檢查哪些東西</h2>
   <ul style="padding-left:20px;margin:0">
    <li>全形符號、彎引號</li><li>括號、引號沒成對</li><li>if / for / while / def 少了冒號</li>
@@ -268,11 +350,15 @@ function bindPlay() {
   };
   $("#runEd").onclick = () => runInto(ed.value, $("#outEd"));
   $("#chkEd").onclick = () => runCheck(ed.value, $("#outEd"));
+  $("#trEd").onclick = () => traceUI($("#trHost"), ed.value);
   $("#pasteEd").onclick = async () => {
     try { const t = await navigator.clipboard.readText(); if (t) { ed.value = t; ed.oninput(); runCheck(t, $("#outEd")); } }
     catch (e) { const o = $("#outEd"); o.className = "out show"; o.innerHTML = `<span class="dim">瀏覽器不允許直接讀取剪貼簿。請改用：點一下輸入框 → 長按（電腦按 Ctrl+V）→ 貼上。</span>`; }
   };
   $("#clrEd").onclick = () => { ed.value = ""; ed.oninput(); $("#outEd").className = "out"; ed.focus(); };
+  bindSymbar();
+}
+function bindSymbar() {
   $$(".symbar button").forEach(b => b.onclick = () => {
     const t = $("#" + b.dataset.t); let s = b.dataset.s;
     if (s === "⇥縮排") s = "    "; if (s === "⏎換行") s = "\n";
@@ -292,6 +378,7 @@ function bindRunboxes() {
     const out = $(".out", box);
     const r = $(".b-run", box), e = $(".b-edit", box);
     if (r) r.onclick = () => runInto(code, out);
+    const tb = $(".b-trace", box); if (tb) tb.onclick = () => traceUI(box, code);
     if (e) e.onclick = () => { state.play = code; store.set("play", code); go("play"); };
   });
 }

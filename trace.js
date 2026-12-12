@@ -1,0 +1,167 @@
+/* ===== 逐行執行動畫（逐步看） ===== */
+const TRACE_PY = `
+import sys, json, builtins
+def _snap_vars(d):
+    r = {}
+    for k, v in list(d.items()):
+        if k.startswith("_") or k in ("builtins", "js", "sys", "json"):
+            continue
+        tn = type(v).__name__
+        if tn == "module":
+            continue
+        if tn == "function":
+            r[k] = ["function", "def " + k + "(...)"]
+            continue
+        if callable(v):
+            continue
+        s = repr(v)
+        if len(s) > 80:
+            s = s[:77] + "..."
+        r[k] = [tn, s]
+    return r
+
+def _run_trace(src):
+    steps = []
+    out = []
+    class _W:
+        def write(self, s):
+            out.append(s)
+        def flush(self):
+            pass
+    ns = {"__name__": "__main__"}
+    def tr(frame, ev, arg):
+        if frame.f_code.co_filename != "<trace>":
+            return None
+        fn = frame.f_code.co_name
+        if ev == "line" or (ev == "return" and fn != "<module>"):
+            if len(steps) > 400:
+                raise RuntimeError("STEPLIMIT")
+            loc = _snap_vars(frame.f_locals) if fn != "<module>" else None
+            ret = None
+            if ev == "return":
+                ret = repr(arg)
+            steps.append({"line": frame.f_lineno, "ev": ev, "fn": fn, "g": _snap_vars(frame.f_globals), "l": loc, "out": "".join(out), "ret": ret})
+        return tr
+    old = sys.stdout
+    sys.stdout = _W()
+    err = None
+    try:
+        code = compile(src, "<trace>", "exec")
+        sys.settrace(tr)
+        exec(code, ns)
+    except Exception as e:
+        err = type(e).__name__ + ": " + str(e)
+    finally:
+        sys.settrace(None)
+        sys.stdout = old
+    steps.append({"line": 0, "ev": "end", "fn": "<module>", "g": _snap_vars(ns), "l": None, "out": "".join(out), "ret": None})
+    return json.dumps({"steps": steps, "err": err}, ensure_ascii=False)
+`;
+const TYPE_ZH = { str: "文字", int: "整數", float: "小數", bool: "真假", list: "串列", dict: "字典", tuple: "多個值", NoneType: "空", function: "函式", set: "集合", range: "範圍" };
+
+let traceReady = false;
+async function getTrace(code) {
+  const py = await loadPy();
+  if (!traceReady) { py.runPython(TRACE_PY); traceReady = true; }
+  code = code.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+  py.globals.set("_tsrc", code);
+  return JSON.parse(py.runPython("_run_trace(_tsrc)"));
+}
+
+const indentOf = s => (s.match(/^\s*/) || [""])[0].length;
+function varsAt(st) { return st.fn !== "<module>" && st.l ? st.l : st.g; }
+
+/* 產生這一步的中文說明（說明「黃色那一行」會做什麼） */
+function explainStep(steps, i, lines) {
+  const st = steps[i];
+  if (st.ev === "end") return "程式全部執行完畢。";
+  if (st.ev === "return") return `函式 <b>${st.fn}</b> 做完了，把結果 <b>${esc(st.ret)}</b> 交回給呼叫它的地方。`;
+  const raw = lines[st.line - 1] || "", t = raw.trim(), ind = indentOf(raw);
+  const nx = steps[i + 1];
+  // 找「這一行做完之後」的狀態：同一層函式的下一步
+  let after = nx;
+  for (let k = i + 1; k < steps.length; k++) { if (steps[k].fn === st.fn && steps[k].ev !== "return" || steps[k].ev === "end") { after = steps[k]; break; } }
+  const intoFunc = nx && nx.fn !== st.fn && nx.fn !== "<module>" && nx.ev === "line";
+  const printed = after ? after.out.slice(st.out.length) : "";
+  const goesIn = nx && nx.ev !== "end" && nx.line > st.line && indentOf(lines[nx.line - 1] || "") > ind && nx.fn === st.fn;
+  const round = steps.slice(0, i + 1).filter(s => s.line === st.line && s.fn === st.fn && s.ev === "line").length;
+  let m, parts = [];
+
+  if (m = t.match(/^def\s+(\w+)/)) return `定義一個叫 <b>${m[1]}</b> 的函式。這一行只是「把機器做好」，裡面的程式現在<b>不會</b>執行，要等到被呼叫時才會跑。`;
+  if (m = t.match(/^import\s+(\w+)/)) return `把 <b>${m[1]}</b> 工具箱拿進來，後面就能用 ${m[1]}.xxx 的功能。`;
+  if (m = t.match(/^(if|elif)\s+(.+):\s*$/)) return `檢查條件 <span class="k">${esc(m[2])}</span> → ${goesIn ? `<b style="color:var(--green)">成立（True）</b>，所以進去執行下面縮排的程式。` : `<b style="color:var(--pink)">不成立（False）</b>，所以跳過下面縮排的程式。`}`;
+  if (/^else\s*:/.test(t)) return "上面的條件都不成立，所以執行 else 底下的程式。";
+  if (m = t.match(/^for\s+(\w+)\s+in\s+(.+):\s*$/)) {
+    if (goesIn) { const v = varsAt(nx)[m[1]]; return `for 迴圈<b>第 ${round} 圈</b>：從 <span class="k">${esc(m[2])}</span> 裡拿出下一個東西放進 <b>${m[1]}</b>，現在 ${m[1]} = <b>${v ? esc(v[1]) : "?"}</b>。`; }
+    return `<span class="k">${esc(m[2])}</span> 裡的東西都拿完了，<b>離開迴圈</b>，往下執行沒有縮排的程式。`;
+  }
+  if (m = t.match(/^while\s+(.+):\s*$/)) return `while 檢查條件 <span class="k">${esc(m[1])}</span>（第 ${round} 次檢查）→ ${goesIn ? `<b style="color:var(--green)">成立</b>，再跑一圈。` : `<b style="color:var(--pink)">不成立</b>，離開迴圈。`}`;
+  if (/^break\b/.test(t)) return "遇到 break：<b>立刻跳出</b>整個迴圈。";
+  if (/^continue\b/.test(t)) return "遇到 continue：跳過這一圈剩下的部分，<b>回到迴圈開頭</b>。";
+  if (m = t.match(/^return\s+(.+)/)) return `準備把 <span class="k">${esc(m[1])}</span> 算出來，當作函式的結果交回去。`;
+
+  if (intoFunc) parts.push(`呼叫函式 <b>${nx.fn}</b>：程式先<b>跳進</b>函式裡面執行，做完再回來。`);
+  if (/input\s*\(/.test(t)) parts.push("程式會<b>停下來等你輸入</b>。");
+  if (m = t.match(/^([A-Za-z_]\w*)\s*([+\-*/]?=)(?!=)\s*(.+)$/)) {
+    const name = m[1], before = varsAt(st)[name], aft = after && varsAt(after)[name];
+    if (!intoFunc) {
+      if (m[2] === "=") parts.push(`先算等號右邊 <span class="k">${esc(m[3])}</span>，得到 <b>${aft ? esc(aft[1]) : "?"}</b>，再放進變數 <b>${name}</b>${before ? `（原本是 ${esc(before[1])}，會被換掉）` : "（這是新的變數盒子）"}。`);
+      else parts.push(`把 ${name} 原本的值 ${before ? esc(before[1]) : "?"} ${m[2][0]} ${esc(m[3])}，結果 <b>${aft ? esc(aft[1]) : "?"}</b> 再放回 ${name}。`);
+    } else parts.push(`函式做完後，結果會放進變數 <b>${name}</b>。`);
+  }
+  if (printed && /print\s*\(/.test(t)) parts.push(`在畫面印出：<span class="k">${esc(printed.replace(/\n$/, "")).replace(/\n/g, "↵")}</span>`);
+  else if (printed && !intoFunc) parts.push(`畫面出現：<span class="k">${esc(printed.replace(/\n$/, "")).replace(/\n/g, "↵")}</span>`);
+  if (m = t.match(/^(\w+)\.(append|shuffle)\(/)) parts.push(`對串列 <b>${m[1]}</b> 做 ${m[2] === "append" ? "「加到最後面」" : "「打亂順序」"}。`);
+  if (!parts.length) parts.push("執行這一行。");
+  return parts.join("<br>");
+}
+
+/* 介面 */
+function traceUI(box, code) {
+  let panel = box.querySelector(".trace");
+  if (panel) { panel.remove(); return; }
+  panel = document.createElement("div");
+  panel.className = "trace";
+  panel.innerHTML = `<div class="dim" style="padding:12px">準備中…（第一次需要下載 Python 執行器，約 10～30 秒）</div>`;
+  box.appendChild(panel);
+  logAct("r");
+  getTrace(code).then(res => {
+    const steps = res.steps, lines = code.replace(/\r/g, "").split("\n");
+    let i = 0, timer = null;
+    const draw = () => {
+      const st = steps[i], prev = steps[i - 1];
+      const vars = st.g, pv = prev ? prev.g : {};
+      const row = (k, v, old) => `<tr class="${!old || old[1] !== v[1] ? "chg" : ""}"><td class="mono">${esc(k)}</td><td class="mono">${esc(v[1])}</td><td>${TYPE_ZH[v[0]] || v[0]}</td></tr>`;
+      const gRows = Object.entries(vars).map(([k, v]) => row(k, v, pv[k])).join("");
+      const lRows = st.l ? Object.entries(st.l).map(([k, v]) => row(k, v, prev && prev.l ? prev.l[k] : null)).join("") : "";
+      panel.innerHTML = `
+        <div class="tr-head"><b>逐步執行</b><span class="dim">第 ${i + 1} / ${steps.length} 步</span></div>
+        <div class="tr-code">${lines.map((l, k) => `<div class="${st.line === k + 1 ? "cur" : ""}"><span class="ln">${k + 1}</span>${esc(l) || " "}</div>`).join("")}</div>
+        <div class="tr-say"><div class="dim" style="font-size:13px">${st.ev === "end" ? "結果" : st.ev === "return" ? "函式結束" : `電腦正要執行第 ${st.line} 行（黃色那行），這一行會：`}</div>${explainStep(steps, i, lines)}${st.ev === "end" && res.err ? `<div style="color:var(--pink);margin-top:6px">${esc(res.err)}<br><span style="color:#ffd479">${translateError(res.err)}</span></div>` : ""}</div>
+        <div class="tr-grid">
+          <div><div class="dim tr-lab">變數盒子（現在）</div>${gRows || lRows ? `<table class="t tr-v"><tr><th>名稱</th><th>裡面裝的</th><th>種類</th></tr>${gRows}</table>` : `<div class="dim" style="font-size:14px">還沒有任何變數</div>`}
+          ${st.l ? `<div class="dim tr-lab">函式 ${st.fn} 裡面的變數</div><table class="t tr-v">${lRows || `<tr><td class="dim">（沒有）</td></tr>`}</table>` : ""}</div>
+          <div><div class="dim tr-lab">畫面輸出（到目前為止）</div><div class="tr-out">${esc(st.out) || '<span class="dim">（還沒有）</span>'}</div></div>
+        </div>
+        <div class="tr-btns">
+          <button class="btn gray" data-a="first">從頭</button>
+          <button class="btn gray" data-a="prev">‹ 上一步</button>
+          <button class="btn" data-a="next">下一步 ›</button>
+        </div>
+        <button class="btn gray" data-a="play" style="margin-top:8px">${timer ? "暫停" : "自動播放（每 1.5 秒一步）"}</button>`;
+      panel.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+        const a = b.dataset.a;
+        if (a === "first") i = 0;
+        if (a === "prev") i = Math.max(0, i - 1);
+        if (a === "next") i = Math.min(steps.length - 1, i + 1);
+        if (a === "play") {
+          if (timer) { clearInterval(timer); timer = null; }
+          else timer = setInterval(() => { if (i >= steps.length - 1 || !document.body.contains(panel)) { clearInterval(timer); timer = null; draw(); return; } i++; draw(); }, 1500);
+        } else if (timer && a !== "play") { clearInterval(timer); timer = null; }
+        draw();
+      });
+    };
+    if (steps.length > 400) panel.insertAdjacentHTML("afterbegin", `<div class="dim">步驟太多，只顯示前 400 步。</div>`);
+    draw();
+  }).catch(e => { panel.innerHTML = `<div style="color:var(--pink);padding:12px">執行器載入失敗，請確認網路後重新整理再試。</div>`; });
+}
