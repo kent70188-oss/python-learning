@@ -7,7 +7,7 @@ function R(code, cap) {
   return `<div class="runbox" data-code="${encodeURIComponent(code)}">
     ${cap ? `<div class="label" style="padding:8px 14px 0">${cap}</div>` : ""}
     <pre>${_e(code)}</pre>
-    <div class="acts"><button class="b-run">執行</button><button class="b-edit">改改看</button></div>
+    <div class="acts"><button class="b-run">執行</button><button class="b-trace">逐步看</button><button class="b-edit">改改看</button></div>
     <div class="out"></div></div>`;
 }
 /* 程式解剖：parts = [[文字, 編號]]，notes = [[編號, 名稱, 說明]] */
