@@ -89,19 +89,19 @@ function homePage() {
     <div class="step"><div class="n">3</div><div>每課有 <b>生活比喻</b>、<b>小步驟練習</b>（自動判斷對錯）和 <b>小測驗</b>。</div></div>
     <div class="step"><div class="n">4</div><div>自己寫的程式貼到 <b>練習健檢</b>，按 <b>幫我檢查</b> 會告訴你哪裡錯。</div></div>
     <div class="step"><div class="n">5</div><div>符號看不懂點 <b>符號</b>；出現紅字點 <b>錯誤</b>。</div></div>
-  </div>
-  ${resourcesCard()}`;
+  </div>`;
 }
 
 function resourcesCard() {
   return `<div class="card" id="res"><h2>推薦學習資源</h2>
-  <p class="label" style="margin-top:0">都是上網查證過的資源，介紹皆為繁體中文。標「遊戲」的是跟寫遊戲有關的。想打開網站，請到右下角「設定」→「來源與連結」。</p>
-  ${RESOURCES.map(g => `<h3>${g.cat}</h3>` + g.items.map(r => `
+  <p class="label" style="margin-top:0">都是上網查證過的資源，介紹皆為繁體中文。標「遊戲」的是跟寫遊戲有關的。點分類可以展開。</p>
+  ${RESOURCES.map(g => `<details><summary>${g.cat}（${g.items.length} 個）</summary>` + g.items.map(r => `
     <div class="res">
       <div style="font-weight:800;line-height:1.4">${r.n} ${r.tag ? `<span class="ptag ${r.tag === "遊戲" ? "g" : "d"}">${r.tag}</span>` : ""}</div>
       <div class="label">${r.lang}</div>
       <div style="font-size:15px;margin:4px 0">${r.d}</div>
-    </div>`).join("")).join("")}
+      <a class="btn gray go" href="${r.u}" target="_blank" rel="noopener">前往網站</a>
+    </div>`).join("") + `</details>`).join("")}
   <div class="note guess" style="margin-bottom:0"><b class="h">建議順序（推論）</b>本站課程 → 想看影片就搭配「彭彭的課程」→ 不懂的地方用 Python Tutor 看 → 讀《用 Python 發明你自己的遊戲》或 Program Arcade Games 開始做遊戲 → 學會 class 後挑戰中文的小恐龍遊戲教學。</div></div>`;
 }
 
@@ -124,9 +124,9 @@ function settingsPage() {
     <button class="btn gray" onclick="downloadAll()">重新下載離線資料</button></div>
   <div class="card"><h2>學習紀錄</h2><p style="margin-top:0">已完成 ${state.done.length} / ${LESSONS.length} 課。紀錄只存在這台裝置。</p>
     <button class="btn gray" onclick="if(confirm('確定要清除所有學習紀錄嗎？這個動作不能復原。')){state.done=[];state.log={};state.weak={};store.set('done',[]);store.set('log',{});store.set('weak',{});render()}">清除學習紀錄</button></div>
+  ${resourcesCard()}
   <div class="card"><h2>來源與連結</h2>
-    <p class="label" style="margin-top:0">網站裡提到的資料來源和推薦網站都集中在這裡，點一下會開新分頁。</p>
-    <details><summary>推薦學習資源（${RESOURCES.reduce((a, g) => a + g.items.length, 0)} 個）</summary>${RESOURCES.map(g => `<h3>${g.cat}</h3>` + g.items.map(r => link(r.n, r.u)).join("")).join("")}</details>
+    <p class="label" style="margin-top:0">課程內容參考的資料來源都在這裡，點一下會開新分頁。推薦學習資源的網站，在上面每個資源的「前往網站」。</p>
     <details><summary>課程內容參考的來源（${OTHER_SOURCES.length} 個）</summary>${OTHER_SOURCES.map(r => link(r.n, r.u)).join("")}</details>
     <details><summary>新手常見錯誤的參考來源（${mis.length} 個）</summary>${mis.map(u => link(u.replace(/^https?:\/\//, "").split("/")[0], u)).join("")}</details>
   </div>`;
