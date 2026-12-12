@@ -12,8 +12,27 @@ let state = {
   plat: store.get("plat", /iPhone|iPad|Android/i.test(navigator.userAgent) ? "m" : "d"),
   done: store.get("done", []),
   last: store.get("last", 0),
+  log: store.get("log", {}),
+  weak: store.get("weak", {}),
   play: store.get("play", 'name = input("你叫什麼名字？")\nprint("你好，" + name)')
 };
+
+/* ---------- 學習紀錄 ---------- */
+const today = (d = new Date()) => d.toLocaleDateString("sv-SE");
+function logAct(k) {
+  const t = today(); const o = state.log[t] || { l: 0, r: 0, c: 0 };
+  o[k] = (o[k] || 0) + 1; state.log[t] = o; store.set("log", state.log);
+}
+const WEAK_RULES = [
+  [/全形|invalid character/, "全形符號"], [/彎引號/, "彎引號"], [/引號沒有|unterminated string/, "引號沒成對"],
+  [/大寫|字母大寫/, "大小寫打錯"], [/冒號|expected ':'/, "少了冒號"], [/==/, "= 和 == 搞混"],
+  [/縮排|Tab|indent/i, "縮排錯誤"], [/括號|never closed|unmatched/, "括號沒成對"], [/input\(\)|can only concatenate|unsupported operand/, "文字和數字混用"],
+  [/ f|f 字串/, "f 字串忘了 f"], [/乘號|次方/, "運算符號用錯"], [/變數名稱|蓋掉/, "變數命名"], [/無限迴圈/, "無限迴圈"],
+  [/NameError|不認識/, "名字打錯"], [/ValueError|invalid literal|convert/, "轉換數字失敗"], [/ZeroDivision/, "除以零"], [/IndexError/, "編號超出範圍"]];
+function logWeak(msg) {
+  const r = WEAK_RULES.find(([re]) => re.test(msg)); if (!r) return;
+  state.weak[r[1]] = (state.weak[r[1]] || 0) + 1; store.set("weak", state.weak);
+}
 
 /* ---------- 平台切換 ---------- */
 function setPlat(p) {
@@ -32,6 +51,7 @@ window.addEventListener("hashchange", render);
 function setNav(name) { $$(".nav").forEach(b => b.classList.toggle("on", b.dataset.nav === name)); }
 
 function render() {
+  const left = LESSONS.length - state.done.length; const bd = document.getElementById("bdgL"); if (bd) bd.textContent = left || "";
   const h = (location.hash || "#home").slice(1);
   const v = $("#view");
   window.scrollTo(0, 0);
@@ -46,26 +66,52 @@ function render() {
 
 /* ---------- 頁面：總覽 ---------- */
 function homePage() {
-  const n = LESSONS.length, d = state.done.length, pct = Math.round(d / n * 100);
+  const n = LESSONS.length, d = state.done.length;
   const next = LESSONS.findIndex((_, i) => !state.done.includes(i));
   const ni = next === -1 ? n - 1 : next;
+  const t = state.log[today()] || {};
+  const tasks = [
+    [t.l > 0, "完成一課", `上完一課並按「✅ 我學會了」（下一課：第 ${ni} 課）`, `lesson-${ni}`],
+    [t.r > 0, "執行一次程式", "在課程或練習區按「▶ 執行」跑任何一段程式", "play"],
+    [t.c > 0, "健檢一次程式碼", "在練習區按「🩺 幫我檢查」，看看自己哪裡寫錯", "play"]];
+  const okN = tasks.filter(x => x[0]).length;
+  // 7 天
+  const days = [...Array(7)].map((_, i) => { const dt = new Date(); dt.setDate(dt.getDate() - 6 + i); return dt; });
+  const wk = days.map(dt => state.log[today(dt)] || {});
+  const sum = k => wk.reduce((a, o) => a + (o[k] || 0), 0);
+  const active = wk.filter(o => (o.l || 0) + (o.r || 0) + (o.c || 0) > 0).length;
+  const md = dt => `${dt.getMonth() + 1}/${dt.getDate()}`;
+  const wd = "日一二三四五六";
+  const weak = Object.entries(state.weak).sort((x, y) => y[1] - x[1])[0];
   return `
-  <div class="card"><div class="label">學習進度</div>
-    <div class="big">${d} / ${n} 課</div>
-    <div class="bar"><div style="width:${pct}%"></div></div>
-    <div class="label" style="margin-top:6px">完成 ${pct}%（進度只存在這台裝置的瀏覽器裡）</div>
+  <p class="label" style="margin:2px 4px 12px;font-size:17px">課程、練習、符號和錯誤字典都在下方的選單。</p>
+  <div class="card focus">
+    <div class="hd"><h2>今日任務</h2><span class="label" style="font-size:16px;color:var(--text)">完成 ${okN} / 3 項</span></div>
+    ${tasks.map(([ok, tt, ts, h]) => `<button class="task ${ok ? "ok" : ""}" onclick="go('${h}')"><div class="ck">${ok ? "✓" : ""}</div><div><div class="tt">${tt}</div><div class="ts">${ts}</div></div></button>`).join("")}
   </div>
-  <div class="grid2">
-    <div class="card"><div class="label">下一課</div><div style="font-weight:800;font-size:18px;line-height:1.4">${LESSONS[ni].emoji} 第 ${ni} 課</div><div class="label">${LESSONS[ni].title}</div></div>
-    <div class="card"><div class="label">目前模式</div><div style="font-weight:800;font-size:18px;line-height:1.4">${state.plat === "m" ? "📱 手機版" : "💻 電腦版"}</div><div class="label">最上方可切換</div></div>
+  <div class="card cont">
+    <div class="ct">繼續上課：${LESSONS[ni].emoji} 第 ${ni} 課　${LESSONS[ni].title}</div>
+    <div class="cs">已完成 ${d} / ${n} 課　·　${state.plat === "m" ? "📱 手機版" : "💻 電腦版"}（最上方可切換）</div>
+    <div class="bar"><div style="width:${Math.round(d / n * 100)}%"></div></div>
+    <button class="btn" onclick="go('lesson-${ni}')">繼續上課</button>
   </div>
   <div class="card">
-    <h2>動作</h2>
-    <button class="btn" onclick="go('lesson-${ni}')">▶ 繼續上課（第 ${ni} 課）</button>
-    <div class="row" style="margin-top:10px">
-      <button class="btn gray" onclick="go('play')">✏️ 自由練習</button>
-      <button class="btn gray" onclick="go('symbols')">🔣 符號字典</button>
+    <h2>你的弱點<small>從健檢和執行時最常出現的錯誤算出來</small></h2>
+    ${weak ? `<div style="font-weight:800;font-size:22px;margin-top:6px">${weak[0]}</div>
+      <div class="label" style="font-size:16px">累計出現 ${weak[1]} 次</div>
+      <div class="weak"><button class="btn gray" style="flex:0 0 42%" onclick="go('play')">去練習</button><button class="btn" onclick="go('errors')">看錯誤字典</button></div>`
+    : `<div class="label" style="font-size:16px">還沒有資料。在練習區用「🩺 幫我檢查」或執行程式出錯後，這裡會統計你最常犯的錯。</div>`}
+  </div>
+  <div class="card">
+    <h2>這 7 天的學習報告<small>${md(days[0])}～${md(days[6])}・有練習 ${active} 天</small></h2>
+    <div class="days">${days.map((dt, i) => `<div class="${(wk[i].l || 0) + (wk[i].r || 0) + (wk[i].c || 0) > 0 ? "on" : ""}"><i></i>${wd[dt.getDay()]}</div>`).join("")}</div>
+    <div class="stats">
+      <div class="stat"><div class="v">${sum("l")}</div><div class="l">本週完成課數</div></div>
+      <div class="stat"><div class="v">${sum("r")}</div><div class="l">執行程式次數</div></div>
+      <div class="stat"><div class="v">${sum("c")}</div><div class="l">健檢次數</div></div>
+      <div class="stat"><div class="v">${d}</div><div class="l">累計完成課數</div></div>
     </div>
+    <p class="label" style="margin-bottom:0">紀錄只存在這台裝置的瀏覽器裡。</p>
   </div>
   <div class="card">
     <h2>📖 怎麼使用這個網站</h2>
@@ -136,6 +182,7 @@ function lessonPage(i) {
     </div></div>`;
 }
 function toggleDone(i) {
+  if (!state.done.includes(i)) logAct("l");
   state.done = state.done.includes(i) ? state.done.filter(x => x !== i) : [...state.done, i];
   store.set("done", state.done);
   if (state.done.includes(i) && i < LESSONS.length - 1) go("lesson-" + (i + 1)); else render();
@@ -284,6 +331,7 @@ builtins.input = _zh_input
 
 async function runInto(code, out) {
   out.className = "out show";
+  logAct("r");
   let note = "";
   if (/[“”‘’]/.test(code)) {
     code = code.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
@@ -303,6 +351,7 @@ async function runInto(code, out) {
     out.innerHTML = note + (buf ? esc(buf) : `<span class="dim">（程式跑完了，但沒有任何 print 輸出）</span>`);
   } catch (err) {
     out.innerHTML = note + esc(buf) + explainError(String(err.message || err));
+    logWeak(String(err.message || err).trim().split("\n").pop());
   }
 }
 

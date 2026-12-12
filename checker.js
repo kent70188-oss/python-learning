@@ -134,6 +134,7 @@ async function runCheck(src, out) {
   if (!src.trim()) { out.innerHTML = `<span class="dim">沒有程式碼可以檢查。請先貼上或輸入程式。</span>`; return; }
   out.innerHTML = `<span class="dim">🩺 檢查中…（第一次需要下載 Python 執行器）</span>`;
   const issues = checkCode(src);
+  if (typeof logAct === "function") { logAct("c"); issues.forEach(i => logWeak(i.msg)); }
   const py = await pySyntaxCheck(src);
   const lines = src.replace(/\r/g, "").split("\n");
   const bad = new Set(issues.filter(i => i.lvl === "err").map(i => i.ln));
