@@ -46,14 +46,14 @@ ${svgKey(6, 88, 52, "Caps")}${kbRow(["A","S","D","F","G","H","J","K","L",";","'"
 ${svgKey(6, 128, 66, "Shift", true)}${kbRow(["Z","X","C","V","B","N","M",",",".","/"], 128, [",", ".", "/"], 76, 26, 4)}
 <text x="235" y="184" font-size="12" text-anchor="middle" fill="#aaa">黃色＝寫程式常用的鍵</text></svg>`;
 const FIG_BOX = `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg">
-<rect x="20" y="40" width="130" height="90" rx="10" fill="#1a2a44" stroke="#8fc1ff" stroke-width="2"/>
+<rect x="20" y="40" width="130" height="90" rx="10" fill="#2c3440" stroke="#8fc1ff" stroke-width="2"/>
 <rect x="35" y="20" width="100" height="32" rx="6" fill="#ff8fa3"/><text x="85" y="42" text-anchor="middle" font-size="18" fill="#111" font-family="Menlo,monospace">name</text>
 <text x="85" y="100" text-anchor="middle" font-size="20" fill="#ffd479" font-family="Menlo,monospace">"又銘"</text>
-<rect x="190" y="40" width="130" height="90" rx="10" fill="#1a2a44" stroke="#8fc1ff" stroke-width="2"/>
+<rect x="190" y="40" width="130" height="90" rx="10" fill="#2c3440" stroke="#8fc1ff" stroke-width="2"/>
 <rect x="205" y="20" width="100" height="32" rx="6" fill="#ff8fa3"/><text x="255" y="42" text-anchor="middle" font-size="18" fill="#111" font-family="Menlo,monospace">age</text>
 <text x="255" y="100" text-anchor="middle" font-size="24" fill="#7ee0a1" font-family="Menlo,monospace">30</text></svg>`;
 const FIG_IF = `<svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" font-size="15" fill="#eee">
-<rect x="110" y="6" width="120" height="34" rx="8" fill="#26314a"/><text x="170" y="28" text-anchor="middle">開始</text>
+<rect x="110" y="6" width="120" height="34" rx="8" fill="#3d3d40"/><text x="170" y="28" text-anchor="middle">開始</text>
 <line x1="170" y1="40" x2="170" y2="60" stroke="#8c98ad" stroke-width="2"/>
 <polygon points="170,60 280,105 170,150 60,105" fill="#3a2a10" stroke="#f5c542" stroke-width="2"/><text x="170" y="100" text-anchor="middle">score >= 60</text><text x="170" y="120" text-anchor="middle" font-size="13" fill="#f5c542">成立嗎？</text>
 <line x1="60" y1="105" x2="40" y2="105" stroke="#7ee0a1" stroke-width="2"/><line x1="40" y1="105" x2="40" y2="190" stroke="#7ee0a1" stroke-width="2"/><text x="22" y="150" fill="#7ee0a1">是</text>
@@ -61,10 +61,10 @@ const FIG_IF = `<svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" fo
 <rect x="2" y="190" width="150" height="40" rx="8" fill="#12301f" stroke="#7ee0a1"/><text x="77" y="215" text-anchor="middle">印出「及格」</text>
 <rect x="188" y="190" width="150" height="40" rx="8" fill="#3a1520" stroke="#ff8fa3"/><text x="263" y="215" text-anchor="middle">印出「不及格」</text></svg>`;
 const FIG_LIST = `<svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg" font-family="Menlo,monospace">
-${["\"2330\"", "\"2317\"", "\"2454\""].map((t, i) => `<rect x="${20 + i * 105}" y="30" width="95" height="50" rx="8" fill="#1a2a44" stroke="#8fc1ff" stroke-width="2"/><text x="${67 + i * 105}" y="62" text-anchor="middle" font-size="17" fill="#ffd479">${_e(t)}</text><text x="${67 + i * 105}" y="105" text-anchor="middle" font-size="15" fill="#ff8fa3">編號 ${i}</text>`).join("")}
+${["\"2330\"", "\"2317\"", "\"2454\""].map((t, i) => `<rect x="${20 + i * 105}" y="30" width="95" height="50" rx="8" fill="#2c3440" stroke="#8fc1ff" stroke-width="2"/><text x="${67 + i * 105}" y="62" text-anchor="middle" font-size="17" fill="#ffd479">${_e(t)}</text><text x="${67 + i * 105}" y="105" text-anchor="middle" font-size="15" fill="#ff8fa3">編號 ${i}</text>`).join("")}
 <text x="20" y="20" font-size="15" fill="#8c98ad">stocks =</text></svg>`;
 const FIG_LOOP = `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" font-size="14" fill="#eee">
-${["\"2330\"", "\"2317\"", "\"2454\""].map((t, i) => `<rect x="${15 + i * 110}" y="15" width="90" height="36" rx="8" fill="#1a2a44" stroke="#8fc1ff"/><text x="${60 + i * 110}" y="39" text-anchor="middle" font-family="Menlo,monospace" fill="#ffd479">${_e(t)}</text>
+${["\"2330\"", "\"2317\"", "\"2454\""].map((t, i) => `<rect x="${15 + i * 110}" y="15" width="90" height="36" rx="8" fill="#2c3440" stroke="#8fc1ff"/><text x="${60 + i * 110}" y="39" text-anchor="middle" font-family="Menlo,monospace" fill="#ffd479">${_e(t)}</text>
 <line x1="${60 + i * 110}" y1="51" x2="${60 + i * 110}" y2="80" stroke="#7ee0a1" stroke-width="2"/><text x="${60 + i * 110}" y="72" text-anchor="middle" font-size="12" fill="#7ee0a1">第${i + 1}圈</text>
 <rect x="${15 + i * 110}" y="82" width="90" height="50" rx="8" fill="#12301f" stroke="#7ee0a1"/><text x="${60 + i * 110}" y="103" text-anchor="middle" font-size="12">s 裝的是</text><text x="${60 + i * 110}" y="122" text-anchor="middle" font-family="Menlo,monospace" fill="#ffd479">${_e(t)}</text>`).join("")}</svg>`;
 const FIG_FUNC = `<svg viewBox="0 0 340 140" xmlns="http://www.w3.org/2000/svg" font-size="15" fill="#eee">
@@ -74,11 +74,11 @@ const FIG_FUNC = `<svg viewBox="0 0 340 140" xmlns="http://www.w3.org/2000/svg" 
 <line x1="230" y1="65" x2="270" y2="65" stroke="#8c98ad" stroke-width="2"/>
 <text x="280" y="70" fill="#7ee0a1" font-family="Menlo,monospace" font-size="20">7</text><text x="270" y="95" font-size="12" fill="#8c98ad">吐出結果</text><text x="270" y="111" font-size="12" fill="#8c98ad">（return）</text></svg>`;
 const FIG_RUNBOX = `<svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" font-size="14" fill="#eee">
-<rect x="10" y="10" width="320" height="150" rx="12" fill="#0e1420" stroke="#26314a"/>
+<rect x="10" y="10" width="320" height="150" rx="12" fill="#1a1a1c" stroke="#3d3d40"/>
 <text x="26" y="45" font-family="Menlo,monospace" fill="#eee">print("哈囉")</text>
-<rect x="10" y="70" width="160" height="40" fill="#16203a"/><text x="90" y="95" text-anchor="middle" font-weight="bold">▶ 執行</text>
-<rect x="170" y="70" width="160" height="40" fill="#16203a"/><text x="250" y="95" text-anchor="middle" font-weight="bold">✏️ 改改看</text>
-<rect x="10" y="110" width="320" height="50" fill="#05080e"/><text x="26" y="140" font-family="Menlo,monospace">哈囉</text>
+<rect x="10" y="70" width="160" height="40" fill="#2a2a2d"/><text x="90" y="95" text-anchor="middle" font-weight="bold">▶ 執行</text>
+<rect x="170" y="70" width="160" height="40" fill="#2a2a2d"/><text x="250" y="95" text-anchor="middle" font-weight="bold">✏️ 改改看</text>
+<rect x="10" y="110" width="320" height="50" fill="#111113"/><text x="26" y="140" font-family="Menlo,monospace">哈囉</text>
 <text x="90" y="185" text-anchor="middle" fill="#f5c542" font-size="13">① 按這裡跑程式</text><text x="250" y="185" text-anchor="middle" fill="#f5c542" font-size="13">② 搬到練習區修改</text>
 <text x="324" y="140" text-anchor="end" fill="#7ee0a1" font-size="12">③ 結果在這</text></svg>`;
 
