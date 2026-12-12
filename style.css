@@ -216,3 +216,12 @@ input,textarea,select{font-size:16px}
 .gear{border:0;background:transparent;color:var(--text);padding:4px;display:flex}
 .srclink{display:block;background:var(--card);border-radius:10px;padding:10px 12px;margin:8px 0;text-decoration:none;color:var(--text)}.srclink span{display:block;font-size:12px;color:var(--accent);word-break:break-all;margin-top:2px}
 .runbox.static pre{color:#d1d1d6}.static-note{font-size:13px;color:var(--yellow);padding:8px 14px;border-top:1px solid var(--line);background:#2a2614}
+
+/* 排列程式碼 */
+.pz-ans{min-height:60px;border:2px dashed #55555a;border-radius:12px;padding:6px;margin-bottom:10px}
+.pz-empty{color:var(--muted);font-size:14px;padding:12px;text-align:center}
+.pz-pool{display:flex;flex-direction:column;gap:6px}
+.pz-line{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#1a1a1c;border:1.5px solid #48484a;border-radius:10px;padding:10px 12px;margin:3px 0;font-size:15px;color:#f2f2f7;overflow-x:auto}
+.pz-line.in{border-color:var(--accent);background:#14222c}
+.pz-n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);color:var(--onaccent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.card.solved{box-shadow:inset 0 0 0 2px var(--green)}
