@@ -16,10 +16,25 @@ const ANALOGY_FIG = {
 ${RR(150, 22, 170, 150, "#fffbe6", { r: 6 })}${T(235, 46, "工作清單", { fill: C.dark, bold: true })}
 ${[["1. 開燈", 0], ["2. 掃地", 1], ["3. 排牛奶", 2]].map(([s, i]) => `${RR(165, 60 + i * 34, 140, 26, i === 0 ? "#ffe08a" : "#f0ebd0", { r: 5 })}${T(178, 78 + i * 34, s, { fill: C.dark, anchor: "start" })}`).join("")}
 ${AR(115, 75, 160, 73)}${T(170, 198, "從第 1 行開始，一行做完才做下一行", { size: 12, fill: C.y })}`),
-/* 1 半形 vs 全形 */
-1: SVG(`${RR(20, 30, 140, 120, C.card, { r: 12, s: C.g })}${T(90, 105, "(", { size: 56, fill: C.g, mono: true, bold: true })}${T(90, 172, "半形：Python 看得懂", { size: 12, fill: C.g })}
-${RR(180, 30, 140, 120, C.card, { r: 12, s: C.r })}${T(250, 105, "（", { size: 56, fill: C.r, bold: true })}${T(250, 172, "全形：Python 看不懂", { size: 12, fill: C.r })}
-${T(170, 22, "看起來很像，對電腦卻是不同的字", { size: 12, fill: C.dim })}${T(90, 196, "就像收銀機認得 1", { size: 11, fill: C.dim })}${T(250, 196, "卻不認得「一」", { size: 11, fill: C.dim })}`),
+/* 1 半形 vs 全形：雙胞胎、身分證編號不同 */
+1: (() => {
+  const card = (x, ch, title, num, how, ok) => `${RR(x, 34, 150, 128, "#f4f1e8", { r: 10, s: ok ? C.g : C.r, sw: 3 })}
+    ${RR(x + 10, 48, 50, 60, "#ffffff", { r: 6, s: "#cfcfcf", sw: 1 })}${T(x + 35, 90, ch, { size: 34, fill: C.dark, bold: true, mono: true })}
+    ${T(x + 70, 62, title, { size: 13, fill: C.dark, bold: true, anchor: "start" })}
+    ${T(x + 70, 82, "編號", { size: 11, fill: "#666", anchor: "start" })}${T(x + 70, 102, num, { size: 16, fill: ok ? "#1e7a3c" : "#c0392b", bold: true, anchor: "start", mono: true })}
+    ${T(x + 75, 130, how, { size: 11, fill: "#444" })}
+    ${T(x + 75, 151, ok ? "Python 認得" : "Python 不認得", { size: 13, fill: ok ? "#1e7a3c" : "#c0392b", bold: true })}`;
+  /* 用格子畫出寬度：窄格＝半形，寬格＝全形 */
+  const cells = (y, list) => { let x = 20, h = ""; for (const [ch, wide, bad] of list) { const w = wide ? 30 : 17; h += RR(x, y, w - 2, 26, bad ? "#5a1520" : "#2c2c2e", { r: 3, s: bad ? C.r : "#48484a", sw: 1 }) + T(x + (w - 2) / 2, y + 18, ch, { size: 14, fill: bad ? C.r : C.txt, mono: true }); x += w; } return h; };
+  const good = [["p"], ["r"], ["i"], ["n"], ["t"], ["("], ['"'], ["你", 1], ["好", 1], ['"'], [")"]];
+  const bad = [["p"], ["r"], ["i"], ["n"], ["t"], ["（", 1, 1], ["＂", 1, 1], ["你", 1], ["好", 1], ["＂", 1, 1], ["）", 1, 1]];
+  return SVG(`${T(170, 22, "長得像雙胞胎，但「身分證編號」不同", { size: 13, fill: C.y, bold: true })}
+  ${card(14, "(", "半形括號", "40", "英文鍵盤打出來", true)}${card(176, "（", "全形括號", "65288", "注音鍵盤打出來", false)}
+  ${T(20, 190, "電腦只看編號，不看長相。", { size: 12, fill: C.dim, anchor: "start" })}
+  ${T(20, 220, "正確（每格窄窄的）", { size: 12, fill: C.g, anchor: "start" })}${cells(228, good)}
+  ${T(20, 276, "錯誤（紅色格子特別寬，就是全形）", { size: 12, fill: C.r, anchor: "start" })}${cells(284, bad)}
+  ${T(170, 334, "中文字本來就寬，放在引號裡沒問題", { size: 11, fill: C.dim })}`, 346);
+})(),
 /* 2 廣播 */
 2: SVG(`${PERSON(55, 85, C.b)}${RR(80, 92, 30, 12, C.line, { r: 6 })}${CI(114, 98, 8, C.dim)}
 ${T(55, 165, "你寫 print(...)", { size: 12, fill: C.dim })}
