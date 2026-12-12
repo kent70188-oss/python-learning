@@ -166,8 +166,8 @@ ${FIG(BODY_FIG.pckb, "示意圖：電腦鍵盤，黃色是寫程式常用的鍵"
 
 <div class="card"><h2>備用方案：Programiz 線上編譯器</h2>
 <p>如果這個網站的執行器載入失敗，也可以用別的網站練習：</p>
-${M(S(1, "到右下角「設定」→「來源與連結」，點「Programiz 線上編譯器」，會用 <b>Safari</b> 打開。"))}
-${D(S(1, "到右下角「設定」→「來源與連結」，點「Programiz 線上編譯器」，會用瀏覽器打開。"))}
+${M(S(1, "到右下角「設定」→「來源與連結」→「課程內容參考的來源」，點「Programiz 線上編譯器」，會用 <b>Safari</b> 打開。"))}
+${D(S(1, "到右下角「設定」→「來源與連結」→「課程內容參考的來源」，點「Programiz 線上編譯器」，會用瀏覽器打開。"))}
 ${S(2, "標著 <b>main.py</b> 的區域是寫程式的地方，把原本的範例刪掉再輸入。")}
 ${S(3, "按編輯區附近的 <b>Run</b>，結果出現在 <b>Output</b> 區塊。")}
 ${N("fact", "已查證", "該頁面編輯區標示為 main.py，Run 按鈕在 Visualize 旁邊，結果顯示在 Output 區。")}
@@ -878,8 +878,8 @@ ${S(4, "<b>做自己的小遊戲</b><br>例如貪食蛇、太空射擊、平台�
 ${S(5, "<b>（選擇性）換到遊戲引擎</b><br>想做更大型或 3D 的遊戲時，業界常用 Unity（C#）、Godot（GDScript，語法很像 Python）、Unreal（C++）。Python 學到的邏輯可以直接帶過去。")}
 ${N("guess", "推論", "以上路線是一般常見的學習順序，不是唯一正解。哪一步要花多久因人而異。")}
 </div>
-<div class="card"><h2>推薦資源</h2><p>遊戲開發的書和教學網站整理在 <b>總覽</b> 頁最下方「推薦學習資源」。下一步最推薦 <b>Program Arcade Games</b>：從零基礎教到用 pygame 做出有畫面的遊戲，網站版免費。</p>
-<button class="btn" onclick="go('home');setTimeout(()=>document.getElementById('res').scrollIntoView(),50)">打開推薦資源</button></div>
+<div class="card"><h2>推薦資源</h2><p>遊戲開發的書和教學網站整理在右下角 <b>設定</b> 裡的「推薦學習資源」。下一步最推薦 <b>Program Arcade Games</b>：從零基礎教到用 pygame 做出有畫面的遊戲，網站版免費。</p>
+<button class="btn" onclick="go('settings');setTimeout(()=>document.getElementById('res').scrollIntoView(),50)">打開推薦資源</button></div>
 <div class="card"><h2>關於在電腦安裝 Python</h2>
 ${N("fact", "已查證", "Python 官方網站的 Windows 下載頁目前推薦使用新的「<b>Python install manager</b>」安裝（版本 26.5），最新的 Python 版本是 3.15.3。")}
 ${N("guess", "尚未查證", "新版 install manager 的實際安裝畫面、以及 pygame 目前支援哪些 Python 版本，我都還沒確認，所以這裡先不寫步驟。學到這裡時，請跟 Claude 說「教我安裝 Python 和 pygame」，會再查最新資料給你一步步的說明。")}

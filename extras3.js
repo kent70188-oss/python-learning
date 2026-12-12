@@ -124,7 +124,7 @@ const STUDY_CARD = `<div class="card"><h2>學習方法：怎麼學得久、學�
   <li><b>PyWeek</b>：國際 Python 遊戲比賽，規則是<b>一週內從零做出一款遊戲</b>，可以個人或組隊。很多人在這裡做出生平第一款完成的遊戲，很適合當作你的目標。</li>
   <li><b>Python Discord</b>：國際 Python 社群聊天室（英文），有新手提問區，PyWeek 參賽者也在這裡交流。</li>
   </ul>
-  <p class="label" style="margin-bottom:0">網址都在右下角「設定」→「來源與連結」。</p>
+  <p class="label" style="margin-bottom:0">網址都在右下角「設定」→「推薦學習資源」。</p>
 </div>`;
 
 /* 把新內容掛進課程頁 */
