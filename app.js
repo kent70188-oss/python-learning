@@ -486,3 +486,11 @@ function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").
 
 setPlat(state.plat);
 render();
+/* 剛自動更新完，顯示一下提示 */
+try {
+  if (sessionStorage.getItem("pyl_upd") === window.APP_VER && !sessionStorage.getItem("pyl_upd_shown")) {
+    sessionStorage.setItem("pyl_upd_shown", "1");
+    const t = document.createElement("div"); t.className = "toast"; t.textContent = "已自動更新到 v" + window.APP_VER;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 3000);
+  }
+} catch (e) {}
