@@ -126,7 +126,7 @@ ${S(1, "回到主畫面，打開灰色齒輪圖示的 <b>「設定」</b> App。
 ${S(2, "往下滑，點 <b>「一般」</b>。")}
 ${S(3, "點 <b>「鍵盤」</b>。")}
 ${S(4, "找到 <b>「智慧型標點符號」</b>，把右邊的開關關掉（從綠色變灰色）。")}
-${N("fact", "已查證", "「設定」→「一般」→「鍵盤」頁面中確實有「智慧型標點符號」選項（來源：koc.com.tw/archives/274821）。")}
+${N("fact", "已查證", "「設定」→「一般」→「鍵盤」頁面中確實有「智慧型標點符號」選項。")}
 ${N("tip", "也可以關掉「自動大寫」", "同一頁的「自動大寫」也建議關掉，不然打 print 時第一個字母會被自動變成大寫 Print，Python 會看不懂。")}
 ${N("guess", "推論", "這個網站的練習區已經設定成不自動大寫，而且遇到彎引號會自動幫你換掉並提醒你。但在其他地方寫程式時，還是建議關掉這兩個設定。")}
 </div>
@@ -166,11 +166,11 @@ ${FIG(BODY_FIG.pckb, "示意圖：電腦鍵盤，黃色是寫程式常用的鍵"
 
 <div class="card"><h2>備用方案：Programiz 線上編譯器</h2>
 <p>如果這個網站的執行器載入失敗，也可以用別的網站練習：</p>
-${M(S(1, "打開 <b>Safari</b>，在網址列輸入 " + K("programiz.com/python-programming/online-compiler") + "，按「前往」。"))}
-${D(S(1, "打開 <b>Edge</b> 或 <b>Chrome</b>，在網址列輸入 " + K("programiz.com/python-programming/online-compiler") + "，按 Enter。"))}
+${M(S(1, "到右上角「設定」→「來源與連結」，點「Programiz 線上編譯器」，會用 <b>Safari</b> 打開。"))}
+${D(S(1, "到右上角「設定」→「來源與連結」，點「Programiz 線上編譯器」，會用瀏覽器打開。"))}
 ${S(2, "標著 <b>main.py</b> 的區域是寫程式的地方，把原本的範例刪掉再輸入。")}
 ${S(3, "按編輯區附近的 <b>Run</b>，結果出現在 <b>Output</b> 區塊。")}
-${N("fact", "已查證", "該頁面編輯區標示為 main.py，Run 按鈕在 Visualize 旁邊，結果顯示在 Output 區（2026-12-12 查詢）。")}
+${N("fact", "已查證", "該頁面編輯區標示為 main.py，Run 按鈕在 Visualize 旁邊，結果顯示在 Output 區。")}
 </div>
 ${X("把上面那行程式改成印出你自己的名字。按「改改看」搬到練習區修改，再按執行。", "只要改引號裡面的字就好，引號和括號都不要動。", `print("我是又銘")`)}
 `},
@@ -881,7 +881,7 @@ ${N("guess", "推論", "以上路線是一般常見的學習順序，不是唯�
 <div class="card"><h2>推薦資源</h2><p>遊戲開發的書和教學網站整理在 <b>總覽</b> 頁最下方「推薦學習資源」。下一步最推薦 <b>Program Arcade Games</b>：從零基礎教到用 pygame 做出有畫面的遊戲，網站版免費。</p>
 <button class="btn" onclick="go('home');setTimeout(()=>document.getElementById('res').scrollIntoView(),50)">打開推薦資源</button></div>
 <div class="card"><h2>關於在電腦安裝 Python</h2>
-${N("fact", "已查證（2026-12-12）", "python.org 的 Windows 下載頁目前推薦使用新的「<b>Python install manager</b>」安裝（版本 26.5），最新的 Python 版本是 3.15.3。來源：python.org/downloads/windows/")}
+${N("fact", "已查證", "Python 官方網站的 Windows 下載頁目前推薦使用新的「<b>Python install manager</b>」安裝（版本 26.5），最新的 Python 版本是 3.15.3。")}
 ${N("guess", "尚未查證", "新版 install manager 的實際安裝畫面、以及 pygame 目前支援哪些 Python 版本，我都還沒確認，所以這裡先不寫步驟。學到這裡時，請跟 Claude 說「教我安裝 Python 和 pygame」，會再查最新資料給你一步步的說明。")}
 </div>
 `},
@@ -965,24 +965,33 @@ const MISTAKES = [
 { t: "全形符號（中文使用者特有）", d: "用中文輸入法打出的（ ）： ， ＂是全形，Python 看不懂。只有引號裡面的文字可以用全形。", bad: "print（\"哈囉\"）", good: "print(\"哈囉\")", src: ["https://hackmd.io/@yizhewang/rJ0FImAg9"] },
 { t: "變數名稱跟內建函式撞名", d: "例如把變數取名叫 print、list、input，會把原本的功能蓋掉，之後再用就壞了。", bad: "list = [1, 2, 3]\nprint = 5", good: "numbers = [1, 2, 3]\ntotal = 5", src: ["https://codeforces.com/blog/damianwolf", "https://medium.com/@huzaifazahoor654/10-mistakes-newbie-python-developers-make-aaa4d6ca3b7d"] },
 { t: "以為小數計算一定精準", d: "電腦存小數有誤差，0.1 + 0.2 不會剛好等於 0.3。顯示時用 round() 或 f\"{x:.2f}\"。", bad: "print(0.1 + 0.2 == 0.3)", good: "print(round(0.1 + 0.2, 2) == 0.3)", src: ["https://www.activestate.com/blog/top-10-coding-mistakes-in-python-how-to-avoid-them/"] },
-{ t: "大小寫打錯", d: "Python 分大小寫：print 不能寫 Print，True 不能寫 true。（本站整理）", bad: "Print(\"hi\")\nok = true", good: "print(\"hi\")\nok = True", src: ["https://docs.python.org/zh-tw/3/tutorial/controlflow.html"] },
+{ t: "大小寫打錯", d: "Python 分大小寫：print 不能寫 Print，True 不能寫 true。", bad: "Print(\"hi\")\nok = true", good: "print(\"hi\")\nok = True", src: ["https://docs.python.org/zh-tw/3/tutorial/controlflow.html"] },
 ];
 
-/* 學習資源（2026-12-12 上網查證） */
+/* 學習資源（2026-12-12 上網查證；介紹皆為繁體中文，網址不顯示） */
 const RESOURCES = [
-{ cat: "現在就能用（初學）", items: [
- { n: "Python Tutor（程式視覺化）", u: "https://pythontutor.com/", lang: "英文介面", d: "貼上程式按 Visualize，可以一步一步往前、往後看每一行執行時變數怎麼變。看不懂迴圈時特別好用。免費、不用註冊，手機瀏覽器也能開。", tag: "強烈推薦" },
- { n: "Python 官方教學（繁體中文）", u: "https://docs.python.org/zh-tw/3/tutorial/", lang: "繁體中文", d: "Python 官方的入門教學，有正體中文翻譯。內容偏正式，適合學完本站後當作查詢用的參考書。" },
- { n: "常見的 Python 錯誤訊息（王一哲）", u: "https://hackmd.io/@yizhewang/rJ0FImAg9", lang: "繁體中文", d: "台灣老師整理學生最常遇到的錯誤訊息，附截圖與解法，例如縮排錯誤、括號不成對。" },
+{ cat: "國內（中文）", items: [
+ { n: "彭彭的課程：Python 入門教學", u: "https://www.youtube.com/playlist?list=PL-g0fdC5RMboYEyt6QS2iLb_1m7QcgfHk", lang: "中文影片．免費", d: "台灣很多初學者用的免費 YouTube 系列影片，一集一個主題，從安裝、變數、運算、if 判斷、迴圈到函式。看影片學習的人很適合，可以搭配本站的練習一起用。", tag: "推薦" },
+ { n: "清華大學 MOOC：Python 語言程式入門", u: "https://mooc.nthu.edu.tw/", lang: "中文．線上課程．需報名", d: "清大周百祥教授的線上課，有影片、練習題和測驗。強調動手寫程式，也用生活化的比喻幫助記憶。報名有費用，金額和開課時間每年不同，請以官網為準。" },
+ { n: "常見的 Python 錯誤訊息（王一哲）", u: "https://hackmd.io/@yizhewang/rJ0FImAg9", lang: "繁體中文．免費", d: "台灣老師整理學生最常遇到的錯誤訊息，附截圖與解法，例如縮排錯誤、括號不成對。看不懂錯誤時可以查。" },
+ { n: "Python 官方教學（繁體中文）", u: "https://docs.python.org/zh-tw/3/tutorial/", lang: "繁體中文．免費", d: "Python 官方的教學文件，有正體中文翻譯。官方自己說明這份是給已經會一點程式的人看的，不是新手入門，所以建議學完本站之後再當參考書查。" },
+ { n: "初學者 Pygame 實戰：做出 Chrome 小恐龍遊戲", u: "https://vocus.cc/article/6739a977fd89780001b439c1", lang: "繁體中文．免費", d: "一步一步用 pygame 做出 Chrome 離線時的小恐龍跳躍遊戲，閱讀約 60 分鐘。作者提醒會用到大量 class（物件導向），建議先學會 class 再看。", tag: "遊戲" },
+ { n: "交大助教 PyGame 教學", u: "https://github.com/LeeLin2602/PyGame_Tutorial", lang: "繁體中文．免費", d: "大學助教寫的 pygame 入門講義，說明遊戲畫面為什麼會動（每秒刷新很多次）、怎麼開視窗、顯示文字、處理鍵盤滑鼠和播放聲音。", tag: "遊戲" },
+ { n: "Pygame 基本介紹（SIRLA 暑期特訓）", u: "https://hackmd.io/@NetJagaimo/B1scMoNxS", lang: "繁體中文．免費．附錄影", d: "營隊課程講義，附上課錄影。從「遊戲是什麼：輸入、邏輯、輸出」講起，再帶你做躲石頭和太空戰機小遊戲。", tag: "遊戲" },
+ { n: "Pygame Zero 中文文件", u: "https://pygame-zero.readthedocs.io/zh-cn/latest/", lang: "簡體中文．免費", d: "Pygame Zero 是為教學設計的簡化版 pygame，不用先理解複雜的事件迴圈就能做遊戲。文件有從 Scratch 轉到 Python 的教學，例如做一個小鳥穿管子的遊戲。", tag: "遊戲" },
 ]},
-{ cat: "免費完整課程", items: [
- { n: "CS50P：哈佛 Python 入門課", u: "https://cs50.harvard.edu/python/", lang: "英文（影片可開字幕）", d: "哈佛大學的免費課程，給有或沒有程式經驗的人，內容涵蓋函式、變數、判斷、迴圈到物件導向。證書要付費，課程本身免費。適合學完本站後挑戰。" },
- { n: "CS50G：哈佛 2D 遊戲開發入門", u: "https://pll.harvard.edu/subject/programming", lang: "英文", d: "哈佛的免費遊戲開發課程，以超級瑪利歐、寶可夢、憤怒鳥等遊戲為主題。程度比較高，建議會 Python 和 class 之後再看。（連結是哈佛課程列表頁，在裡面找 CS50G）" },
-]},
-{ cat: "遊戲開發（你的最終目標）", items: [
- { n: "Program Arcade Games（用 Python 和 Pygame 做街機遊戲）", u: "https://programarcadegames.com/", lang: "英文，有中文等多語版本", d: "不需要程式基礎，從零教到用 pygame 做出有畫面的遊戲：猜數字遊戲、畫圖、動畫、遊戲手把。作者曾在遊戲業工作 15 年。網站版免費。<b>最適合你的下一本書。</b>", tag: "強烈推薦" },
- { n: "pygame 官方文件", u: "https://www.pygame.org/docs/", lang: "英文", d: "pygame 官方網站，有快速入門範例（開視窗、遊戲迴圈、用 WASD 移動圓形）、新手指南與完整說明。安裝指令是 pip install pygame。" },
- { n: "PyGame 入門（Real Python）", u: "https://realpython.com/tutorials/pygame/", lang: "英文", d: "一步步做出一個完整小遊戲，先講遊戲設計，再講程式碼，每一行都有編號說明。" },
- { n: "Coddy pygame 文件與教學", u: "https://coddy.tech/docs/pygame", lang: "英文", d: "免費的 pygame 參考：遊戲迴圈、繪圖、鍵盤滑鼠、圖片、角色（sprite）、碰撞、文字、音效、動畫。也解釋了 pygame 和社群版 pygame-ce 的差別。" },
+{ cat: "國外（英文，以下是中文介紹）", items: [
+ { n: "Python Tutor：程式視覺化工具", u: "https://pythontutor.com/", lang: "英文介面．免費．免註冊", d: "貼上程式按 Visualize，就能一步一步往前、往後看每一行執行時變數怎麼變化，像本站的「逐步看」。手機瀏覽器也能用。", tag: "推薦" },
+ { n: "Invent Your Own Computer Games with Python（用 Python 發明你自己的遊戲）", u: "https://inventwithpython.com/invent4thed/", lang: "英文．線上免費閱讀", d: "專門寫給從來沒寫過程式的人，每一章做一個遊戲：猜數字、吊死鬼猜字、井字遊戲等，後面幾章用 pygame 做有畫面、動畫和聲音的遊戲。最符合你「學 Python 寫遊戲」的目標。", tag: "遊戲" },
+ { n: "Program Arcade Games（用 Python 和 Pygame 做街機遊戲）", u: "https://programarcadegames.com/", lang: "英文．網站版免費", d: "不需要程式基礎，從零教到用 pygame 做出有畫面的遊戲，包含猜數字、畫圖、動畫和遊戲手把。作者曾在遊戲業工作 15 年。", tag: "遊戲" },
+ { n: "Microsoft：Python 初學者影片（Python for Beginners）", u: "https://aka.ms/PythonBeginnerSeries", lang: "英文影片．免費", d: "微軟出的 44 支短影片，大部分只有幾分鐘，從印出 Hello World、字串、數字、if 判斷，一路講到呼叫 API。適合零碎時間看。" },
+ { n: "Kaggle Learn：Python", u: "https://www.kaggle.com/learn/python", lang: "英文．免費．瀏覽器內練習", d: "約 5 小時的短課程，直接在瀏覽器裡寫程式，內容包含語法、函式、判斷、串列、迴圈、字串和字典。需要註冊免費帳號，完成可拿到證書。" },
+ { n: "freeCodeCamp：Python 認證課程", u: "https://www.freecodecamp.org/", lang: "英文．免費", d: "非營利組織的免費課程，有大量互動練習和專案。做完 5 個認證專案並通過考試，可以拿到免費的 Python 證書。" },
+ { n: "Python for Everybody（給所有人的 Python）", u: "https://www.py4e.com/", lang: "英文．教材免費", d: "密西根大學老師的課，影片、課本、作業都免費，網站內登入就能參加，有自動批改作業。同一門課在 Coursera 上要拿證書需付費。" },
+ { n: "哈佛 CS50P：Python 程式入門", u: "https://cs50.harvard.edu/python/", lang: "英文影片（可開字幕）．免費", d: "哈佛大學的課，給有或沒有經驗、想專門學 Python 的人，從函式、變數、判斷、迴圈一路教到物件導向。課程免費，證書另外付費。" },
+ { n: "哈佛 CS50G：2D 遊戲開發入門", u: "https://pll.harvard.edu/subject/programming", lang: "英文．免費", d: "以超級瑪利歐、寶可夢、憤怒鳥等遊戲為主題的遊戲開發課，程度較高，建議會 Python 和 class 之後再看。（連結是哈佛課程列表頁，在裡面找 CS50G）", tag: "遊戲" },
+ { n: "pygame 官方文件", u: "https://www.pygame.org/docs/", lang: "英文", d: "pygame 官方網站，有快速入門範例（開視窗、遊戲迴圈、用 WASD 移動角色）、新手指南與完整功能說明。", tag: "遊戲" },
+ { n: "Real Python：PyGame 入門", u: "https://realpython.com/pygame-a-primer/", lang: "英文", d: "一步步做出完整的閃避障礙物小遊戲：玩家上下左右移動，躲開從右邊飛來的障礙物。先講遊戲設計，再寫程式。", tag: "遊戲" },
+ { n: "Coddy：pygame 教學與參考", u: "https://coddy.tech/docs/pygame", lang: "英文", d: "免費的 pygame 說明：遊戲迴圈、繪圖、鍵盤滑鼠、圖片、角色（sprite）、碰撞、文字、音效、動畫，也解釋 pygame 和社群版 pygame-ce 的差別。", tag: "遊戲" },
 ]},
 ];
