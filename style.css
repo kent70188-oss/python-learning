@@ -72,8 +72,8 @@ main{padding:14px 14px calc(96px + env(safe-area-inset-bottom));max-width:860px;
 .note.fact{background:#132542;border:1px solid #2a4a80}
 .note.guess{background:#2d1f3d;border:1px solid #5b3b80}
 .note b.h{display:block;margin-bottom:4px}
-.fig{background:#1a1a1c;border:1px solid var(--line);border-radius:14px;padding:10px;margin:12px 0;text-align:center}
-.fig svg{max-width:100%;height:auto}
+.fig{margin:12px 0;text-align:center}
+.fig svg{width:100%;height:auto;display:block;border-radius:14px}
 .fig .cap{font-size:13px;color:var(--muted);margin-top:4px}
 table.t{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
 table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
