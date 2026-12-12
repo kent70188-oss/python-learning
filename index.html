@@ -8,7 +8,28 @@
 <meta name="apple-mobile-web-app-title" content="Python 入門">
 <meta name="theme-color" content="#1c1c1e">
 <title>Python 從零開始</title>
-<link rel="stylesheet" href="style.css?v=1.6">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* ===== 自動更新：每次打開或切回來時，檢查 GitHub 上的最新版本 ===== */
+window.APP_VER = "1.7";
+async function checkUpdate() {
+  try {
+    const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+    const j = await r.json();
+    if (!j.v || j.v === window.APP_VER) return;
+    if (sessionStorage.getItem("pyl_upd") === j.v) return; /* 已經試過一次，避免一直重新載入 */
+    sessionStorage.setItem("pyl_upd", j.v);
+    const u = new URL(location.href);
+    u.searchParams.set("v", j.v);
+    location.replace(u.toString());
+  } catch (e) {}
+}
+checkUpdate();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(); });
+window.addEventListener("pageshow", e => { if (e.persisted) checkUpdate(); });
+</script>
+<link rel="stylesheet" href="style.css?v=1.7">
 </head>
 <body class="plat-m">
 <header class="top">
@@ -17,7 +38,7 @@
     <button id="tabD" class="segbtn" data-plat="d">電腦版</button>
   </div>
   <div class="subbar">
-    <div class="brand">Python 從零開始 <span class="ver">v1.6</span></div>
+    <div class="brand">Python 從零開始 <span class="ver">v1.7</span></div>
     <div class="pyst" id="pyStatus"><span class="dot"></span><span id="pyText">執行器待命</span></div>
   </div>
 </header>
@@ -37,11 +58,11 @@
 ["gesturestart","gesturechange","gestureend"].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
 document.addEventListener("touchmove", e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 </script>
-<script src="lessons.js?v=1.6"></script>
-<script src="figs.js?v=1.6"></script>
-<script src="extras.js?v=1.6"></script>
-<script src="checker.js?v=1.6"></script>
-<script src="trace.js?v=1.6"></script>
-<script src="app.js?v=1.6"></script>
+<script src="lessons.js?v=1.7"></script>
+<script src="figs.js?v=1.7"></script>
+<script src="extras.js?v=1.7"></script>
+<script src="checker.js?v=1.7"></script>
+<script src="trace.js?v=1.7"></script>
+<script src="app.js?v=1.7"></script>
 </body>
 </html>
