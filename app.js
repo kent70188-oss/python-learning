@@ -1,5 +1,5 @@
 /* ===== Python 從零開始：主程式 ===== */
-const PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/pyodide.js";
+const PYODIDE_URL = "pyodide/pyodide.js";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -60,6 +60,7 @@ function render() {
   else if (h === "symbols") { setNav("symbols"); v.innerHTML = symbolsPage(); bindSymSearch(); }
   else if (h === "play") { setNav("play"); v.innerHTML = playPage(); bindPlay(); }
   else if (h === "errors") { setNav("errors"); v.innerHTML = errorsPage(); }
+  else if (h === "settings") { setNav(""); v.innerHTML = settingsPage(); const el = document.getElementById("offInfo"); if (el) el.textContent = offText(); }
   else { setNav("home"); v.innerHTML = homePage(); }
   bindRunboxes();
   bindExtras();
@@ -71,91 +72,65 @@ function homePage() {
   const n = LESSONS.length, d = state.done.length;
   const next = LESSONS.findIndex((_, i) => !state.done.includes(i));
   const ni = next === -1 ? n - 1 : next;
-  const t = state.log[today()] || {};
-  const tasks = [
-    [t.l > 0, "完成一課", `上完一課並按「我學會了」（下一課：第 ${ni} 課）`, `lesson-${ni}`],
-    [t.r > 0, "執行一次程式", "在課程或練習區按「執行」跑任何一段程式", "play"],
-    [t.c > 0, "健檢一次程式碼", "在練習區按「幫我檢查」，看看自己哪裡寫錯", "play"]];
-  const okN = tasks.filter(x => x[0]).length;
-  // 7 天
-  const days = [...Array(7)].map((_, i) => { const dt = new Date(); dt.setDate(dt.getDate() - 6 + i); return dt; });
-  const wk = days.map(dt => state.log[today(dt)] || {});
-  const sum = k => wk.reduce((a, o) => a + (o[k] || 0), 0);
-  const active = wk.filter(o => (o.l || 0) + (o.r || 0) + (o.c || 0) > 0).length;
-  const md = dt => `${dt.getMonth() + 1}/${dt.getDate()}`;
-  const wd = "日一二三四五六";
   const weak = Object.entries(state.weak).sort((x, y) => y[1] - x[1])[0];
   return `
-  <p class="label" style="margin:2px 4px 12px;font-size:17px">課程、練習、符號和錯誤字典都在下方的選單。</p>
-  <div class="card focus">
-    <div class="hd"><h2>今日任務</h2><span class="label" style="font-size:16px;color:var(--text)">完成 ${okN} / 3 項</span></div>
-    ${tasks.map(([ok, tt, ts, h]) => `<button class="task ${ok ? "ok" : ""}" onclick="go('${h}')"><div class="ck">${ok ? "✓" : ""}</div><div><div class="tt">${tt}</div><div class="ts">${ts}</div></div></button>`).join("")}
-  </div>
   <div class="card cont">
     <div class="ct">繼續上課：第 ${ni} 課　${LESSONS[ni].title}</div>
-    <div class="cs">已完成 ${d} / ${n} 課　·　${state.plat === "m" ? "手機版" : "電腦版"}（最上方可切換）</div>
+    <div class="cs">已完成 ${d} / ${n} 課</div>
     <div class="bar"><div style="width:${Math.round(d / n * 100)}%"></div></div>
     <button class="btn" onclick="go('lesson-${ni}')">繼續上課</button>
   </div>
+  ${weak ? `<div class="card"><h2>你的弱點<small>最常出現的錯誤</small></h2>
+    <div style="font-weight:800;font-size:22px">${weak[0]}</div><div class="label" style="font-size:16px">累計出現 ${weak[1]} 次</div>
+    <div class="weak"><button class="btn gray" style="flex:0 0 42%" onclick="go('play')">去練習</button><button class="btn" onclick="go('errors')">看錯誤字典</button></div></div>` : ""}
   <div class="card">
-    <h2>你的弱點<small>從健檢和執行時最常出現的錯誤算出來</small></h2>
-    ${weak ? `<div style="font-weight:800;font-size:22px;margin-top:6px">${weak[0]}</div>
-      <div class="label" style="font-size:16px">累計出現 ${weak[1]} 次</div>
-      <div class="weak"><button class="btn gray" style="flex:0 0 42%" onclick="go('play')">去練習</button><button class="btn" onclick="go('errors')">看錯誤字典</button></div>`
-    : `<div class="label" style="font-size:16px">還沒有資料。在練習區用「幫我檢查」或執行程式出錯後，這裡會統計你最常犯的錯。</div>`}
-  </div>
-  <div class="card">
-    <h2>這 7 天的學習報告<small>${md(days[0])}～${md(days[6])}・有練習 ${active} 天</small></h2>
-    <div class="days">${days.map((dt, i) => `<div class="${(wk[i].l || 0) + (wk[i].r || 0) + (wk[i].c || 0) > 0 ? "on" : ""}"><i></i>${wd[dt.getDay()]}</div>`).join("")}</div>
-    <div class="stats">
-      <div class="stat"><div class="v">${sum("l")}</div><div class="l">本週完成課數</div></div>
-      <div class="stat"><div class="v">${sum("r")}</div><div class="l">執行程式次數</div></div>
-      <div class="stat"><div class="v">${sum("c")}</div><div class="l">健檢次數</div></div>
-      <div class="stat"><div class="v">${d}</div><div class="l">累計完成課數</div></div>
-    </div>
-    <p class="label" style="margin-bottom:0">紀錄只存在這台裝置的瀏覽器裡。</p>
-  </div>
-  <div class="card">
-    <h2>怎麼使用這個網站</h2>
-    <div class="step"><div class="n">1</div><div>最上方選 <b>手機版</b> 或 <b>電腦版</b>。兩個版本的課程內容一樣，差別在「怎麼打字、按哪裡」的說明。</div></div>
-    <div class="step"><div class="n">2</div><div>點下方 <b>課程</b>，從第 0 課開始照順序上。</div></div>
-    <div class="step"><div class="n">3</div><div>看到黑色框框的程式碼，按 <b>執行</b> 就能看到結果；按 <b>逐步看</b> 可以一行一行看電腦怎麼執行，旁邊有中文說明；按 <b>改改看</b> 會把程式碼搬到練習區讓你自己修改。</div></div>
-    <div class="step"><div class="n">4</div><div>每課開頭有 <b>生活比喻</b>，最後有 <b>小步驟練習</b>（寫完會自動判斷對錯）和 <b>小測驗</b>（選擇題）。</div></div>
-    <div class="step"><div class="n">3+</div><div><b>看不懂就按「逐步看」</b>：電腦會一行一行執行，黃色標出正在做哪一行、旁邊用中文說明這行在做什麼，變數盒子和畫面輸出也會跟著變。每課的「生活比喻」、「小步驟練習」（會自動判斷對錯）和「小測驗」都在課文前後。</div></div>
-    <div class="step"><div class="n">5</div><div>看不懂符號就點下方 <b>符號</b>；程式出現紅字錯誤就點 <b>錯誤</b> 查中文解釋。</div></div>
-    <div class="step"><div class="n">6</div><div>自己寫的程式或從別處複製的程式碼，貼到 <b>練習</b> 頁按 <b>幫我檢查</b>，會逐行告訴你哪裡錯、怎麼改。</div></div>
-    <div class="step"><div class="n">7</div><div>每課最後按 <b>我學會了</b>，進度就會記錄下來。</div></div>
-    <div class="note warn"><b class="h">第一次按「執行」要等一下</b>網站要先下載 Python 執行器（約十幾 MB），右上角會顯示「載入中」，變成綠燈「可以執行」就好了。建議第一次在 Wi-Fi 下使用。之後瀏覽器通常會快取，比較快。</div>
-  </div>
-  <button class="btn gray" style="margin:0 0 14px" onclick="document.getElementById('res').scrollIntoView({behavior:'smooth'})">看推薦學習資源（Python Tutor、pygame…）</button>
-  <div class="card only-m">
-    <h2>把這個網站放到 iPhone 主畫面</h2>
-    <p>這樣以後點圖示就能打開，像 App 一樣。</p>
-    <div class="step"><div class="n">1</div><div>用 <b>Safari</b> 打開這個網頁（其他瀏覽器步驟不同）。</div></div>
-    <div class="step"><div class="n">2</div><div>點畫面最下方中間的 <b>分享按鈕</b>（一個方框，上面有向上的箭頭 <span class="key"></span>）。如果看不到工具列，先往上滑一下網頁讓它出現。</div></div>
-    <div class="step"><div class="n">3</div><div>在跳出來的選單往下滑，點 <b>「加入主畫面」</b>。</div></div>
-    <div class="step"><div class="n">4</div><div>右上角點 <b>「新增」</b>。回到主畫面就會看到圖示。</div></div>
-    <div class="note guess"><b class="h">推論（未逐一驗證）</b>不同 iOS 版本的分享按鈕位置可能略有不同（例如在網址列右邊的「⋯」裡）。找不到的話截圖給 Claude 看。</div>
-  </div>
-  <div class="card only-d">
-    <h2>把這個網站加入書籤</h2>
-    <div class="step"><div class="n">1</div><div>在這個網頁上，同時按鍵盤 <span class="key">Ctrl</span> + <span class="key">D</span>。</div></div>
-    <div class="step"><div class="n">2</div><div>跳出小視窗後按 <b>「完成」</b>。之後在瀏覽器書籤列就找得到。</div></div>
+    <h2>怎麼使用</h2>
+    <div class="step"><div class="n">1</div><div>點下方 <b>課程</b>，從第 0 課開始照順序上。</div></div>
+    <div class="step"><div class="n">2</div><div>程式框按 <b>執行</b> 看結果；看不懂就按 <b>逐步看</b>，電腦會一行一行示範；按 <b>改改看</b> 可以自己修改。</div></div>
+    <div class="step"><div class="n">3</div><div>每課有 <b>生活比喻</b>、<b>小步驟練習</b>（自動判斷對錯）和 <b>小測驗</b>。</div></div>
+    <div class="step"><div class="n">4</div><div>自己寫的程式貼到 <b>練習健檢</b>，按 <b>幫我檢查</b> 會告訴你哪裡錯。</div></div>
+    <div class="step"><div class="n">5</div><div>符號看不懂點 <b>符號</b>；出現紅字點 <b>錯誤</b>。</div></div>
   </div>
   ${resourcesCard()}`;
 }
 
 function resourcesCard() {
   return `<div class="card" id="res"><h2>推薦學習資源</h2>
-  <p class="label" style="margin-top:0">以下網站都在 2026-12-12 上網查證過。點連結會開新分頁。</p>
+  <p class="label" style="margin-top:0">都是上網查證過的資源，介紹皆為繁體中文。標「遊戲」的是跟寫遊戲有關的。想打開網站，請到右上角「設定」→「來源與連結」。</p>
   ${RESOURCES.map(g => `<h3>${g.cat}</h3>` + g.items.map(r => `
-    <div style="background:var(--card2);border-radius:12px;padding:12px;margin:8px 0">
-      <div style="font-weight:800">${r.n} ${r.tag ? `<span class="ptag d">${r.tag}</span>` : ""}</div>
+    <div class="res">
+      <div style="font-weight:800;line-height:1.4">${r.n} ${r.tag ? `<span class="ptag ${r.tag === "遊戲" ? "g" : "d"}">${r.tag}</span>` : ""}</div>
       <div class="label">${r.lang}</div>
       <div style="font-size:15px;margin:4px 0">${r.d}</div>
-      <a href="${r.u}" target="_blank" rel="noopener" style="color:#8fc1ff;word-break:break-all;font-size:14px">${r.u}</a>
     </div>`).join("")).join("")}
-  <div class="note guess" style="margin-bottom:0"><b class="h">建議順序（推論）</b>本站 19 課 → 不懂的地方用 Python Tutor 看 → Program Arcade Games 開始做有畫面的遊戲 → 有興趣再上 CS50P / CS50G。</div></div>`;
+  <div class="note guess" style="margin-bottom:0"><b class="h">建議順序（推論）</b>本站課程 → 想看影片就搭配「彭彭的課程」→ 不懂的地方用 Python Tutor 看 → 讀《用 Python 發明你自己的遊戲》或 Program Arcade Games 開始做遊戲 → 學會 class 後挑戰中文的小恐龍遊戲教學。</div></div>`;
+}
+
+/* ---------- 頁面：設定 ---------- */
+const OTHER_SOURCES = [
+  { n: "Programiz 線上編譯器（第 1 課的備用練習網站）", u: "https://www.programiz.com/python-programming/online-compiler/" },
+  { n: "iPhone「智慧型標點符號」設定位置（第 1 課）", u: "https://www.koc.com.tw/archives/274821" },
+  { n: "Python 官方 Windows 下載頁（第 24 課）", u: "https://www.python.org/downloads/windows/" },
+  { n: "pygame 座標說明（第 22 課）", u: "https://dev.to/code_egg/the-practical-guide-to-game-development-with-pygame-introduction-to-pygame-2b3k" },
+  { n: "Pyodide：讓網頁執行 Python 的工具（已內建在本站，可離線使用）", u: "https://pyodide.org/" },
+];
+function settingsPage() {
+  const link = (n, u) => `<a class="srclink" href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(u)}</span></a>`;
+  const mis = [...new Set(MISTAKES.flatMap(m => m.src))];
+  return `<h2 style="margin:4px 4px 12px">設定</h2>
+  <div class="card"><h2>顯示模式</h2>
+    <div class="row"><button class="btn ${state.plat === "m" ? "" : "gray"}" onclick="setPlat('m');render()">手機版</button><button class="btn ${state.plat === "d" ? "" : "gray"}" onclick="setPlat('d');render()">電腦版</button></div></div>
+  <div class="card"><h2>版本與離線使用</h2><p style="margin-top:0">目前版本 v${window.APP_VER}。有網路時打開會自動檢查並更新到最新版。</p>
+    <div id="offInfo" class="label" style="font-size:16px"></div>
+    <button class="btn gray" onclick="downloadAll()">重新下載離線資料</button></div>
+  <div class="card"><h2>學習紀錄</h2><p style="margin-top:0">已完成 ${state.done.length} / ${LESSONS.length} 課。紀錄只存在這台裝置。</p>
+    <button class="btn gray" onclick="if(confirm('確定要清除所有學習紀錄嗎？這個動作不能復原。')){state.done=[];state.log={};state.weak={};store.set('done',[]);store.set('log',{});store.set('weak',{});render()}">清除學習紀錄</button></div>
+  <div class="card"><h2>來源與連結</h2>
+    <p class="label" style="margin-top:0">網站裡提到的資料來源和推薦網站都集中在這裡，點一下會開新分頁。</p>
+    <details><summary>推薦學習資源（${RESOURCES.reduce((a, g) => a + g.items.length, 0)} 個）</summary>${RESOURCES.map(g => `<h3>${g.cat}</h3>` + g.items.map(r => link(r.n, r.u)).join("")).join("")}</details>
+    <details><summary>課程內容參考的來源（${OTHER_SOURCES.length} 個）</summary>${OTHER_SOURCES.map(r => link(r.n, r.u)).join("")}</details>
+    <details><summary>新手常見錯誤的參考來源（${mis.length} 個）</summary>${mis.map(u => link(u.replace(/^https?:\/\//, "").split("/")[0], u)).join("")}</details>
+  </div>`;
 }
 
 /* ---------- 頁面：課程列表 ---------- */
@@ -293,7 +268,7 @@ function errorsPage() {
   return `<h2 style="margin:4px">錯誤訊息中文字典</h2>
   <div class="card"><p style="margin:0">程式出錯時，Python 會印出一段紅色英文。<b>先看最後一行</b>，冒號前面是「錯誤種類」，冒號後面是「原因」。下面依種類解釋。</p></div>
   <div class="card"><h2>新手最常犯的錯（網路整理）</h2>
-  ${MISTAKES.map((m, i) => `<details><summary>${i + 1}. ${m.t}</summary><p>${m.d}</p>${m.bad ? `<div class="label">錯誤寫法</div><div class="runbox"><pre>${esc(m.bad)}</pre></div>` : ""}${m.good ? `<div class="label">正確寫法</div><div class="runbox"><pre>${esc(m.good)}</pre></div>` : ""}<div class="label">來源：${m.src.map(u => `<a href="${u}" target="_blank" rel="noopener" style="color:#8fc1ff;word-break:break-all">${u.replace(/^https?:\/\//, "").split("/")[0]}</a>`).join("、")}</div></details>`).join("")}
+  ${MISTAKES.map((m, i) => `<details><summary>${i + 1}. ${m.t}</summary><p>${m.d}</p>${m.bad ? `<div class="label">錯誤寫法</div><div class="runbox"><pre>${esc(m.bad)}</pre></div>` : ""}${m.good ? `<div class="label">正確寫法</div><div class="runbox"><pre>${esc(m.good)}</pre></div>` : ""}</details>`).join("")}
   <p class="label" style="margin-bottom:0">有程式碼想確認？到 練習 頁貼上，按 幫我檢查。</p></div>
   <h2 style="margin:16px 4px 8px">錯誤訊息逐一解釋</h2>
   ${ERRORS.map(e => `<div class="card"><h2 class="mono" style="color:#ff8fa3;font-size:18px;word-break:break-all">${e.name}</h2>
@@ -389,13 +364,13 @@ let pyReady = null;
 function setStatus(cls, txt) { $(".dot").className = "dot " + cls; $("#pyText").textContent = txt; }
 function loadPy() {
   if (pyReady) return pyReady;
-  setStatus("load", "執行器載入中…");
+  setStatus("load", "執行器啟動中…");
   pyReady = new Promise((res, rej) => {
     const s = document.createElement("script");
     s.src = PYODIDE_URL;
     s.onload = async () => {
       try {
-        const py = await loadPyodide();
+        const py = await loadPyodide({ indexURL: new URL("pyodide/", location.href).href });
         py.runPython(`
 import builtins, js
 def _zh_input(msg=""):
@@ -411,7 +386,7 @@ builtins.input = _zh_input
         setStatus("ok", "可以執行"); res(py);
       } catch (err) { setStatus("err", "載入失敗"); pyReady = null; rej(err); }
     };
-    s.onerror = () => { setStatus("err", "載入失敗（請檢查網路）"); pyReady = null; rej(new Error("network")); };
+    s.onerror = () => { setStatus("err", "載入失敗"); pyReady = null; rej(new Error("network")); };
     document.head.appendChild(s);
   });
   return pyReady;
@@ -425,7 +400,7 @@ async function runInto(code, out) {
     code = code.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
     note = `<span class="dim">（提醒：你的程式裡有「彎引號」“ ”，已自動換成直引號 " 再執行。請到 iPhone「設定」→「一般」→「鍵盤」關掉「智慧型標點符號」。）</span>\n`;
   }
-  out.innerHTML = `<span class="dim">${pyReady ? "執行中…" : "第一次使用，正在下載 Python 執行器，請稍候（可能要 10～30 秒）…"}</span>`;
+  out.innerHTML = `<span class="dim">${pyReady ? "執行中…" : "執行器啟動中，請稍候（第一次可能要 10～30 秒）…"}</span>`;
   let py;
   try { py = await loadPy(); }
   catch (e) { out.innerHTML = `<span class="e">執行器載入失敗。請確認有網路，然後重新整理網頁再試一次。</span>`; return; }
@@ -484,6 +459,19 @@ function translateError(last) {
 
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
+function offText() {
+  const o = window.offlineState || {};
+  if (!("caches" in window)) return "這個瀏覽器不支援離線使用。";
+  if (o.ok) return "離線資料已全部下載，沒有網路也能使用（包含執行程式）。";
+  if (o.total && o.done < o.total) return `離線資料下載中：${o.done} / ${o.total}（請保持網路連線）`;
+  if (o.err) return "離線資料有部分下載失敗，有網路時會再試一次，也可以按下面按鈕重新下載。";
+  return "準備下載離線資料…";
+}
+window.addEventListener("offlineprogress", () => {
+  const el = document.getElementById("offInfo"); if (el) el.textContent = offText();
+  const o = window.offlineState;
+  if (!pyReady && o.total) { if (o.ok) setStatus("ok", "可離線使用"); else if (o.done < o.total) setStatus("load", `下載離線資料 ${o.done}/${o.total}`); }
+});
 setPlat(state.plat);
 render();
 /* 剛自動更新完，顯示一下提示 */

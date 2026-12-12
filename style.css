@@ -212,3 +212,7 @@ body.plat-d .only-m{display:none!important}
 button,a,textarea,input{touch-action:manipulation}
 input,textarea,select{font-size:16px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:var(--green);color:#052b12;font-weight:800;padding:10px 18px;border-radius:20px;z-index:50;font-size:16px}
+.res{background:var(--card2);border-radius:14px;padding:12px;margin:8px 0}.res .go{margin-top:8px;padding:10px;font-size:16px;text-decoration:none}.ptag.g{background:var(--green);color:#052b12}
+.gear{border:0;background:transparent;color:var(--text);padding:4px;display:flex}
+.srclink{display:block;background:var(--card);border-radius:10px;padding:10px 12px;margin:8px 0;text-decoration:none;color:var(--text)}.srclink span{display:block;font-size:12px;color:var(--accent);word-break:break-all;margin-top:2px}
+.runbox.static pre{color:#d1d1d6}.static-note{font-size:13px;color:var(--yellow);padding:8px 14px;border-top:1px solid var(--line);background:#2a2614}
