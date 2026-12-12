@@ -5,7 +5,7 @@
   --code:#1a1a1c;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);
+html,body{overflow-x:hidden;max-width:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;margin:0;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
   font-size:17px;line-height:1.75}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -62,7 +62,7 @@ main{padding:14px 14px calc(96px + env(safe-area-inset-bottom));max-width:860px;
 .lesson p{margin:8px 0}
 .lesson ul,.lesson ol{padding-left:22px;margin:6px 0}
 .lesson li{margin:4px 0}
-.k{background:#3a3a3c;border-radius:6px;padding:1px 7px;font-family:"SF Mono",Menlo,Consolas,monospace;color:#ffd479;white-space:nowrap}
+.k{background:#3a3a3c;border-radius:6px;padding:1px 7px;font-family:"SF Mono",Menlo,Consolas,monospace;color:#ffd479;white-space:normal;overflow-wrap:anywhere}
 .key{display:inline-block;border:1px solid #636366;border-bottom-width:3px;border-radius:7px;padding:0 8px;font-size:15px;background:#2c2c2e;white-space:nowrap}
 .step{display:flex;gap:10px;margin:10px 0}
 .step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;margin-top:2px}
@@ -208,3 +208,6 @@ body.plat-d .only-m{display:none!important}
 .qscore{margin-top:6px}
 
 .afig{margin:4px 0 10px}.afig svg{width:100%;height:auto;display:block;border-radius:14px}
+
+button,a,textarea,input{touch-action:manipulation}
+input,textarea,select{font-size:16px}
