@@ -38,10 +38,9 @@ function logWeak(msg) {
 function setPlat(p) {
   state.plat = p; store.set("plat", p);
   document.body.className = "plat-" + p;
-  $("#tabM").className = "segbtn" + (p === "m" ? " active-m" : "");
-  $("#tabD").className = "segbtn" + (p === "d" ? " active-d" : "");
+
 }
-$$(".segbtn").forEach(b => b.onclick = () => setPlat(b.dataset.plat));
+
 
 /* ---------- 導覽 ---------- */
 function go(hash) { location.hash = hash; }
@@ -60,7 +59,7 @@ function render() {
   else if (h === "symbols") { setNav("symbols"); v.innerHTML = symbolsPage(); bindSymSearch(); }
   else if (h === "play") { setNav("play"); v.innerHTML = playPage(); bindPlay(); }
   else if (h === "errors") { setNav("errors"); v.innerHTML = errorsPage(); }
-  else if (h === "settings") { setNav(""); v.innerHTML = settingsPage(); const el = document.getElementById("offInfo"); if (el) el.textContent = offText(); }
+  else if (h === "settings") { setNav("settings"); v.innerHTML = settingsPage(); const el = document.getElementById("offInfo"); if (el) el.textContent = offText(); }
   else { setNav("home"); v.innerHTML = homePage(); }
   bindRunboxes();
   bindExtras();
@@ -96,7 +95,7 @@ function homePage() {
 
 function resourcesCard() {
   return `<div class="card" id="res"><h2>推薦學習資源</h2>
-  <p class="label" style="margin-top:0">都是上網查證過的資源，介紹皆為繁體中文。標「遊戲」的是跟寫遊戲有關的。想打開網站，請到右上角「設定」→「來源與連結」。</p>
+  <p class="label" style="margin-top:0">都是上網查證過的資源，介紹皆為繁體中文。標「遊戲」的是跟寫遊戲有關的。想打開網站，請到右下角「設定」→「來源與連結」。</p>
   ${RESOURCES.map(g => `<h3>${g.cat}</h3>` + g.items.map(r => `
     <div class="res">
       <div style="font-weight:800;line-height:1.4">${r.n} ${r.tag ? `<span class="ptag ${r.tag === "遊戲" ? "g" : "d"}">${r.tag}</span>` : ""}</div>
@@ -118,7 +117,7 @@ function settingsPage() {
   const link = (n, u) => `<a class="srclink" href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(u)}</span></a>`;
   const mis = [...new Set(MISTAKES.flatMap(m => m.src))];
   return `<h2 style="margin:4px 4px 12px">設定</h2>
-  <div class="card"><h2>顯示模式</h2>
+  <div class="card"><h2>顯示模式</h2><p class="label" style="margin-top:0">課程裡「怎麼打字、按哪裡」的說明會依照這裡的選擇顯示手機版或電腦版。</p>
     <div class="row"><button class="btn ${state.plat === "m" ? "" : "gray"}" onclick="setPlat('m');render()">手機版</button><button class="btn ${state.plat === "d" ? "" : "gray"}" onclick="setPlat('d');render()">電腦版</button></div></div>
   <div class="card"><h2>版本與離線使用</h2><p style="margin-top:0">目前版本 v${window.APP_VER}。有網路時打開會自動檢查並更新到最新版。</p>
     <div id="offInfo" class="label" style="font-size:16px"></div>
