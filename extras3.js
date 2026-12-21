@@ -16,7 +16,7 @@ const PARSONS = {
 
 function parsonsHTML(i) {
   const p = PARSONS[i]; if (!p) return "";
-  return `<div class="card"><h2>排列程式碼<small>把打亂的程式排回正確順序</small></h2>
+  return `<div class="card sec" id="s-pz"><h2>排列程式碼<small>把打亂的程式排回正確順序</small></h2>
     <p class="label" style="margin-top:0">${p.q}。點下面的程式行，它會依序放進上方的框框；點框框裡的行可以拿回來。縮排已經幫你打好了。</p>
     <div class="pz" data-i="${i}"><div class="pz-ans"><div class="pz-empty">（依序點選下面的程式行）</div></div><div class="pz-pool"></div>
     <div class="row" style="margin-top:8px"><button class="btn green pz-chk">檢查</button><button class="btn gray pz-reset" style="flex:0 0 32%">重來</button></div>
@@ -53,9 +53,9 @@ function bindParsons() {
 /* ---------- 先猜再跑 ---------- */
 function predictHTML(i) {
   const x = EXTRA[i]; if (!x || !x.trace || /input\s*\(|random/.test(x.trace)) return "";
-  return `<div class="card"><h2>先猜猜看<small>先猜，再執行對答案</small></h2>
+  return `<div class="card sec" id="s-pred"><h2>先猜猜看<small>先猜，再執行對答案</small></h2>
     <p class="label" style="margin-top:0">研究發現，先自己預測結果再執行，比直接看答案記得更牢。不用怕猜錯，猜錯才是學到東西的時候。</p>
-    <div class="runbox"><pre>${esc(x.trace)}</pre></div>
+    <div class="runbox">${RBHEAD("guess.py")}${PRE(x.trace)}</div>
     <div class="label">你覺得畫面會印出什麼？（每一行印出的東西寫一行）</div>
     <textarea class="editor small pd-in" data-i="${i}" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="在這裡寫你的猜測…"></textarea>
     <button class="btn pd-go" data-i="${i}">對答案</button><div class="out pd-out"></div></div>`;

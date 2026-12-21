@@ -2,8 +2,9 @@
 const C = { bg: "#ffffff", card: "#f2f2f7", line: "#8e8e93", txt: "#1c1c1e", dim: "#6e6e73", y: "#c27c00", g: "#1f9d4c", b: "#0a7bd6", r: "#e0364f", p: "#8e44ad", o: "#e67e22", skin: "#f5c99b", hair: "#3b2a20", dark: "#1c1c1e",
   fy: "#ffd60a", fg: "#34c759", fb: "#64c8ff", fr: "#ff8a9a", fp: "#d7a6ff", fo: "#ffb86b", lg: "#e7f7ec", lr: "#fdecef", ly: "#fff6d9", lb: "#e8f3fd" };
 const DEFS = `<defs>
-<linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f7f9"/></linearGradient>
-<linearGradient id="gBg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4f6fb"/></linearGradient>
+<linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1fbf4"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#fdf8ec"/></linearGradient>
+<linearGradient id="gBg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef6ff"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f1ff"/></linearGradient>
+<pattern id="pDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#1c1c1e" opacity=".07"/></pattern>
 <linearGradient id="gShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
 <filter id="fSh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1c1c1e" flood-opacity=".16"/></filter>
 <filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -35,7 +36,7 @@ const PERSON = (x, y, shirt = C.fb, o = {}) => {
 };
 const BUBBLE = (x, y, w, h, s, tx, ty, o = {}) => `<g filter="url(#fSh)"><polygon points="${tx},${ty} ${x + w * 0.3},${y + h - 1} ${x + w * 0.3 + 14},${y + h - 1}" fill="${o.f || "#ffffff"}" stroke="#d1d1d6" stroke-width="1.5"/>${RR(x, y, w, h, o.f || "#ffffff", { r: 14, flat: 1, s: "#d1d1d6", sw: 1.5 })}<polygon points="${tx},${ty - 3} ${x + w * 0.3 + 1.5},${y + h - 2} ${x + w * 0.3 + 12.5},${y + h - 2}" fill="${o.f || "#ffffff"}"/></g>${T(x + w / 2, y + h / 2 + 5, s, { fill: o.c || C.dark, size: o.size || 14, bold: true, mono: o.mono })}`;
 const CHIP = (x, y, s, col = C.y) => { const w = s.length * 13 + 22; return `${RR(x - w / 2, y - 15, w, 24, "#1c1c1e0d", { r: 12, flat: 1 })}${T(x, y + 2, s, { size: 12, fill: col, bold: true })}`; };
-const SVG = (inner, h = 210, bg = "gBg") => `<svg viewBox="0 0 340 ${h}" xmlns="http://www.w3.org/2000/svg" role="img">${DEFS}<rect x="0.5" y="0.5" width="339" height="${h - 1}" rx="14" fill="url(#${bg})" stroke="#e5e5ea"/>${inner}</svg>`;
+const SVG = (inner, h = 210, bg = "gBg") => `<svg viewBox="0 0 340 ${h}" xmlns="http://www.w3.org/2000/svg" role="img">${DEFS}<rect x="0" y="0" width="340" height="${h}" rx="16" fill="url(#${bg})"/><rect x="0" y="0" width="340" height="${h}" rx="16" fill="url(#pDots)"/>${inner}</svg>`;
 const SVGB = (inner, h = 210) => SVG(inner, h, "gBg2");
 
 const ANALOGY_FIG = {

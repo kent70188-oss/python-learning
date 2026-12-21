@@ -64,32 +64,63 @@ function render() {
   bindRunboxes();
   bindExtras();
   bindSymbar();
+  buildToc();
 }
+function buildToc() {
+  const t = document.getElementById("toc"); if (!t) return;
+  const names = { "s-analogy": "生活比喻", "s-body": "課文", "s-pred": "先猜猜看", "s-trace": "逐步看", "s-prac": "練習", "s-pz": "排列程式碼", "s-quiz": "小測驗" };
+  const order = ["s-analogy", "s-body", "s-pred", "s-trace", "s-prac", "s-pz", "s-quiz"];
+  t.innerHTML = order.filter(id => document.getElementById(id)).map(id => `<button data-to="${id}">${names[id]}</button>`).join("");
+  t.querySelectorAll("button").forEach(b => b.onclick = () => document.getElementById(b.dataset.to).scrollIntoView({ behavior: "smooth", block: "start" }));
+}
+
+/* ---------- 章節 ---------- */
+const CHAPTERS = [
+  { n: "入門準備", from: 0, to: 4, c: "#5ac8fa", d: "程式是什麼、鍵盤、print、看懂錯誤" },
+  { n: "資料與變數", from: 5, to: 9, c: "#34c759", d: "變數、資料種類、運算、輸入、f 字串" },
+  { n: "判斷與迴圈", from: 10, to: 14, c: "#ffb340", d: "if、串列、for、while、函式" },
+  { n: "做出小遊戲", from: 15, to: 17, c: "#ff6b81", d: "亂數、剪刀石頭布、打怪 RPG" },
+  { n: "寫遊戲前的進階", from: 18, to: 23, c: "#bf8cff", d: "字典、字串、try、class、pygame、碰撞" },
+  { n: "下一步", from: 24, to: 99, c: "#a1a1a6", d: "學習路線、學習方法、社群" },
+];
+const chapterOf = i => CHAPTERS.findIndex(c => i >= c.from && i <= c.to);
+const chDone = c => { let t = 0, d = 0; for (let i = c.from; i <= Math.min(c.to, LESSONS.length - 1); i++) { t++; if (state.done.includes(i)) d++; } return [d, t]; };
+const RING = (pct, size = 88, col = "var(--accent)") => { const r = size / 2 - 7, L = 2 * Math.PI * r; return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="ring"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="#3a3a3c" stroke-width="8" fill="none"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${col}" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - pct)}" transform="rotate(-90 ${size / 2} ${size / 2})"/><text x="50%" y="54%" text-anchor="middle" font-size="${size / 4.4}" font-weight="800" fill="#f2f2f7">${Math.round(pct * 100)}%</text></svg>`; };
 
 /* ---------- 頁面：總覽 ---------- */
 function homePage() {
   const n = LESSONS.length, d = state.done.length;
   const next = LESSONS.findIndex((_, i) => !state.done.includes(i));
   const ni = next === -1 ? n - 1 : next;
+  const ci = chapterOf(ni), ch = CHAPTERS[ci];
   const weak = Object.entries(state.weak).sort((x, y) => y[1] - x[1])[0];
+  const thumb = (typeof ANALOGY_FIG !== "undefined" && ANALOGY_FIG[ni]) ? `<div class="thumb">${ANALOGY_FIG[ni]}</div>` : "";
   return `
+  <div class="hero">
+    <div class="hero-txt"><div class="eyebrow">學習進度</div><div class="hero-big">${d}<span> / ${n} 課</span></div><div class="label">${d === 0 ? "從第 0 課開始吧！" : d === n ? "全部完成了，太強了！" : "繼續保持，一次一小步。"}</div></div>
+    ${RING(d / n)}
+  </div>
   <div class="card cont">
-    <div class="ct">繼續上課：第 ${ni} 課　${LESSONS[ni].title}</div>
-    <div class="cs">已完成 ${d} / ${n} 課</div>
-    <div class="bar"><div style="width:${Math.round(d / n * 100)}%"></div></div>
+    <div class="eyebrow" style="color:${ch.c}">第 ${ci + 1} 章・${ch.n}</div>
+    <div class="ct">第 ${ni} 課　${LESSONS[ni].title}</div>
+    ${thumb}
     <button class="btn" onclick="go('lesson-${ni}')">繼續上課</button>
   </div>
+  ${typeof updatesHomeCard === "function" ? updatesHomeCard() : ""}
+  <div class="sect-title">章節</div>
+  <div class="chgrid">${CHAPTERS.map((c, k) => { const [cd, ct] = chDone(c); return ct ? `<button class="chcard" onclick="go('lessons');setTimeout(()=>{const e=document.getElementById('ch-${k}');e&&e.scrollIntoView({behavior:'smooth'})},60)" style="--c:${c.c}">
+      <div class="chno">第 ${k + 1} 章</div><div class="chname">${c.n}</div><div class="chdesc">${c.d}</div>
+      <div class="bar"><div style="width:${Math.round(cd / ct * 100)}%;background:${c.c}"></div></div><div class="chcount">${cd} / ${ct} 課</div></button>` : ""; }).join("")}</div>
   ${weak ? `<div class="card"><h2>你的弱點<small>最常出現的錯誤</small></h2>
     <div style="font-weight:800;font-size:22px">${weak[0]}</div><div class="label" style="font-size:16px">累計出現 ${weak[1]} 次</div>
     <div class="weak"><button class="btn gray" style="flex:0 0 42%" onclick="go('play')">去練習</button><button class="btn" onclick="go('errors')">看錯誤字典</button></div></div>` : ""}
-  <div class="card">
-    <h2>怎麼使用</h2>
+  <details class="card howto"><summary><b>怎麼使用這個網站</b></summary>
     <div class="step"><div class="n">1</div><div>點下方 <b>課程</b>，從第 0 課開始照順序上。</div></div>
     <div class="step"><div class="n">2</div><div>程式框按 <b>執行</b> 看結果；看不懂就按 <b>逐步看</b>，電腦會一行一行示範；按 <b>改改看</b> 可以自己修改。</div></div>
-    <div class="step"><div class="n">3</div><div>每課有 <b>生活比喻</b>、<b>小步驟練習</b>（自動判斷對錯）和 <b>小測驗</b>。</div></div>
-    <div class="step"><div class="n">4</div><div>自己寫的程式貼到 <b>練習健檢</b>，按 <b>幫我檢查</b> 會告訴你哪裡錯。</div></div>
+    <div class="step"><div class="n">3</div><div>每課有 <b>生活比喻</b>、<b>先猜猜看</b>、<b>小步驟練習</b>、<b>排列程式碼</b> 和 <b>小測驗</b>，可以用課程頁上方的標籤直接跳過去。</div></div>
+    <div class="step"><div class="n">4</div><div>自己寫的程式貼到 <b>練習</b>，按 <b>幫我檢查</b> 會告訴你哪裡錯。</div></div>
     <div class="step"><div class="n">5</div><div>符號看不懂點 <b>符號</b>；出現紅字點 <b>錯誤</b>。</div></div>
-  </div>`;
+  </details>`;
 }
 
 function resourcesCard() {
@@ -116,7 +147,7 @@ const OTHER_SOURCES = [
 function settingsPage() {
   const link = (n, u) => `<a class="srclink" href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(u)}</span></a>`;
   const mis = [...new Set(MISTAKES.flatMap(m => m.src))];
-  return `<h2 style="margin:4px 4px 12px">設定</h2>
+  return `<h1 class="ptitle">設定</h1>
   <div class="card"><h2>顯示模式</h2><p class="label" style="margin-top:0">課程裡「怎麼打字、按哪裡」的說明會依照這裡的選擇顯示手機版或電腦版。</p>
     <div class="row"><button class="btn ${state.plat === "m" ? "" : "gray"}" onclick="setPlat('m');render()">手機版</button><button class="btn ${state.plat === "d" ? "" : "gray"}" onclick="setPlat('d');render()">電腦版</button></div></div>
   <div class="card"><h2>版本與離線使用</h2><p style="margin-top:0">目前版本 v${window.APP_VER}。有網路時打開會自動檢查並更新到最新版。</p>
@@ -134,23 +165,33 @@ function settingsPage() {
 
 /* ---------- 頁面：課程列表 ---------- */
 function lessonList() {
-  return `<h2 style="margin:4px 4px 12px">全部課程</h2>` + LESSONS.map((l, i) => `
-    <button class="litem ${state.done.includes(i) ? "done" : ""}" onclick="go('lesson-${i}')">
-      <div class="num">${state.done.includes(i) ? "✓" : i}</div>
-      <div><div class="t">${l.title}</div><div class="s">${l.goal}</div></div>
-      <div class="arr">›</div>
-    </button>`).join("");
+  return `<h1 class="ptitle">課程</h1>` + CHAPTERS.map((c, k) => {
+    const [cd, ct] = chDone(c); if (!ct) return "";
+    let rows = "";
+    for (let i = c.from; i <= Math.min(c.to, LESSONS.length - 1); i++) {
+      const l = LESSONS[i], dn = state.done.includes(i), isNext = !dn && LESSONS.findIndex((_, j) => !state.done.includes(j)) === i;
+      rows += `<button class="litem ${dn ? "done" : ""} ${isNext ? "next" : ""}" onclick="go('lesson-${i}')" style="--c:${c.c}">
+        <div class="num">${dn ? "✓" : i}</div><div class="lt"><div class="t">${l.title}</div><div class="s">${l.goal}</div></div>${isNext ? `<span class="nexttag">下一課</span>` : `<div class="arr">›</div>`}</button>`;
+    }
+    return `<div class="chhead" id="ch-${k}" style="--c:${c.c}"><div><div class="chno">第 ${k + 1} 章</div><div class="chname">${c.n}</div></div>${RING(cd / ct, 52, c.c)}</div><div class="chlist">${rows}</div>`;
+  }).join("");
 }
 
 /* ---------- 頁面：單一課程 ---------- */
 function lessonPage(i) {
   const l = LESSONS[i]; if (!l) return "找不到這一課";
   const done = state.done.includes(i);
+  const ci = chapterOf(i), ch = CHAPTERS[ci];
   return `<div class="lesson">
-    <div class="label">第 ${i} 課（共 ${LESSONS.length} 課：第 0～${LESSONS.length - 1} 課）</div>
-    <h1>${l.title}</h1>
-    <div class="goal">這課目標：${l.goal}</div>
+    <div class="lhero" style="--c:${ch.c}">
+      <div class="eyebrow" style="color:${ch.c}">第 ${ci + 1} 章・${ch.n}　｜　第 ${i} 課</div>
+      <h1>${l.title}</h1>
+      <div class="goal"><b>這課目標</b>${l.goal}</div>
+      <div class="lprog"><div style="width:${Math.round((i + 1) / LESSONS.length * 100)}%;background:${ch.c}"></div></div>
+    </div>
+    <div class="toc" id="toc"></div>
     ${extraTop(i)}
+    <div class="sec" id="s-body"></div>
     ${l.body}
     ${extraBottom(i)}
     <div class="card" style="margin-top:20px">
@@ -165,17 +206,17 @@ function lessonPage(i) {
 function extraTop(i) {
   const x = EXTRA[i]; if (!x || !x.analogy) return "";
   const fig = (typeof ANALOGY_FIG !== "undefined" && ANALOGY_FIG[i]) ? `<div class="afig">${ANALOGY_FIG[i]}</div>` : "";
-  return `<div class="card analogy"><div class="tagline">生活比喻</div>${fig}${x.analogy}</div>`;
+  return `<div class="card analogy sec" id="s-analogy"><div class="tagline">生活比喻</div>${fig}${x.analogy}</div>`;
 }
 function extraBottom(i) {
   const x = EXTRA[i]; if (!x) return "";
   let h = "";
-  if (x.trace) h += `<div class="card"><h2>一步一步看電腦怎麼執行</h2>
+  if (x.trace) h += `<div class="card sec" id="s-trace"><h2>一步一步看電腦怎麼執行</h2>
     <p class="label" style="margin-top:0">${x.traceNote || "按「開始逐步執行」，再一直按「下一步」，看電腦一行一行做了什麼。"}</p>
-    <div class="runbox" data-code="${encodeURIComponent(x.trace)}"><pre>${esc(x.trace)}</pre>
+    <div class="runbox" data-code="${encodeURIComponent(x.trace)}">${RBHEAD("trace.py")}${PRE(x.trace)}
     <div class="acts"><button class="b-trace">開始逐步執行</button><button class="b-run">直接執行</button><button class="b-edit">改改看</button></div><div class="out"></div></div>
     <p class="label" style="margin-bottom:0">小提醒：上面每個程式框都有「逐步看」按鈕，看不懂的範例都可以這樣一步一步看。</p></div>`;
-  if (x.practice && x.practice.length) h += `<div class="card"><h2>小步驟練習<small>寫好按「執行並檢查」，會自動判斷對不對</small></h2>
+  if (x.practice && x.practice.length) h += `<div class="card sec" id="s-prac"><h2>小步驟練習<small>寫好按「執行並檢查」，會自動判斷對不對</small></h2>
     ${x.practice.map((p, k) => `<div class="prac" data-i="${i}" data-k="${k}">
       <div class="q"><b>第 ${k + 1} 題</b>　${p.q}</div>
       ${symbar("pr" + i + "_" + k)}
@@ -183,7 +224,7 @@ function extraBottom(i) {
       <div class="row" style="margin-top:8px"><button class="btn green p-chk">執行並檢查</button><button class="btn gray p-trace" style="flex:0 0 30%">逐步看</button></div>
       <div class="row" style="margin-top:8px"><button class="btn gray p-hint">提示</button><button class="btn gray p-ans">看答案</button><button class="btn gray p-reset">重來</button></div>
       <div class="out p-out"></div><div class="trace-host"></div></div>`).join("")}</div>`;
-  if (x.quiz && x.quiz.length) h += `<div class="card"><h2>小測驗<small>點選你覺得對的答案</small></h2>
+  if (x.quiz && x.quiz.length) h += `<div class="card sec" id="s-quiz"><h2>小測驗<small>點選你覺得對的答案</small></h2>
     ${x.quiz.map((q, k) => `<div class="quiz" data-i="${i}" data-k="${k}"><div class="q"><b>${k + 1}.</b> ${q.q}</div>
       ${q.o.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}<div class="why"></div></div>`).join("")}
     <div class="qscore label"></div></div>`;
@@ -245,7 +286,7 @@ function toggleDone(i) {
 
 /* ---------- 頁面：符號字典 ---------- */
 function symbolsPage() {
-  return `<h2 style="margin:4px">符號與英文單字字典</h2>
+  return `<h1 class="ptitle">符號與英文單字字典</h1>
   <p class="label" style="margin:4px 4px 10px">程式裡每個符號、英文字的意思。可以搜尋，例如輸入「冒號」或「print」。</p>
   <input class="search" id="symq" placeholder="搜尋符號或中文…" autocapitalize="off" autocorrect="off">
   <div id="symlist">${symItems("")}</div>`;
@@ -264,7 +305,7 @@ function bindSymSearch() { const q = $("#symq"); q.oninput = () => $("#symlist")
 
 /* ---------- 頁面：錯誤字典 ---------- */
 function errorsPage() {
-  return `<h2 style="margin:4px">錯誤訊息中文字典</h2>
+  return `<h1 class="ptitle">錯誤訊息中文字典</h1>
   <div class="card"><p style="margin:0">程式出錯時，Python 會印出一段紅色英文。<b>先看最後一行</b>，冒號前面是「錯誤種類」，冒號後面是「原因」。下面依種類解釋。</p></div>
   <div class="card"><h2>新手最常犯的錯（網路整理）</h2>
   ${MISTAKES.map((m, i) => `<details><summary>${i + 1}. ${m.t}</summary><p>${m.d}</p>${m.bad ? `<div class="label">錯誤寫法</div><div class="runbox"><pre>${esc(m.bad)}</pre></div>` : ""}${m.good ? `<div class="label">正確寫法</div><div class="runbox"><pre>${esc(m.good)}</pre></div>` : ""}</details>`).join("")}
@@ -282,7 +323,7 @@ function symbar(target) {
   return `<div class="symbar">${SYMS.map(s => `<button data-t="${target}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
 }
 function playPage() {
-  return `<h2 style="margin:4px">練習 ＆ 程式健檢</h2>
+  return `<h1 class="ptitle">練習 ＆ 程式健檢</h1>
   <p class="label" style="margin:4px">在下面寫程式或<b>貼上別處的程式碼</b>，按「幫我檢查」會逐行找出錯誤並教你怎麼改；按「執行」實際跑跑看。內容會自動暫存在這台裝置。</p>
   <div class="note tip only-m"><b class="h">怎麼把程式碼貼進來</b>
     ① 在別的地方（例如備忘錄、LINE、Claude 的回覆）長按程式碼 →「全選」或拖曳選取範圍 →「拷貝」。<br>

@@ -1,6 +1,6 @@
 /* ===== 進階課程：寫遊戲之前要會的（第 18～23 課） ===== */
 /* 不能在網頁執行的程式碼（例如 pygame）用這個顯示 */
-const CODE = (code, cap) => `<div class="runbox static">${cap ? `<div class="label" style="padding:8px 14px 0">${cap}</div>` : ""}<pre>${_e(code.replace(/^\n/, "").replace(/\s+$/, ""))}</pre><div class="static-note">這段要在電腦安裝 Python 和 pygame 後才能執行，網頁裡不能跑。先看懂就好。</div></div>`;
+const CODE = (code, cap) => `<div class="runbox static">${RBHEAD(cap || "game.py")}${PRE(code)}<div class="static-note">這段要在電腦安裝 Python 和 pygame 後才能執行，網頁裡不能跑。先看懂就好。</div></div>`;
 
 /* 新插圖 */
 Object.assign(BODY_FIG, {

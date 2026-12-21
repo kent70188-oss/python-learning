@@ -2,11 +2,11 @@
 const _e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /* 可執行程式框 */
+const PRE = code => `<pre class="code">${String(code).replace(/^\n/, "").replace(/\s+$/, "").split("\n").map(l => `<span class="l">${_e(l) || " "}</span>`).join("")}</pre>`;
+const RBHEAD = (name) => `<div class="rb-head"><span class="dots"><i></i><i></i><i></i></span><span class="fn">${name || "main.py"}</span></div>`;
 function R(code, cap) {
   code = code.replace(/^\n/, "").replace(/\s+$/, "");
-  return `<div class="runbox" data-code="${encodeURIComponent(code)}">
-    ${cap ? `<div class="label" style="padding:8px 14px 0">${cap}</div>` : ""}
-    <pre>${_e(code)}</pre>
+  return `<div class="runbox" data-code="${encodeURIComponent(code)}">${RBHEAD(cap)}${PRE(code)}
     <div class="acts"><button class="b-run">執行</button><button class="b-trace">逐步看</button><button class="b-edit">改改看</button></div>
     <div class="out"></div></div>`;
 }
