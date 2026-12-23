@@ -213,8 +213,8 @@ function lessonPage(i) {
 /* ---------- 每課補充 ---------- */
 function extraTop(i) {
   const x = EXTRA[i]; if (!x || !x.analogy) return "";
-  const fig = (typeof ANALOGY_FIG !== "undefined" && ANALOGY_FIG[i]) ? `<div class="afig">${ANALOGY_FIG[i]}</div>` : "";
-  return `<div class="card analogy sec" id="s-analogy"><div class="tagline">生活比喻</div>${artHTML(i)}${fig}${x.analogy}</div>`;
+  const fig = artHTML(i, true) || (ANALOGY_FIG[i] ? `<div class="afig">${ANALOGY_FIG[i]}</div>` : "");
+  return `<div class="card analogy sec" id="s-analogy"><div class="tagline">生活比喻</div>${fig}${x.analogy}</div>`;
 }
 function extraBottom(i) {
   const x = EXTRA[i]; if (!x) return "";

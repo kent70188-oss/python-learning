@@ -172,9 +172,34 @@ table.t th{font-size:13px;letter-spacing:.04em}
 }
 
 /* v4.0：課程插畫 */
-.art{position:relative;container-type:inline-size;margin:4px 0 12px;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.3);background:#86c3cd}
+.art{container-type:inline-size;margin:4px 0 14px;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.3);background:#fbfdfc}
+.art-in{position:relative}
 .thumb .art{margin:0}
 .art img{display:block;width:100%;height:auto}
 .art-say{position:absolute;max-width:40%;background:#fff;color:#1b2b3a;border:2px solid #1b2b3a;border-radius:16px;padding:5px 12px;font-size:clamp(13px,4.3cqw,24px);text-wrap:balance;font-weight:800;line-height:1.35;box-shadow:2px 3px 0 #1b2b3a}
 .art-say.tl{left:10px;top:10px}.art-say.tr{right:12px;top:10px}.art-say.ml{left:10px;top:42%}.art-say.mr{right:12px;top:42%}
 .art-code{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);box-sizing:border-box;background:rgba(20,34,46,.9);color:#d9fbf6;border-radius:9px;padding:3px 11px;font:700 clamp(13px,3.8cqw,21px)/1.6 "SF Mono",Menlo,Consolas,"PingFang TC",monospace;white-space:pre-wrap}
+/* 疊在插畫上的教學內容 */
+.art figcaption{padding:9px 12px;text-align:center;color:#1b2b3a;font-weight:700;font-size:clamp(13px,4.2cqw,20px);line-height:1.5;text-wrap:balance}
+.ab,.ac{box-sizing:border-box;background:rgba(251,253,252,.94);color:#1b2b3a;border:2px solid #1b2b3a;border-radius:10px;font-size:clamp(11.5px,4.1cqw,23px);font-weight:700;line-height:1.45}
+.ab{position:absolute;padding:1.6cqw 2.2cqw;box-shadow:2px 3px 0 #1b2b3a}
+.at{display:block;text-align:center;font-weight:900;border-bottom:2px solid #f26b5c;margin-bottom:.8cqw}
+.al{white-space:nowrap}.al mark{display:block;background:#ffdc7d;color:inherit;border-radius:5px;padding:0 3px;margin:0 -3px}
+.al em{font-style:normal;color:#5f7480}
+.art code{all:unset;font-family:"SF Mono",Menlo,Consolas,"PingFang TC",monospace;font-weight:700;font-size:.93em;white-space:pre}
+.art code.big{font-size:1.6em;line-height:1.2}
+.art u{text-decoration:none;background:#bfeae5;border-radius:3px}
+.an{display:inline-block;font-style:normal;width:1.35em;height:1.35em;line-height:1.35em;text-align:center;border-radius:50%;background:#ffdc7d;font-size:.82em;margin-right:.35em;vertical-align:.06em}
+.an.ok{background:#62c9bb}.an.no{background:#f26b5c;color:#fff}
+.blk{color:#0f8f88;letter-spacing:.08em}
+.ar{position:absolute;left:2.5%;right:2.5%;bottom:3.5%;display:grid;gap:1.6cqw}
+.ac{min-width:0;padding:1cqw .5cqw;text-align:center;border-bottom-width:4px;border-bottom-color:#1f9d98}
+.ac.red{border-bottom-color:#f26b5c}
+.ac span,.ac b{display:block;white-space:nowrap}.ac span{font-size:.9em}.ac b{font-weight:900}
+.ac .an{margin-right:.3em}
+.abox{position:absolute;box-sizing:border-box;border:3px dashed #fff;border-radius:4px}
+.abox.red{border-color:#ff9a8c}
+.abox span{position:absolute;left:4px;top:4px;background:#1b2b3a;color:#fff;border-radius:5px;padding:0 6px;font-size:clamp(11.5px,3.7cqw,20px);font-weight:700;white-space:nowrap}
+.abox.red span{background:#bf3328;left:auto;right:4px;top:auto;bottom:4px}
+.ahit{position:absolute;background:rgba(150,80,230,.65)}
+.ar.dn{position:relative;left:0;right:0;bottom:0;margin:-9% 0 0;padding:0 2.5% 2.5%;background:linear-gradient(transparent 8.5cqw,#bfe6e2 8.5cqw)}
