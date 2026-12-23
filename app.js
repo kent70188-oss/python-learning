@@ -14,6 +14,11 @@ let state = {
   last: store.get("last", 0),
   log: store.get("log", {}),
   weak: store.get("weak", {}),
+  srs: store.get("srs", {}),        /* 要複習的題目 */
+  prac: store.get("prac", {}),      /* 做對過的練習 */
+  drafts: store.get("drafts", {}),  /* 練習寫到一半的程式 */
+  quiz: store.get("quiz", {}),      /* 每課小測驗最近一次的成績 */
+  files: store.get("files", []),    /* 練習區存的程式 */
   play: store.get("play", 'name = input("你叫什麼名字？")\nprint("你好，" + name)')
 };
 
@@ -26,8 +31,8 @@ function logAct(k) {
 const WEAK_RULES = [
   [/全形|invalid character/, "全形符號"], [/彎引號/, "彎引號"], [/引號沒有|unterminated string/, "引號沒成對"],
   [/大寫|字母大寫/, "大小寫打錯"], [/冒號|expected ':'/, "少了冒號"], [/==/, "= 和 == 搞混"],
-  [/縮排|Tab|indent/i, "縮排錯誤"], [/括號|never closed|unmatched/, "括號沒成對"], [/input\(\)|can only concatenate|unsupported operand/, "文字和數字混用"],
-  [/ f|f 字串/, "f 字串忘了 f"], [/乘號|次方/, "運算符號用錯"], [/變數名稱|蓋掉/, "變數命名"], [/無限迴圈/, "無限迴圈"],
+  [/縮排|Tab|indent/i, "縮排錯誤"], [/括號|never closed|unmatched/, "括號沒成對"], [/input\(\)|can only concatenate|unsupported operand|not supported between/, "文字和數字混用"],
+  [/ f|f 字串/, "f 字串忘了 f"], [/乘號|次方/, "運算符號用錯"], [/變數名稱|蓋掉/, "變數命名"], [/無限迴圈|LoopTimeout/, "無限迴圈"],
   [/NameError|不認識/, "名字打錯"], [/ValueError|invalid literal|convert/, "轉換數字失敗"], [/ZeroDivision/, "除以零"], [/IndexError/, "編號超出範圍"]];
 function logWeak(msg) {
   const r = WEAK_RULES.find(([re]) => re.test(msg)); if (!r) return;
@@ -59,6 +64,7 @@ function render() {
   else if (h === "symbols") { setNav("symbols"); v.innerHTML = symbolsPage(); bindSymSearch(); }
   else if (h === "play") { setNav("play"); v.innerHTML = playPage(); bindPlay(); }
   else if (h === "errors") { setNav("errors"); v.innerHTML = errorsPage(); }
+  else if (h === "review") { setNav("home"); v.innerHTML = reviewPage(); }
   else if (h === "settings") { setNav("settings"); v.innerHTML = settingsPage(); const el = document.getElementById("offInfo"); if (el) el.textContent = offText(); }
   else { setNav("home"); v.innerHTML = homePage(); }
   bindRunboxes();
@@ -106,6 +112,7 @@ function homePage() {
     ${thumb}
     <button class="btn" onclick="go('lesson-${ni}')">繼續上課</button>
   </div>
+  ${reviewHomeCard()}
   ${typeof updatesHomeCard === "function" ? updatesHomeCard() : ""}
   <div class="sect-title">章節</div>
   <div class="chgrid">${CHAPTERS.map((c, k) => { const [cd, ct] = chDone(c); return ct ? `<button class="chcard" onclick="go('lessons');setTimeout(()=>{const e=document.getElementById('ch-${k}');e&&e.scrollIntoView({behavior:'smooth'})},60)" style="--c:${c.c}">
@@ -153,8 +160,9 @@ function settingsPage() {
   <div class="card"><h2>版本與離線使用</h2><p style="margin-top:0">目前版本 v${window.APP_VER}。有網路時打開會自動檢查並更新到最新版。</p>
     <div id="offInfo" class="label" style="font-size:16px"></div>
     <button class="btn gray" onclick="downloadAll()">重新下載離線資料</button></div>
-  <div class="card"><h2>學習紀錄</h2><p style="margin-top:0">已完成 ${state.done.length} / ${LESSONS.length} 課。紀錄只存在這台裝置。</p>
-    <button class="btn gray" onclick="if(confirm('確定要清除所有學習紀錄嗎？這個動作不能復原。')){state.done=[];state.log={};state.weak={};store.set('done',[]);store.set('log',{});store.set('weak',{});render()}">清除學習紀錄</button></div>
+  <div class="card"><h2>學習紀錄</h2><p style="margin-top:0">已完成 ${state.done.length} / ${LESSONS.length} 課。紀錄只存在這台裝置，換手機前請先備份。</p>
+    <button class="btn gray" onclick="clearRecords()">清除學習紀錄</button></div>
+  ${backupCard()}
   ${resourcesCard()}
   <div class="card"><h2>來源與連結</h2>
     <p class="label" style="margin-top:0">課程內容參考的資料來源都在這裡，點一下會開新分頁。推薦學習資源的網站，在上面每個資源的「前往網站」。</p>
@@ -217,26 +225,47 @@ function extraBottom(i) {
     <div class="acts"><button class="b-trace">開始逐步執行</button><button class="b-run">直接執行</button><button class="b-edit">改改看</button></div><div class="out"></div></div>
     <p class="label" style="margin-bottom:0">小提醒：上面每個程式框都有「逐步看」按鈕，看不懂的範例都可以這樣一步一步看。</p></div>`;
   if (x.practice && x.practice.length) h += `<div class="card sec" id="s-prac"><h2>小步驟練習<small>寫好按「執行並檢查」，會自動判斷對不對</small></h2>
-    ${x.practice.map((p, k) => `<div class="prac" data-i="${i}" data-k="${k}">
-      <div class="q"><b>第 ${k + 1} 題</b>　${p.q}</div>
-      ${symbar("pr" + i + "_" + k)}
-      <textarea id="pr${i}_${k}" class="editor small" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">${esc(p.starter)}</textarea>
-      <div class="row" style="margin-top:8px"><button class="btn green p-chk">執行並檢查</button><button class="btn gray p-trace" style="flex:0 0 30%">逐步看</button></div>
-      <div class="row" style="margin-top:8px"><button class="btn gray p-hint">提示</button><button class="btn gray p-ans">看答案</button><button class="btn gray p-reset">重來</button></div>
-      <div class="out p-out"></div><div class="trace-host"></div></div>`).join("")}</div>`;
-  if (x.quiz && x.quiz.length) h += `<div class="card sec" id="s-quiz"><h2>小測驗<small>點選你覺得對的答案</small></h2>
-    ${x.quiz.map((q, k) => `<div class="quiz" data-i="${i}" data-k="${k}"><div class="q"><b>${k + 1}.</b> ${q.q}</div>
-      ${q.o.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}<div class="why"></div></div>`).join("")}
+    ${x.practice.map((p, k) => pracHTML(i, k)).join("")}</div>`;
+  if (x.quiz && x.quiz.length) h += `<div class="card sec" id="s-quiz"><h2>小測驗<small>${state.quiz[i] ? `上次答對 ${+state.quiz[i].ok} / ${+state.quiz[i].n} 題` : "點選你覺得對的答案"}</small></h2>
+    ${x.quiz.map((q, k) => quizHTML(i, k)).join("")}
     <div class="qscore label"></div></div>`;
   return h;
 }
+/* 一題練習、一題測驗的畫面（課程頁和複習頁共用） */
+function pracHTML(i, k, label) {
+  const p = EXTRA[i].practice[k], fresh = !!label;
+  return `<div class="prac ${!fresh && state.prac[itemKey(i, p)] ? "done" : ""}" data-i="${i}" data-k="${k}" ${fresh ? 'data-review="1"' : ""}>
+      <div class="q"><b>${label || `第 ${k + 1} 題`}</b>　${p.q}${p.tests ? `<div class="label">檢查時會自動幫你輸入，不會跳出視窗。</div>` : ""}</div>
+      ${symbar("pr" + i + "_" + k)}
+      <textarea id="pr${i}_${k}" class="editor small" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">${esc(fresh ? p.starter : state.drafts[itemKey(i, p)] ?? p.starter)}</textarea>
+      <div class="row" style="margin-top:8px"><button class="btn green p-chk">執行並檢查</button><button class="btn gray p-trace" style="flex:0 0 30%">逐步看</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn gray p-hint">提示</button><button class="btn gray p-ans">看答案</button><button class="btn gray p-reset">重來</button></div>
+      <div class="out p-out"></div><div class="trace-host"></div></div>`;
+}
+function quizHTML(i, k, label) {
+  const q = EXTRA[i].quiz[k], ord = q.o.map((_, j) => j);
+  for (let a = ord.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [ord[a], ord[b]] = [ord[b], ord[a]]; } /* 選項每次打亂 */
+  return `<div class="quiz" data-i="${i}" data-k="${k}"><div class="q"><b>${label || k + 1 + "."}</b> ${q.q}</div>
+      ${ord.map(j => `<button class="opt" data-j="${j}">${esc(q.o[j])}</button>`).join("")}<div class="why"></div></div>`;
+}
 function normOut(s) { return s.replace(/\r/g, "").split("\n").map(l => l.replace(/\s+$/, "")).join("\n").trim(); }
-async function runCapture(code) {
-  code = code.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
-  const py = await loadPy(); let buf = "";
-  py.setStdout({ batched: s => { buf += s + "\n"; } }); py.setStderr({ batched: s => { buf += s + "\n"; } });
-  try { const ns = py.globals.get("dict")(); py.runPython(code, { globals: ns }); return { out: buf, err: null }; }
-  catch (e) { return { out: buf, err: String(e.message || e) }; }
+async function runCapture(code, opt) { return runPy(code, opt); }
+
+/* 自動批改：p.expect（固定輸出）、p.tests（多組輸入）、p.check（自訂檢查）、p.must（一定要用到的寫法） */
+async function judge(p, code) {
+  const tests = p.tests || [{ expect: p.expect }];
+  let r;
+  for (const t of tests) {
+    r = await runCapture(code, { inputs: t.in });
+    if (r.err) return { ok: false, r, t };
+    const got = normOut(r.out);
+    if (p.check) { const m = p.check(got); if (m !== true) return { ok: false, r, t, msg: m }; }
+    else if (got !== normOut(t.expect)) return { ok: false, r, t };
+  }
+  const plain = maskLines(code.split("\n")).map(m => m.code).join("\n");
+  const miss = (p.must || []).find(([re]) => !re.test(plain));
+  if (miss) return { ok: false, r, msg: miss[1] };
+  return { ok: true, r };
 }
 function bindExtras() {
   $$(".prac").forEach(el => {
@@ -248,19 +277,23 @@ function bindExtras() {
       show(`<span class="dim">${pyReady ? "檢查中…" : "第一次使用，正在下載 Python 執行器（10～30 秒）…"}</span>`);
       logAct("r");
       const issues = checkCode(ta.value).filter(x => x.lvl === "err");
-      let r; try { r = await runCapture(ta.value); } catch (e) { show(`<span class="e">執行器載入失敗，請確認網路後重新整理。</span>`); return; }
-      const got = normOut(r.out), want = normOut(p.expect);
-      if (!r.err && got === want) { show(`<div class="chk ok"><b>答對了！</b><br>畫面輸出：<span class="mono">${esc(got).replace(/\n/g, "<br>")}</span></div>`); el.classList.add("done"); return; }
+      let j; try { j = await judge(p, ta.value); } catch (e) { show(`<span class="e">執行器載入失敗，請確認網路後重新整理。</span>`); return; }
+      const r = j.r, got = normOut(r.out);
+      if (j.ok) { show(`<div class="chk ok"><b>答對了！</b><br>${p.tests && p.tests.length > 1 ? `${p.tests.length} 組不同的輸入都正確。` : `畫面輸出：<span class="mono">${esc(got).replace(/\n/g, "<br>")}</span>`}</div>`); el.classList.add("done"); practiceResult(el, true); return; }
+      practiceResult(el, false);
       let h = `<div class="chk err"><b>還不對，再試試看</b>`;
+      if (j.t && j.t.in) h += `<div style="margin-top:4px">自動輸入的內容：<span class="mono">${j.t.in.map(esc).join("、")}</span></div>`;
       if (r.err) { logWeak(r.err.trim().split("\n").pop()); h += `<div style="margin-top:4px">程式出錯了：</div>${explainError(r.err)}`; }
-      else h += `<div style="margin-top:6px">你的輸出：</div><div class="mono src">${esc(got) || "（沒有輸出）"}</div><div>應該要是：</div><div class="mono src">${esc(want)}</div>`;
+      else if (j.msg) h += `<div style="margin-top:6px">你的輸出：</div><div class="mono src">${esc(got) || "（沒有輸出）"}</div><div>${j.msg}</div>`;
+      else h += `<div style="margin-top:6px">你的輸出：</div><div class="mono src" style="white-space:pre-wrap">${esc(got) || "（沒有輸出）"}</div><div>應該要是：</div><div class="mono src" style="white-space:pre-wrap">${esc(normOut(j.t.expect))}</div>`;
       if (issues.length) h += `<div style="margin-top:6px"><b>健檢發現：</b>第 ${issues[0].ln} 行　${issues[0].msg}<div class="fix">${issues[0].fix}</div></div>`;
       show(h + `</div>`);
     };
     $(".p-trace", el).onclick = () => traceUI($(".trace-host", el), ta.value);
     $(".p-hint", el).onclick = () => show(`<div class="chk sum"><b>提示：</b>${esc(p.hint)}</div>`);
-    $(".p-ans", el).onclick = () => show(`<div class="chk sum"><b>參考答案：</b><div class="mono src" style="white-space:pre">${esc(p.ans)}</div>可以按「重來」自己再打一次，記得比較快。</div>`);
-    $(".p-reset", el).onclick = () => { ta.value = p.starter; out.className = "out p-out"; };
+    $(".p-ans", el).onclick = () => show(`<div class="chk sum"><b>參考答案：</b><div class="mono src" style="white-space:pre">${esc(p.ans)}</div>可以按「重來」自己再打一次，記得比較快。這題會在明天的「今日複習」再出現一次。</div>`, practicePeek(el));
+    $(".p-reset", el).onclick = () => { ta.value = p.starter; out.className = "out p-out"; if (ta.oninput) ta.oninput(); };
+    ta.oninput = () => practiceDraft(el, ta.value);
   });
   const quizzes = $$(".quiz");
   quizzes.forEach(el => {
@@ -270,9 +303,10 @@ function bindExtras() {
       const j = +b.dataset.j; el.dataset.ans = j === q.a ? "ok" : "no";
       $$(".opt", el).forEach(x => { if (+x.dataset.j === q.a) x.classList.add("right"); });
       if (j !== q.a) b.classList.add("wrong");
+      quizResult(el, j === q.a);
       $(".why", el).innerHTML = `<b>${j === q.a ? "答對了！" : "不對喔。"}</b>${q.why}`;
       const done = quizzes.filter(z => z.dataset.ans), ok = done.filter(z => z.dataset.ans === "ok").length;
-      const sc = $(".qscore"); if (sc) sc.textContent = `已作答 ${done.length} / ${quizzes.length} 題，答對 ${ok} 題` + (done.length === quizzes.length ? (ok === quizzes.length ? "。全對，可以按下面的「我學會了」！" : "。答錯的題目可以回頭看一下課文，或重新整理頁面再做一次。") : "");
+      const sc = $(".qscore"); if (sc) sc.textContent = `已作答 ${done.length} / ${quizzes.length} 題，答對 ${ok} 題` + (done.length === quizzes.length ? (ok === quizzes.length ? "。全對，可以按下面的「我學會了」！" : "。答錯的題目明天會出現在首頁的「今日複習」。") : "");
     });
   });
 }
@@ -324,7 +358,7 @@ function symbar(target) {
 }
 function playPage() {
   return `<h1 class="ptitle">練習 ＆ 程式健檢</h1>
-  <p class="label" style="margin:4px">在下面寫程式或<b>貼上別處的程式碼</b>，按「幫我檢查」會逐行找出錯誤並教你怎麼改；按「執行」實際跑跑看。內容會自動暫存在這台裝置。</p>
+  <p class="label" style="margin:4px">在下面寫程式或<b>貼上別處的程式碼</b>，按「幫我檢查」會逐行找出錯誤並教你怎麼改；按「執行」實際跑跑看。內容會自動暫存在這台裝置；想留下來的程式可以用下面的「我的程式」存起來。</p>
   <div class="note tip only-m"><b class="h">怎麼把程式碼貼進來</b>
     ① 在別的地方（例如備忘錄、LINE、Claude 的回覆）長按程式碼 →「全選」或拖曳選取範圍 →「拷貝」。<br>
     ② 回到這頁，點一下下面的黑色輸入框，再點一次（或長按）→ 出現選單後點「貼上」。<br>
@@ -347,6 +381,7 @@ function playPage() {
   </div>
   <div class="out" id="outEd" style="border-radius:14px;margin-top:10px;border:1px solid var(--line)"></div>
   <div id="trHost"></div>
+  ${filesCard()}
   <div class="card" style="margin-top:14px"><h2>健檢會檢查哪些東西</h2>
   <ul style="padding-left:20px;margin:0">
    <li>全形符號、彎引號</li><li>括號、引號沒成對</li><li>if / for / while / def 少了冒號</li>
@@ -373,6 +408,7 @@ function bindPlay() {
   };
   $("#clrEd").onclick = () => { ed.value = ""; ed.oninput(); $("#outEd").className = "out"; ed.focus(); };
   bindSymbar();
+  bindFiles();
 }
 function bindSymbar() {
   $$(".symbar button").forEach(b => b.onclick = () => {
@@ -411,18 +447,7 @@ function loadPy() {
     s.onload = async () => {
       try {
         const py = await loadPyodide({ indexURL: new URL("pyodide/", location.href).href });
-        py.runPython(`
-import builtins, js
-def _zh_input(msg=""):
-    msg = str(msg)
-    print(msg, end="")
-    r = js.prompt(msg if msg else "請輸入：")
-    if r is None:
-        r = ""
-    print(r)
-    return r
-builtins.input = _zh_input
-`);
+        py.runPython(PY_BOOT, { filename: "<site>" });
         setStatus("ok", "可以執行"); res(py);
       } catch (err) { setStatus("err", "載入失敗"); pyReady = null; rej(err); }
     };
@@ -436,26 +461,25 @@ async function runInto(code, out) {
   out.className = "out show";
   logAct("r");
   let note = "";
-  if (/[“”‘’]/.test(code)) {
-    code = code.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+  if (fixQuotes(code) !== code) {
+    code = fixQuotes(code);
     note = `<span class="dim">（提醒：你的程式裡有「彎引號」“ ”，已自動換成直引號 " 再執行。請到 iPhone「設定」→「一般」→「鍵盤」關掉「智慧型標點符號」。）</span>\n`;
   }
+  if (typeof usesPygame === "function" && usesPygame(code)) return pgRun(code, out, note);
   out.innerHTML = `<span class="dim">${pyReady ? "執行中…" : "執行器啟動中，請稍候（第一次可能要 10～30 秒）…"}</span>`;
-  let py;
-  try { py = await loadPy(); }
+  let r;
+  try { r = await runPy(code); }
   catch (e) { out.innerHTML = `<span class="e">執行器載入失敗。請確認有網路，然後重新整理網頁再試一次。</span>`; return; }
-  let buf = "";
-  py.setStdout({ batched: s => { buf += s + "\n"; } });
-  py.setStderr({ batched: s => { buf += s + "\n"; } });
-  try {
-    const ns = py.globals.get("dict")();
-    py.runPython(code, { globals: ns });
-    ns.destroy && ns.destroy();
-    out.innerHTML = note + (buf ? esc(buf) : `<span class="dim">（程式跑完了，但沒有任何 print 輸出）</span>`);
-  } catch (err) {
-    out.innerHTML = note + esc(buf) + explainError(String(err.message || err));
-    logWeak(String(err.message || err).trim().split("\n").pop());
-  }
+  showResult(out, note, r);
+}
+function showResult(out, note, r) {
+  const cut = r.cut ? `\n<span class="dim">（輸出太多，後面省略）</span>\n` : "";
+  if (!r.err) { out.innerHTML = note + (r.out ? esc(r.out) + cut : `<span class="dim">（程式跑完了，但沒有任何 print 輸出）</span>`); return; }
+  /* 出錯時輸出太長的話只留開頭，錯誤說明才不會被推到很下面 */
+  const body = r.err.includes("LoopTimeout") && r.out.length > 400 ? esc(r.out.slice(0, 400)) + `\n<span class="dim">…（後面還有很多，省略）</span>\n` : esc(r.out) + cut;
+  if (/InputCancelled/.test(r.err)) { out.innerHTML = note + body + `<span class="dim">（你按了取消，程式已停止）</span>`; return; }
+  out.innerHTML = note + body + explainError(r.err);
+  logWeak(r.err.trim().split("\n").pop());
 }
 
 function explainError(msg) {
@@ -485,6 +509,22 @@ function translateError(last) {
   if (m(/unsupported operand type/)) return "這兩種資料不能做這個運算。最常見是：input() 拿到的是文字，忘了用 int() 或 float() 轉成數字就拿去計算。";
   if (r = m(/invalid literal for int\(\) with base 10: (.+)/)) return `int() 只能把「整數樣子的文字」轉成數字，但收到的是 ${esc(r[1])}。如果輸入有小數點請改用 float()；也可能是輸入了空白或中文字。`;
   if (m(/could not convert string to float/)) return "float() 收到的文字不是數字（可能是空白、中文字或多了符號）。";
+  if (m(/time\.sleep 加起來/)) return "time.sleep() 暫停的時間加起來超過 20 秒，網站幫你停下來了。把秒數改小一點再試。";
+  if (m(/LoopTimeout/)) return `程式跑了 ${RUN_LIMIT} 秒還沒結束，網站自動幫你停下來了。多半是<b>無限迴圈</b>：檢查 while 的條件會不會有不成立的時候，迴圈裡有沒有改變那個變數（例如 n = n - 1），或有沒有 break。`;
+  if (m(/InputCancelled/)) return "你按了取消，程式已停止。";
+  if (m(/EOFError/)) return "程式問的次數比題目預期的多。檢查是不是多寫了 input()，或迴圈沒有在正確的時候停下來。";
+  if (m(/not supported between instances of/)) return "拿「文字」和「數字」比大小了。最常見是 input() 拿到的是文字，要先用 int() 或 float() 轉成數字再比較。";
+  if (r = m(/AttributeError: '(.+?)' object has no attribute '(.+?)'/)) return `${esc(r[1])} 這種資料沒有「.${esc(r[2])}」這個功能。檢查拼字；或這個變數裝的東西跟你想的不一樣，可以用 print(type(變數)) 看看。`;
+  if (r = m(/AttributeError: module '(.+?)' has no attribute '(.+?)'/)) return `工具箱 ${esc(r[1])} 裡沒有「${esc(r[2])}」。檢查拼字；在電腦上也要確認你的檔名沒有取成 ${esc(r[1])}.py。`;
+  if (r = m(/(?:ModuleNotFoundError|No module named).*?'(.+?)'/)) return `找不到「${esc(r[1])}」這個工具箱。檢查拼字；如果是要另外安裝的套件，這個網頁裡可能不能用，要在電腦上安裝。`;
+  if (r = m(/UnboundLocalError: .*?variable '(.+?)'/)) return `在函式裡面改了 ${esc(r[1])}，Python 就把它當成函式自己的新變數，但它還沒有值。建議把它當參數傳進來，再用 return 交回去。`;
+  if (m(/FileNotFoundError/)) return "找不到這個檔案。檢查檔名；如果是第一次執行、還沒有存檔，可以用 try / except FileNotFoundError 處理。";
+  if (m(/RecursionError/)) return "函式一直呼叫自己，停不下來。檢查有沒有「到某個條件就 return」的那一行。";
+  if (m(/missing \d+ required positional argument/)) return "呼叫函式時少給了資料。看一下 def 那行有幾個參數，呼叫時就要給幾個。";
+  if (m(/object is not subscriptable/)) return "你對不能用編號的資料用了方括號 [ ]。只有串列、字典、文字這類資料才能用 [ ] 拿內容。";
+  if (m(/Maybe you meant '=='/)) return "判斷相等要用兩個等號 == ，一個 = 是「放進變數」。";
+  if (m(/Perhaps you forgot a comma/)) return "兩個東西之間可能少了逗號 , ，或是少了 + 。";
+  if (m(/'(break|continue)' .*loop|'break' outside loop/)) return "break 和 continue 只能寫在 for 或 while 迴圈裡面，檢查縮排有沒有對。";
   if (m(/ZeroDivisionError/)) return "除以 0 了。數學上不能除以 0，請檢查分母。";
   if (m(/IndexError/)) return "你要拿串列的第幾個，但它沒有那麼多個。記得編號從 0 開始，3 個東西的編號是 0、1、2。";
   if (m(/KeyError/)) return "字典裡找不到這個鍵（名稱）。檢查拼字是否完全一樣。";

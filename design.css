@@ -143,3 +143,18 @@ table.t th{font-size:13px;letter-spacing:.04em}
 .rmfeas{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 .rmfeas:last-of-type{border-bottom:0}
 .rmfeas .lv{flex:0 0 auto;font-size:12px;font-weight:800;color:#111;border-radius:999px;padding:2px 10px;margin-top:3px}
+
+/* v2.8：今日複習、我的程式、pygame */
+.card.rv{border:1px solid rgba(52,199,89,.3);background:linear-gradient(170deg,#17291d 0%,#202023 65%)}
+.card.rv .ct{font-size:18px;font-weight:800;margin:4px 0}
+.frow{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0;margin-top:10px}
+.frow .fn2{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}.frow .fn2 span{display:block;font-size:13px}
+.frow .btn{flex:0 0 auto;width:auto;padding:8px 14px;font-size:15px}
+.pg{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;white-space:normal;text-align:center}
+.pg canvas{display:block;margin:0 auto 10px;max-width:100%;height:auto!important;border-radius:8px;outline:none;background:#000}
+.pg canvas:focus{box-shadow:0 0 0 2px var(--accent)}
+.pg-pad{display:flex;gap:8px;margin-bottom:10px}
+.pg-pad button{flex:1;padding:14px 0;font-size:18px;font-weight:800;border:1px solid #46464b;border-radius:14px;background:#2a2a2e;color:var(--text);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pg-pad button:last-child{flex:1.4;font-size:15px}
+.pg-pad button.on{background:var(--accent);color:var(--onaccent)}
+.pg-tip{font-size:13px;margin-top:8px}

@@ -1,6 +1,6 @@
 /* ===== 進階課程：寫遊戲之前要會的（第 18～23 課） ===== */
 /* 不能在網頁執行的程式碼（例如 pygame）用這個顯示 */
-const CODE = (code, cap) => `<div class="runbox static">${RBHEAD(cap || "game.py")}${PRE(code)}<div class="static-note">這段要在電腦安裝 Python 和 pygame 後才能執行，網頁裡不能跑。先看懂就好。</div></div>`;
+const CODE = (code, cap) => `<div class="runbox static">${RBHEAD(cap || "game.py")}${PRE(code)}<div class="static-note">這段不能在網頁裡直接執行，先看懂就好。</div></div>`;
 
 /* 新插圖 */
 Object.assign(BODY_FIG, {
@@ -291,7 +291,7 @@ pygame.quit()`, "pygame 範例：按右鍵讓橘色圓形往右移動")}
 <tr><td class="mono">x = x + 3</td><td>第 5 課：變數更新</td></tr>
 <tr><td class="mono">(400, 300)</td><td>多個值用小括號包起來，代表寬和高</td></tr></table>
 ${N("fact", "已查證", "pygame 的座標原點在視窗左上角，x 往右增加、y 往下增加。")}
-${N("guess", "要怎麼真的執行（推論）", "需要在 Windows 電腦安裝 Python，再安裝 pygame。安裝步驟會變動，學到這裡時跟 Claude 說「教我安裝 Python 和 pygame」，會查最新的方式一步步教你。")}
+${N("guess", "想在自己電腦上執行", "上面的範例可以直接在這個網頁玩。之後想在自己電腦上做更大的遊戲，再看第 24 課的安裝步驟（要裝的是 pygame-ce）。")}
 </div>`},
 /* ---------- 23 碰撞 ---------- */
 { emoji: "", title: "碰撞偵測：有沒有撞到？", goal: "理解用方框判斷碰撞的原理，並自己寫出判斷函式",

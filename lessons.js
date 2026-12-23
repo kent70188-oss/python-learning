@@ -600,7 +600,7 @@ while money < 2000:
 print(f"第 {year} 年翻倍，變成 {money:.0f}")`)}
 ${A([["while", 1], [" ", 0], ["money < 2000", 2], [":", 3]], [
   [1, "while", "英文「當…的時候」。每一圈開始前都會檢查條件"], [2, "條件", "成立就再跑一圈，不成立就離開迴圈"], [3, ":", "冒號 + 下面縮排"]])}
-${N("warn", "無限迴圈", "如果條件永遠成立（例如忘了在迴圈裡改變 money），程式會永遠跑不完，網頁會卡住。<b>遇到時：重新整理網頁</b>（手機：網址列旁的 ↻；電腦：按 F5）。")}
+${N("warn", "無限迴圈", "如果條件永遠成立（例如忘了在迴圈裡改變 money），程式會永遠跑不完，在自己的電腦上要按 Ctrl + C 才能停。<b>這個網站超過 5 秒會自動幫你停下來</b>，並告訴你是哪一行。")}
 </div>
 <div class="card"><h2>for 和 while 怎麼選</h2>
 <table class="t"><tr><td><b>for</b></td><td>知道要跑幾次，或要走過一個串列</td></tr>
@@ -873,7 +873,7 @@ body: `
 ${FIG(BODY_FIG.road, "圖解：從 Python 基礎走到自己的遊戲")}
 ${S(1, "<b>補基礎：字典 dict、串列進階、類別 class</b><br>遊戲裡角色、道具很多，class 可以把「一個角色的所有資料和動作」包在一起。這是做遊戲最重要的下一步。")}
 ${S(2, "<b>在電腦安裝 Python</b><br>有畫面的遊戲需要在電腦上執行（見下方說明）。")}
-${S(3, "<b>學 pygame</b><br>pygame 是 Python 最常被用來入門 2D 遊戲的套件：開視窗、畫圖片、讀鍵盤滑鼠、播音效。第一個作品通常是「接住掉下來的東西」或「打磚塊」。")}
+${S(3, "<b>學 pygame</b><br>pygame 是 Python 最常被用來入門 2D 遊戲的套件：開視窗、畫圖片、讀鍵盤滑鼠、播音效（安裝時請裝 pygame-ce）。第一個作品通常是「接住掉下來的東西」或「打磚塊」。")}
 ${S(4, "<b>做自己的小遊戲</b><br>例如貪食蛇、太空射擊、平台跳躍。")}
 ${S(5, "<b>（選擇性）換到遊戲引擎</b><br>想做更大型或 3D 的遊戲時，業界常用 Unity（C#）、Godot（GDScript，語法很像 Python）、Unreal（C++）。Python 學到的邏輯可以直接帶過去。")}
 ${N("guess", "推論", "以上路線是一般常見的學習順序，不是唯一正解。哪一步要花多久因人而異。")}
@@ -882,7 +882,12 @@ ${N("guess", "推論", "以上路線是一般常見的學習順序，不是唯�
 <button class="btn" onclick="go('settings');setTimeout(()=>document.getElementById('res').scrollIntoView(),50)">打開推薦資源</button></div>
 <div class="card"><h2>關於在電腦安裝 Python</h2>
 ${N("fact", "已查證", "Python 官方網站的 Windows 下載頁目前推薦使用新的「<b>Python install manager</b>」安裝（版本 26.5），最新的 Python 版本是 3.15.3。")}
-${N("guess", "尚未查證", "新版 install manager 的實際安裝畫面、以及 pygame 目前支援哪些 Python 版本，我都還沒確認，所以這裡先不寫步驟。學到這裡時，請跟 Claude 說「教我安裝 Python 和 pygame」，會再查最新資料給你一步步的說明。")}
+${N("fact", "已查證（2026-12-23，Python 套件網站 PyPI）", "原本的 <b>pygame</b> 最後一次更新是 2024 年，Windows 安裝檔只支援到 Python 3.13，新版 Python 裝不起來。請改裝社群接手維護的 <b>pygame-ce</b>，它支援到 3.15，程式裡一樣寫 <span class='k'>import pygame</span>，本站的範例都不用改。")}
+${S(1, "從 Python 官方網站下載並安裝 Python。")}
+${S(2, "打開「終端機」（在開始功能表搜尋 <b>終端機</b> 或 <b>cmd</b>），輸入 <span class='k'>py -m pip install pygame-ce</span> 再按 Enter。")}
+${S(3, "輸入 <span class='k'>py -m pygame.examples.aliens</span>，有跳出小遊戲就代表成功。")}
+${N("warn", "不要兩個都裝", "pygame 和 pygame-ce 同時安裝會互相打架。如果裝過舊的，先輸入 <span class='k'>py -m pip uninstall pygame</span>。")}
+${N("guess", "推論", "以上步驟我沒有在真的 Windows 電腦上試過。畫面不一樣或出現錯誤時，把整段訊息貼給 Claude 問。")}
 </div>
 `},
 ];
@@ -905,7 +910,7 @@ const SYMBOLS = [
 { s: ".", name: "點", desc: "① 小數點 9.7 ② 「的」：stocks.append 是 stocks 的 append 功能。", ex: "prices.append(5)" },
 { s: "#", name: "井字號（註解）", desc: "後面的文字是筆記，Python 不執行。", ex: "# 這是註解", kbm: "#+= 頁面第一排中間", kbd: "Shift + 3" },
 { s: "[ ]", name: "方括號", desc: "① 建立串列 [1, 2, 3] ② 用編號拿東西 stocks[0]。", ex: "stocks[0]", kbm: "#+= 頁面第一排最左邊", kbd: "P 右邊兩個鍵" },
-{ s: "{ }", name: "大括號", desc: "在 f 字串裡代表「這裡放變數」。（之後還會用在字典）", ex: 'f"{name}"', kbm: "#+= 頁面第一排", kbd: "Shift + [ 和 Shift + ]" },
+{ s: "{ }", name: "大括號", desc: "在 f 字串裡代表「這裡放變數」。也用來建立字典。", ex: 'f"{name}"', kbm: "#+= 頁面第一排", kbd: "Shift + [ 和 Shift + ]" },
 { s: "_", name: "底線", desc: "變數名稱裡用來連接英文字，因為不能有空格。", ex: "buy_price", kbm: "#+= 頁面第二排最左邊", kbd: "Shift + -" },
 { s: "+", name: "加 / 接起來", desc: "數字相加；文字接在一起。", ex: '"A" + "B"' },
 { s: "-", name: "減", desc: "減法，也可表示負數。", ex: "10 - 3" },
@@ -939,6 +944,17 @@ const SYMBOLS = [
 { s: "def", name: "定義函式", desc: "define 的縮寫，自己做一個新指令。", ex: "def add(a, b):" },
 { s: "return", name: "回傳", desc: "把函式的結果交出去，並結束函式。", ex: "return a + b" },
 { s: ".append", name: "加到最後", desc: "在串列最後面加一個東西。", ex: "prices.append(100)" },
+{ s: "+= -=", name: "加上去再放回去", desc: "score += 1 就是 score = score + 1 的簡寫。-= *= 也一樣。", ex: "score += 1" },
+{ s: "continue", name: "跳過這一圈", desc: "跳過這一圈剩下的部分，回到迴圈開頭。", ex: "continue" },
+{ s: "import", name: "匯入工具箱", desc: "把額外的功能拿進來用，寫在程式最上面。", ex: "import random" },
+{ s: "random", name: "亂數工具箱", desc: "擲骰子、隨機挑選。要先 import random。", ex: "random.randint(1, 6)" },
+{ s: "{ : }", name: "字典 dict", desc: "用名字（鍵）找內容（值）。", ex: 'hero = {"血量": 30}' },
+{ s: ".strip .lower .split", name: "整理文字", desc: "去掉前後空白、變小寫、切成串列。", ex: "ans.strip().lower()" },
+{ s: "try except", name: "接住錯誤", desc: "先試試看，出錯就改做 except 裡的事，程式不會當掉。", ex: "except ValueError:" },
+{ s: "class", name: "設計圖（類別）", desc: "規定一種東西有哪些資料、會做哪些動作，再照著做出很多個。", ex: "class Player:" },
+{ s: "self", name: "這個物件自己", desc: "寫在 class 的方法裡，代表現在正在用的那一個。", ex: "self.hp = hp" },
+{ s: "__init__", name: "初始設定", desc: "做出新物件時自動執行。前後各兩個底線。", ex: "def __init__(self, hp):" },
+{ s: "with open", name: "打開檔案", desc: "打開檔案，用完自動關好。\"r\" 是讀、\"w\" 是寫。", ex: 'with open("a.txt") as f:' },
 ];
 
 const ERRORS = [
@@ -953,6 +969,13 @@ const ERRORS = [
 { name: "ValueError: invalid literal for int()", zh: "無法轉成整數", desc: "int() 收到的文字不是整數，例如 \"9.7\"、\"abc\" 或空白。", ex: 'int("9.7")', fix: "有小數點用 float()；檢查輸入是不是數字。" },
 { name: "ZeroDivisionError", zh: "除以零", desc: "數學上不能除以 0。", ex: "print(10 / 0)", fix: "檢查分母，必要時先用 if 判斷是不是 0。" },
 { name: "IndexError: list index out of range", zh: "編號超出範圍", desc: "串列沒有那麼多個。編號從 0 開始，3 個元素只有 0、1、2。", ex: "a = [1, 2, 3]\nprint(a[3])", fix: "檢查編號；最後一個可以用 a[-1]。" },
+{ name: "TypeError: '>' not supported between instances of 'str' and 'int'", zh: "拿文字和數字比大小", desc: "最常見原因：input() 拿到的是文字，沒轉成數字就拿去比較。", ex: 'age = input("幾歲")\nif age > 18:\n    print("成年")', fix: "用 int(input(...)) 先轉成數字。" },
+{ name: "TypeError: f() missing 1 required positional argument", zh: "呼叫函式時少給資料", desc: "def 那行寫了幾個參數，呼叫時就要給幾個。", ex: "def add(a, b):\n    return a + b\nadd(3)", fix: "補上少的資料，例如 add(3, 4)。" },
+{ name: "KeyError", zh: "字典裡沒有這個鍵", desc: "鍵的拼字要完全一樣，多一個空格也算不同。", ex: 'hero = {"血量": 30}\nprint(hero["金幣"])', fix: "檢查拼字，或用 hero.get(\"金幣\", 0)，沒有時就給 0。" },
+{ name: "AttributeError: 'list' object has no attribute 'xxx'", zh: "這種資料沒有這個功能", desc: "點後面的名字打錯，或變數裡裝的不是你以為的東西。", ex: "a = [1, 2]\na.push(3)", fix: "檢查拼字（串列新增是 append）；用 print(type(a)) 看看它是什麼種類。" },
+{ name: "UnboundLocalError", zh: "函式裡的變數還沒有值", desc: "在函式裡修改外面的變數，Python 會把它當成函式自己的新變數。", ex: "score = 0\ndef add():\n    score = score + 1\nadd()", fix: "把它當參數傳進去，算完用 return 交回來。" },
+{ name: "ModuleNotFoundError: No module named 'xxx'", zh: "找不到這個工具箱", desc: "import 後面的名字打錯，或這個套件還沒有安裝。", ex: "import randon", fix: "檢查拼字；在電腦上用 py -m pip install 套件名稱 安裝。" },
+{ name: "FileNotFoundError", zh: "找不到檔案", desc: "要讀的檔案不存在，例如第一次玩、還沒有存檔。", ex: 'open("save.json")', fix: "檢查檔名，或用 try / except FileNotFoundError 處理（第 20 課）。" },
 ];
 
 /* 新手常見錯誤（整理自網路文章，2026-12-12 查詢） */

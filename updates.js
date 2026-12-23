@@ -74,7 +74,7 @@ def on_mouse_down():
 <ul><li><span class="k">draw()</span>：每一格畫面要畫什麼</li><li><span class="k">update()</span>：每一格畫面要更新什麼（位置、分數）</li></ul>
 <p>對照第 22 課學過的「遊戲迴圈三步驟」：看玩家按了什麼 → 更新 → 重畫。Pygame Zero 就是幫你寫好了迴圈本身，你只負責填「更新」和「重畫」的內容。</p>
 <div class="note tip"><b class="h">建議學習順序</b>先用 Pygame Zero 做出一兩個小遊戲（例如接住掉下來的東西），對遊戲迴圈有感覺之後，再回頭學完整的 pygame，會輕鬆很多。</div>
-<div class="note guess"><b class="h">推論</b>需要在電腦上安裝 Python 和 Pygame Zero 才能執行。安裝方式會變動，學到時再請 Claude 查最新的步驟。</div>`,
+<div class="note guess"><b class="h">推論</b>需要在電腦上安裝 Python 和 Pygame Zero 才能執行。2026-12-23 查證：Pygame Zero 還是依賴舊版 pygame，舊版在 Windows 只支援到 Python 3.13，所以要用它的話建議裝 Python 3.13。不想煩惱版本，可以直接用 pygame-ce（第 23 課有能在網頁玩的範例）。</div>`,
   sources: [{ n: "Pygame Zero 官方文件（中文）", u: "https://pygame-zero.readthedocs.io/zh-cn/latest/" }] },
 ];
 
