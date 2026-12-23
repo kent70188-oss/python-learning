@@ -1,8 +1,8 @@
 /* ===== 課文圖解（v4.2） =====
    水彩底圖（art/bgN.webp）＋細線條、半透明面板的 SVG。
    人物用像素小人（照插畫女主角設計），用字元圖畫出來，改字就能改圖。 */
-const BODY_FIG = (() => {
-const INK = "#14303d", SUB = "#54707c", TEAL = "#1f9d98", DEEP = "#0b6b68", RED = "#e8594c", REDT = "#c03a2f", GOLD = "#f6c453", SKY = "#5fb6cf", PUR = "#8f5fd6";
+const { BODY_FIG, PIXEL } = (() => {
+const INK = "#14303d", SUB = "#54707c", TEAL = "var(--dT,#1f9d98)", DEEP = "var(--dD,#0b6b68)", RED = "#e8594c", REDT = "#c03a2f", GOLD = "#f6c453", SKY = "#5fb6cf", PUR = "#8f5fd6";
 const SANS = `-apple-system,"PingFang TC","Noto Sans TC",sans-serif`, MONO = `"SF Mono",Menlo,Consolas,"PingFang TC",monospace`;
 const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 /* 文字：a 對齊（m 置中、s 靠左、e 靠右） */
@@ -23,7 +23,7 @@ const pill = (x, y, s, g = "t", o = {}) => { const w = o.wd || [...s].reduce((n,
 const dots = (x, y) => [RED, GOLD, "#57c9a8"].map((c, i) => `<circle cx="${x + i * 11}" cy="${y}" r="3.2" fill="${c}"/>`).join("");
 const grad = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const mk = (id, c) => `<marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 L2.6,5Z" fill="${c}"/></marker>`;
-const DEFS = `<defs>${grad("gw", "#ffffff", "#f1faf9")}${grad("gd", "#1f4656", "#0e2530")}${grad("gt", "#34bdb4", "#168b87")}${grad("gr", "#f47c6e", "#d94638")}${grad("gy", "#ffe19a", "#f3bb45")}${grad("gs", "#8ad3e3", "#4aa5c0")}${grad("gm", "#e2f6f3", "#c4ebe6")}${grad("gp", "#fdeae6", "#f9cfc7")}${grad("gk", "#ffffff", "#dfeaed")}
+const DEFS = `<defs>${grad("gw", "#ffffff", "#f1faf9")}${grad("gd", "var(--dn1,#1f4656)", "var(--dn2,#0e2530)")}${grad("gt", "var(--d1,#34bdb4)", "var(--d2,#168b87)")}${grad("gr", "#f47c6e", "#d94638")}${grad("gy", "#ffe19a", "#f3bb45")}${grad("gs", "var(--ds1,#8ad3e3)", "var(--ds2,#4aa5c0)")}${grad("gm", "var(--dm1,#e2f6f3)", "var(--dm2,#c4ebe6)")}${grad("gp", "#fdeae6", "#f9cfc7")}${grad("gk", "#ffffff", "#dfeaed")}
 <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.6" stdDeviation="2" flood-color="#0b3a46" flood-opacity=".22"/></filter>${mk("at", TEAL)}${mk("ar", RED)}${mk("ay", "#d99a1c")}${mk("ag", "#8aa2ab")}</defs>`;
 
 /* ===== 像素小人（照插畫女主角設計）＝字元圖：一個字＝一格 ===== */
@@ -36,18 +36,30 @@ const LEGS = { stand: ["......KAAAAAAK......", "......KaaKKaaK......", "......KB
 const SLM = [".....KKKK.....", "...KKGGGGKK...", "..KGLLGGGGGK..", ".KGLLGGGGGGGK.", ".KGLGKGGGKGGK.", "KGGGGKGGGKGGGK", "KGGGGGGGGGGGGK", "KGGGGGKKGGGGgK", "KgGGGGGGGGGggK", ".KKKKKKKKKKKK."];
 const SWORD = ["......KK", ".....KIK", "....KIK.", "...KIK..", "K.KIK...", "KYIK....", ".KYK....", "KyKYK...", "KK.KK..."];
 const BOT = [".......YY.......", ".......KK.......", "..KKKKKKKKKKKK..", ".KIIIIIIIIIIIIK.", ".KIKKKKKKKKKKIK.", "KKIKKeKKKKeKKIKK", "KAIKKeKKKKeKKIAK", "KKIKKKKeeKKKKIKK", ".KIKKKKKKKKKKIK.", ".KIIIIIIIIIIIIK.", "..KKKKKKKKKKKK..", "...KAAAAAAAAK...", "..KKAAYAArAAKK..", ".KIKAAAAAAAAKIK.", "..KKKKKKKKKKKK..", "...KBBK..KBBK...", "...KKKK..KKKK..."];
+/* 底部選單用的小道具 */
+const PROP = {
+  house: ["....K....", "...KrK...", "..KrrrK..", ".KrrrrrK.", "KKKKKKKKK", ".KIIyyIK.", ".KIIyyIK.", ".KKKKKKK."],
+  book: ["KKKKKKKKKK", "KIIIKKIIIK", "KIyIKKIyIK", "KIIIKKIIIK", "KYYYYYYYYK", "KKKKKKKKKK"],
+  pencil: ["......KK.", ".....KrrK", "....KYrrK", "...KYYYK.", "..KYYYK..", ".KYYYK...", ".KSYK....", ".KKK....."],
+  sign: ["KKKKKKKKKKK", "KIIKIIIKIIK", "KIKIIIIIKIK", "KIKIIIIIKIK", "KIIKIIIKIIK", "KKKKKKKKKKK"],
+  bang: ["KKKK", "KYYK", "KYYK", "KYYK", "KKKK", "KYYK", "KKKK"],
+  gear: ["...K...", ".KKYKK.", ".KYYYK.", "KYYKYYK", ".KYYYK.", ".KKYKK.", "...K..."],
+};
 /* 把字元圖畫成像素：q 一格多大、pal 換色、flip 左右翻 */
-const PX = (rows, x, y, q, o = {}) => { const by = {}, W = rows[0].length; rows.forEach((r, j) => { for (let i = 0; i < W;) { const c = r[i]; let n = 1; while (r[i + n] === c) n++; if (c !== ".") (by[c] = by[c] || []).push(`M${i},${j}h${n}v1h-${n}z`); i += n; } }); return `<g transform="translate(${x} ${y}) scale(${o.flip ? -q : q} ${q})${o.flip ? ` translate(${-W} 0)` : ""}" shape-rendering="crispEdges">${Object.entries(by).map(([c, d]) => `<path fill="${(o.pal || {})[c] || PAL[c]}" d="${d.join("")}"/>`).join("")}</g>`; };
+const PX = (rows, x, y, q, o = {}) => { const by = {}, W = rows[0].length; rows.forEach((r, j) => { for (let i = 0; i < W;) { const c = r[i]; let n = 1; while (r[i + n] === c) n++; if (c !== ".") (by[c] = by[c] || []).push(`M${i},${j}h${n}v1h-${n}z`); i += n; } }); return `<g transform="translate(${x} ${y}) scale(${o.flip ? -q : q} ${q})${o.flip ? ` translate(${-W} 0)` : ""}" shape-rendering="crispEdges">${Object.entries(by).map(([c, d]) => `<path fill="${(o.pal || {})[c] || ("TEeAarGgLHs".includes(c) ? `var(--p${c},${PAL[c]})` : PAL[c])}" d="${d.join("")}"/>`).join("")}</g>`; };
 const HERO = (x, y, q, o = {}) => PX([...HEAD, ...EYES[o.eye || "open"], ...JAW(o.o), ...BODY[o.arm || "stand"], ...LEGS[o.leg || "stand"]], x, y, q, o);
 const shade = (x, y, w) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${(w * .18).toFixed(1)}" fill="#0b3a46" opacity=".22"/>`;
 const MEI = { W: "#a9714f", H: "#7d4c33", T: "#5e3725", A: "#ee8d84", a: "#bf5a54", e: "#8a5a3a", E: "#43291b", r: "#f6c453" };
 /* 一張圖解：高度、底圖編號、下方重點、內容 */
-const D = (h, bg, cap, body) => `<div class="dg" style="background-image:url(art/bg${bg}.webp)"><svg viewBox="0 0 340 ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${e(cap).replace(/"/g, "&quot;")}">${DEFS}${body}</svg><div class="dg-cap">${e(cap)}</div></div>`;
+const D = (h, bg, cap, body) => `<div class="dg" style="--b:url(art/bg${bg}.webp);--bp:url(art/px/bg${bg}.png);--br:url(art/pr/bg${bg}.png)"><svg viewBox="0 0 340 ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${e(cap).replace(/"/g, "&quot;")}">${DEFS}${body}</svg><div class="dg-cap">${e(cap)}</div></div>`;
 /* 鍵盤：* 開頭的鍵會標成黃色 */
-const KB = (rows, y0, kh, z) => `${card(8, 10, 324, rows.length * (kh + 7) + 11, { f: "#d3e6ea", so: .3, r: 13 })}` + rows.map((r, j) => { const tot = r.reduce((n, k) => n + (k[1] || 1), 0), u = (310 - (r.length - 1) * 4) / tot; let x = 15; return r.map(k => { const [s, w = 1] = k, hot = s[0] === "*" && s.length > 1, w2 = w * u, y = y0 + j * (kh + 7), t = hot ? s.slice(1) : s; const g = s === "" ? "" : `<rect x="${x.toFixed(1)}" y="${y}" width="${w2.toFixed(1)}" height="${kh}" rx="6" fill="url(#g${hot ? "y" : "k"})" stroke="#14303d" stroke-opacity=".2" filter="url(#sh)"/>${T((x + w2 / 2).toFixed(1), y + kh / 2 + z * .36, t, { z: t.length > 2 ? z * .74 : z, w: 600, mono: t.length < 3 })}`; x += w2 + 4; return g; }).join(""); }).join("");
+const KB = (rows, y0, kh, z) => `${card(8, 10, 324, rows.length * (kh + 7) + 11, { f: "var(--dk,#d3e6ea)", so: .3, r: 13 })}` + rows.map((r, j) => { const tot = r.reduce((n, k) => n + (k[1] || 1), 0), u = (310 - (r.length - 1) * 4) / tot; let x = 15; return r.map(k => { const [s, w = 1] = k, hot = s[0] === "*" && s.length > 1, w2 = w * u, y = y0 + j * (kh + 7), t = hot ? s.slice(1) : s; const g = s === "" ? "" : `<rect x="${x.toFixed(1)}" y="${y}" width="${w2.toFixed(1)}" height="${kh}" rx="6" fill="url(#g${hot ? "y" : "k"})" stroke="#14303d" stroke-opacity=".2" filter="url(#sh)"/>${T((x + w2 / 2).toFixed(1), y + kh / 2 + z * .36, t, { z: t.length > 2 ? z * .74 : z, w: 600, mono: t.length < 3 })}`; x += w2 + 4; return g; }).join(""); }).join("");
 const K = s => s.split(" ").map(k => { const m = k.match(/^(.+)~([\d.]+)$/); return m ? [m[1], +m[2]] : [k]; });
 
 return {
+/* 介面也會用到的像素角色 */
+PIXEL: { HERO, PX, BOT, SLM, PROP, shade, HEADS: [...HEAD, ...EYES.open, ...JAW()] },
+BODY_FIG: {
 flow: D(156, 1, "電腦一定從第 1 行開始，一行一行往下做",
   `${dark(12, 20, 104, 66)}${dots(24, 32)}${C(22, 54, 'print("A")', { z: 13 })}${C(22, 74, 'print("B")', { z: 13 })}${ar("M122,53 L136,53", "r")}
   ${card(143, 18, 80, 56, { r: 8, f: "url(#gd)" })}${card(148, 23, 70, 46, { r: 5, f: "url(#gm)", flat: 1 })}${line("M176,74 L172,86 M190,74 L194,86 M164,87 L202,87", INK, 3)}<g transform="translate(183 46)"><circle r="13" fill="none" stroke="${TEAL}" stroke-width="5" stroke-dasharray="6.200 4" /><circle r="10" fill="url(#gt)"/><circle r="4" fill="#fff"/></g>
@@ -88,7 +100,7 @@ input: D(188, 4, "從最裡面往外做：先 input，再 int",
   ${dark(34, 140, 272, 36)}${C(50, 163, 'age = int(input("你幾歲？"))', { z: 14.5 })}`),
 klass: D(212, 1, "同一張設計圖，可以做出很多個角色",
   `<rect x="12" y="14" width="142" height="184" rx="10" fill="url(#gbp)" filter="url(#sh)"/>${line("M36,14 V198 M60,14 V198 M84,14 V198 M108,14 V198 M132,14 V198 M12,38 H154 M12,62 H154 M12,86 H154 M12,110 H154 M12,134 H154 M12,158 H154 M12,182 H154", "#ffffff", .5, 'opacity=".28"')}${M(83, 40, "class Player", { z: 15, w: 800, c: "#fff" })}<g opacity=".95">${HERO(58, 50, 2.5, { pal: Object.fromEntries("WHTSRweMAasrBE".split("").map(c => [c, "#2f86a3"]).concat([["K", "#d9f6ff"]])) })}</g>${T(24, 150, "資料", { a: "s", z: 13, c: "#ffe19a", w: 800 })}${M(60, 150, "name, hp", { a: "s", z: 13.5, c: "#fff" })}${T(24, 178, "動作", { a: "s", z: 13, c: "#ffe19a", w: 800 })}${M(60, 178, "attack()", { a: "s", z: 13.5, c: "#fff" })}
-  ${ar("M160,92 L182,68", "r")}${ar("M160,122 L182,146", "r")}${[["a", "Seb", 30, 14, {}], ["b", "小美", 25, 110, { pal: MEI, eye: "happy" }]].map(([k, n, hp, y, o]) => `${card(194, y, 134, 88)}${shade(226, y + 80, 20)}${HERO(203, y + 14, 2.3, o)}${T(256, y + 27, `物件 ${k}`, { a: "s", z: 13, c: DEEP, w: 800 })}${T(256, y + 48, n, { a: "s", z: 15, w: 800 })}${M(256, y + 69, `hp=${hp}`, { a: "s", z: 14, c: REDT, w: 800 })}`).join("")}<defs>${grad("gbp", "#2c7f9e", "#17536d")}</defs>`),
+  ${ar("M160,92 L182,68", "r")}${ar("M160,122 L182,146", "r")}${[["a", "Seb", 30, 14, {}], ["b", "小美", 25, 110, { pal: MEI, eye: "happy" }]].map(([k, n, hp, y, o]) => `${card(194, y, 134, 88)}${shade(226, y + 80, 20)}${HERO(203, y + 14, 2.3, o)}${T(256, y + 27, `物件 ${k}`, { a: "s", z: 13, c: DEEP, w: 800 })}${T(256, y + 48, n, { a: "s", z: 15, w: 800 })}${M(256, y + 69, `hp=${hp}`, { a: "s", z: 14, c: REDT, w: 800 })}`).join("")}<defs>${grad("gbp", "var(--dn1,#2c7f9e)", "var(--dn2,#17536d)")}</defs>`),
 battle: D(204, 5, "你行動 → 敵人行動 → 檢查血量",
   `${shade(84, 134, 36)}${HERO(44, 36, 3.8, { arm: "reach" })}${PX(SWORD, 112, 63, 3.8)}${shade(262, 134, 40)}${PX(SLM, 222, 76, 5.8)}<path d="M196,62 l6,14 l15,-5 l-7,14 l13,8 l-15,3 l1,15 l-11,-10 l-11,10 l1,-15 l-15,-3 l13,-8 l-7,-14 l15,5Z" fill="url(#gy)" stroke="#fff" stroke-width="2" stroke-linejoin="round" transform="translate(39 16) scale(.8)"/>
   <text x="206" y="42" text-anchor="middle" font-family='${SANS}' font-size="25" font-weight="900" fill="${RED}" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">攻擊 7！</text>
@@ -143,5 +155,5 @@ alias: D(190, 1, "想要真的複製一份，請用 b = a.copy()",
   `${dark(8, 14, 110, 32)}${C(18, 35, "a = [1, 2]", { z: 13.5 })}${dark(124, 14, 72, 32)}${C(139, 35, "b = a", { z: 13.5 })}${dark(202, 14, 130, 32)}${C(212, 35, "b.append(3)", { z: 13.5 })}
   ${line("M74,98 L98,98 M266,98 L242,98", "#8a6a3a", 1.8)}<path d="M16,84 h40 l18,14 l-18,14 h-40 q-6,0 -6,-6 v-16 q0,-6 6,-6Z" fill="url(#gr)" filter="url(#sh)"/>${M(34, 104, "a", { z: 18, w: 800, c: "#fff" })}<path d="M324,84 h-40 l-18,14 l18,14 h40 q6,0 6,-6 v-16 q0,-6 -6,-6Z" fill="url(#gt)" filter="url(#sh)"/>${M(306, 104, "b", { z: 18, w: 800, c: "#fff" })}
   ${tint(98, 64, 144, 68, "s")}${[1, 2, 3].map((n, i) => `${n === 3 ? tint(105 + i * 44, 74, 42, 48, "y") : card(105 + i * 44, 74, 42, 48)}${M(126 + i * 44, 105, n, { z: 20, w: 800 })}`).join("")}${pill(170, 160, "用 b 加了 3，用 a 看也有 3！", "w", { wd: 226 })}`),
-};
+}};
 })();

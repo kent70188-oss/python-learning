@@ -51,15 +51,15 @@ function practiceDraft(el, code) {
 function reviewHomeCard() {
   const due = dueItems().length, wait = Object.keys(state.srs).length;
   if (!wait) return "";
-  return `<div class="card rv"><div class="eyebrow" style="color:#34c759">今日複習</div>
+  return `<div class="card rv"><div class="eyebrow" style="color:var(--ch1)">今日複習</div>
     ${due ? `<div class="ct">有 ${due} 題該複習了</div><div class="label">答錯或看過答案的題目，隔幾天再做一次才會真的記住。</div>
     <button class="btn green" style="margin-top:12px" onclick="go('review')">開始複習</button>`
     : `<div class="ct">今天沒有要複習的題目</div><div class="label">還有 ${wait} 題排在之後幾天。</div>`}</div>`;
 }
 function reviewPage() {
   const items = dueItems(), now = items.slice(0, REVIEW_MAX);
-  if (!now.length) return `<h1 class="ptitle">今日複習</h1><div class="card"><p style="margin-top:0"><b>今天的複習都做完了！</b></p><p class="label">之後答錯的題目，會自動排在 1、3、7 天後再出現。</p><button class="btn" onclick="go('home')">回首頁</button></div>`;
-  return `<h1 class="ptitle">今日複習</h1>
+  if (!now.length) return `${PT("今日複習", "hero")}<div class="card"><p style="margin-top:0"><b>今天的複習都做完了！</b></p><p class="label">之後答錯的題目，會自動排在 1、3、7 天後再出現。</p><button class="btn" onclick="go('home')">回首頁</button></div>`;
+  return `${PT("今日複習", "hero")}
   <p class="label" style="margin:0 4px 14px">共 ${items.length} 題${items.length > REVIEW_MAX ? `，先做 ${REVIEW_MAX} 題` : ""}。答對會隔更久再出現，連續答對 3 次就不再出現。</p>
   <div class="card">${now.map(({ i, k, kind }) => { const lab = `<span class="ptag d">第 ${i} 課</span>`; return kind === "quiz" ? quizHTML(i, k, lab) : pracHTML(i, k, lab); }).join("")}<div class="qscore label"></div></div>
   <button class="btn" onclick="render()">做完了，看看還有沒有</button>`;

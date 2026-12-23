@@ -83,20 +83,20 @@ function updatesHomeCard() {
   const u = UPDATES[0]; if (!u) return "";
   const unread = !(state.readUpd || []).includes(u.id);
   return `<div class="card upd" onclick="go('upd-${u.id}')">
-    <div class="eyebrow" style="color:#ffb340">學習補充${unread ? `<span class="newdot">NEW</span>` : ""}<span style="float:right;color:var(--muted);font-weight:600">${u.date}</span></div>
+    <div class="eyebrow" style="color:var(--ch2)">學習補充${unread ? `<span class="newdot">NEW</span>` : ""}<span style="float:right;color:var(--muted);font-weight:600">${u.date}</span></div>
     <div class="ct" style="font-size:18px;font-weight:800;line-height:1.45;margin:6px 0">${u.title}</div>
     <div class="label" style="font-size:14.5px;line-height:1.6">${u.summary}</div>
     <div class="row" style="margin-top:12px"><button class="btn" onclick="event.stopPropagation();go('upd-${u.id}')">閱讀</button><button class="btn gray" style="flex:0 0 40%" onclick="event.stopPropagation();go('updates')">全部（${UPDATES.length}）</button></div></div>`;
 }
 function updatesPage() {
-  return `<h1 class="ptitle">學習補充</h1><p class="label" style="margin:0 4px 14px">每週自動上網找你可能需要的新東西，查證後用白話整理成短篇。</p>` +
-    UPDATES.map(u => `<button class="litem updrow" onclick="go('upd-${u.id}')" style="--c:#ffb340">
+  return `${PT("學習補充", "bot")}<p class="label" style="margin:0 4px 14px">每週自動上網找你可能需要的新東西，查證後用白話整理成短篇。</p>` +
+    UPDATES.map(u => `<button class="litem updrow" onclick="go('upd-${u.id}')" style="--c:var(--ch2)">
       <div class="lt"><div class="s">${u.date}・${u.level}</div><div class="t">${u.title}</div><div class="s">${u.summary}</div></div><div class="arr">›</div></button>`).join("");
 }
 function updatePage(id) {
   const u = UPDATES.find(x => x.id === id); if (!u) return "找不到這篇";
   state.readUpd = [...new Set([...(state.readUpd || []), id])]; store.set("readUpd", state.readUpd);
-  return `<div class="lesson"><div class="lhero" style="--c:#ffb340"><div class="eyebrow" style="color:#ffb340">學習補充・${u.date}</div><h1>${u.title}</h1>
+  return `<div class="lesson"><div class="lhero" style="--c:var(--ch2)"><div class="eyebrow" style="color:var(--ch2)">學習補充・${u.date}</div><h1>${u.title}</h1>
     <div class="goal"><b>${u.level}</b>${u.tags.join("・")}</div></div>
     <div class="card">${u.body}</div>
     <button class="btn gray" onclick="go('updates')">‹ 回到全部學習補充</button></div>`;

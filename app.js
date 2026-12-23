@@ -52,7 +52,7 @@ function go(hash) { location.hash = hash; }
 $$(".nav").forEach(b => b.onclick = () => go(b.dataset.nav));
 window.addEventListener("hashchange", render);
 
-function setNav(name) { $$(".nav").forEach(b => b.classList.toggle("on", b.dataset.nav === name)); }
+function setNav(name) { $$(".nav").forEach(b => { const on = b.dataset.nav === name; b.classList.toggle("on", on); $("svg", b).outerHTML = NAVPIC(b.dataset.nav, on); }); }
 
 function render() {
   const left = LESSONS.length - state.done.length; const bd = document.getElementById("bdgL"); if (bd) bd.textContent = left || "";
@@ -82,16 +82,35 @@ function buildToc() {
 
 /* ---------- 章節 ---------- */
 const CHAPTERS = [
-  { n: "入門準備", from: 0, to: 4, c: "#5ac8fa", d: "程式是什麼、鍵盤、print、看懂錯誤" },
-  { n: "資料與變數", from: 5, to: 9, c: "#34c759", d: "變數、資料種類、運算、輸入、f 字串" },
-  { n: "判斷與迴圈", from: 10, to: 14, c: "#ffb340", d: "if、串列、for、while、函式" },
-  { n: "做出小遊戲", from: 15, to: 17, c: "#ff6b81", d: "亂數、剪刀石頭布、打怪 RPG" },
-  { n: "寫遊戲前的進階", from: 18, to: 23, c: "#bf8cff", d: "字典、字串、try、class、pygame、碰撞" },
-  { n: "下一步", from: 24, to: 99, c: "#a1a1a6", d: "學習路線、學習方法、社群" },
+  { n: "入門準備", from: 0, to: 4, c: "var(--ch0)", d: "程式是什麼、鍵盤、print、看懂錯誤" },
+  { n: "資料與變數", from: 5, to: 9, c: "var(--ch1)", d: "變數、資料種類、運算、輸入、f 字串" },
+  { n: "判斷與迴圈", from: 10, to: 14, c: "var(--ch2)", d: "if、串列、for、while、函式" },
+  { n: "做出小遊戲", from: 15, to: 17, c: "var(--ch3)", d: "亂數、剪刀石頭布、打怪 RPG" },
+  { n: "寫遊戲前的進階", from: 18, to: 23, c: "var(--ch4)", d: "字典、字串、try、class、pygame、碰撞" },
+  { n: "下一步", from: 24, to: 99, c: "var(--ch5)", d: "學習路線、學習方法、社群" },
 ];
 const chapterOf = i => CHAPTERS.findIndex(c => i >= c.from && i <= c.to);
 const chDone = c => { let t = 0, d = 0; for (let i = c.from; i <= Math.min(c.to, LESSONS.length - 1); i++) { t++; if (state.done.includes(i)) d++; } return [d, t]; };
-const RING = (pct, size = 88, col = "var(--accent)") => { const r = size / 2 - 7, L = 2 * Math.PI * r; return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="ring"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="#3a3a3c" stroke-width="8" fill="none"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${col}" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - pct)}" transform="rotate(-90 ${size / 2} ${size / 2})"/><text x="50%" y="54%" text-anchor="middle" font-size="${size / 4.4}" font-weight="800" fill="#f2f2f7">${Math.round(pct * 100)}%</text></svg>`; };
+const RING = (pct, size = 88, col = "var(--accent)") => { const r = size / 2 - 7, L = 2 * Math.PI * r; return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="ring"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="var(--line)" stroke-width="8" fill="none"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${col}" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - pct)}" transform="rotate(-90 ${size / 2} ${size / 2})"/><text x="50%" y="54%" text-anchor="middle" font-size="${size / 4.4}" font-weight="800" fill="var(--text)">${Math.round(pct * 100)}%</text></svg>`; };
+
+/* 像素小人：首頁進度路線、頁面標題旁的小角色 */
+function heroTrack(p) {
+  const dk = document.documentElement.dataset.theme === "dark", red = document.documentElement.dataset.pal === "red", x0 = 24, x1 = 296, x = x0 + (x1 - x0 - 24) * p, y = 96;
+  const stops = CHAPTERS.slice(0, -1).map(c => (Math.min(c.to, LESSONS.length - 1) + 1) / LESSONS.length).map(q => `<circle cx="${(x0 + (x1 - x0) * q).toFixed(1)}" cy="${y}" r="4.5" fill="${q <= p + .001 ? "#f6c453" : "#fff"}" stroke="#14303d" stroke-width="1.5"/>`).join("");
+  return `<svg class="track" viewBox="0 0 340 116" aria-hidden="true"><path d="M0,88 Q60,80 130,87 T270,85 T340,88 V116 H0Z" fill="${dk ? (red ? "#0a0608" : "#0e2c40") : "var(--b2)"}"/><path d="M0,90 Q60,82 130,89 T270,87 T340,90" fill="none" stroke="${dk ? (red ? "#e22c3a" : "#30c4a0") : "#7fe3cf"}" stroke-width="3"/>
+    <path d="M${x0},${y} H${x1}" stroke="#14303d" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M${x0},${y} H${(x0 + (x1 - x0) * p).toFixed(1)}" stroke="#ff8a7a" stroke-width="4.5" stroke-linecap="round"/>${stops}
+    <path d="M302,98 V44" stroke="#14303d" stroke-width="3" stroke-linecap="round"/><path d="M303,45 l24,9 l-24,10Z" fill="#e8594c" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>
+    ${PIXEL.shade(x + 25, y + 1, 18)}${PIXEL.HERO(x.toFixed(1), y - 62, 2.5, p >= 1 ? { arm: "wide", eye: "happy" } : { arm: "reach", leg: "w2" })}</svg>`;
+}
+const PIC = { hero: () => PIXEL.HERO(0, 0, 1, { eye: "happy" }), walk: () => PIXEL.HERO(0, 0, 1, { arm: "wide", leg: "jump" }), bot: () => PIXEL.PX(PIXEL.BOT, 2, 7, 1), slime: () => PIXEL.PX(PIXEL.SLM, 1, 11, 1.35) };
+/* 底部選單：像素小人拿不同道具（on＝目前這頁，會跳起來） */
+const NAVPIC = (k, on) => {
+  const { HERO, PX, BOT, SLM, PROP } = PIXEL, H = (x, o = {}) => HERO(x, 1, 1, { eye: on ? "happy" : "open", leg: on ? "jump" : "stand", ...o });
+  const g = { home: () => H(0) + PX(PROP.house, 18, 18, 1), lessons: () => H(4) + PX(PROP.book, 9, 17, 1), play: () => H(1, { arm: "reach" }) + PX(PROP.pencil, 18, 10, 1),
+    symbols: () => H(4) + PX(PROP.sign, 8.5, 17, 1), errors: () => PX(SLM, 4, on ? 10 : 12, 1.4) + PX(PROP.bang, 21, 1, 1.6), settings: () => PX(BOT, 2, 7, 1.1) + PX(PROP.gear, 18.5, 1, 1.35) }[k];
+  return `<svg class="pn" viewBox="0 0 28 27" aria-hidden="true">${g()}</svg>`;
+};
+const PT = (t, k = "hero") => `<h1 class="ptitle"><span>${t}</span><svg viewBox="0 0 20 25" aria-hidden="true">${PIC[k]()}</svg></h1>`;
 
 /* ---------- 頁面：總覽 ---------- */
 function homePage() {
@@ -103,8 +122,8 @@ function homePage() {
   const thumb = artHTML(ni) ? `<div class="thumb">${artHTML(ni)}</div>` : "";
   return `
   <div class="hero">
-    <div class="hero-txt"><div class="eyebrow">學習進度</div><div class="hero-big">${d}<span> / ${n} 課</span></div><div class="label">${d === 0 ? "從第 0 課開始吧！" : d === n ? "全部完成了，太強了！" : "繼續保持，一次一小步。"}</div></div>
-    ${RING(d / n)}
+    <div class="hero-row"><div class="hero-txt"><div class="eyebrow">學習進度</div><div class="hero-big">${d}<span> / ${n} 課</span></div><div class="label">${d === 0 ? "從第 0 課開始吧！" : d === n ? "全部完成了，太強了！" : "繼續保持，一次一小步。"}</div></div>${RING(d / n, 76)}</div>
+    ${heroTrack(d / n)}
   </div>
   <div class="card cont">
     <div class="eyebrow" style="color:${ch.c}">第 ${ci + 1} 章・${ch.n}</div>
@@ -154,7 +173,9 @@ const OTHER_SOURCES = [
 function settingsPage() {
   const link = (n, u) => `<a class="srclink" href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(u)}</span></a>`;
   const mis = [...new Set(MISTAKES.flatMap(m => m.src))];
-  return `<h1 class="ptitle">設定</h1>
+  return `${PT("設定", "bot")}
+  <div class="card"><h2>外觀</h2><p class="label" style="margin-top:0">兩種畫風：淺色是水彩漫畫，深色是像素遊戲。選「跟隨手機」時，白天用水彩、手機變深色就換成像素黑紅。</p>
+    <div class="themes">${[["light", "水彩・淺色"], ["dark", "像素・黑紅"], ["night", "像素・紫夜"], ["auto", "跟隨手機"]].map(([k, t]) => `<button class="t-${k} ${themePref() === k ? "on" : ""}" onclick="setTheme('${k}');render()"><i></i>${t}</button>`).join("")}</div></div>
   <div class="card"><h2>顯示模式</h2><p class="label" style="margin-top:0">課程裡「怎麼打字、按哪裡」的說明會依照這裡的選擇顯示手機版或電腦版。</p>
     <div class="row"><button class="btn ${state.plat === "m" ? "" : "gray"}" onclick="setPlat('m');render()">手機版</button><button class="btn ${state.plat === "d" ? "" : "gray"}" onclick="setPlat('d');render()">電腦版</button></div></div>
   <div class="card"><h2>版本與離線使用</h2><p style="margin-top:0">目前版本 v${window.APP_VER}。有網路時打開會自動檢查並更新到最新版。</p>
@@ -173,7 +194,7 @@ function settingsPage() {
 
 /* ---------- 頁面：課程列表 ---------- */
 function lessonList() {
-  return `<h1 class="ptitle">課程</h1>` + CHAPTERS.map((c, k) => {
+  return `${PT("課程", "walk")}` + CHAPTERS.map((c, k) => {
     const [cd, ct] = chDone(c); if (!ct) return "";
     let rows = "";
     for (let i = c.from; i <= Math.min(c.to, LESSONS.length - 1); i++) {
@@ -320,7 +341,7 @@ function toggleDone(i) {
 
 /* ---------- 頁面：符號字典 ---------- */
 function symbolsPage() {
-  return `<h1 class="ptitle">符號與英文單字字典</h1>
+  return `${PT("符號與英文單字字典", "hero")}
   <p class="label" style="margin:4px 4px 10px">程式裡每個符號、英文字的意思。可以搜尋，例如輸入「冒號」或「print」。</p>
   <input class="search" id="symq" placeholder="搜尋符號或中文…" autocapitalize="off" autocorrect="off">
   <div id="symlist">${symItems("")}</div>`;
@@ -339,13 +360,13 @@ function bindSymSearch() { const q = $("#symq"); q.oninput = () => $("#symlist")
 
 /* ---------- 頁面：錯誤字典 ---------- */
 function errorsPage() {
-  return `<h1 class="ptitle">錯誤訊息中文字典</h1>
+  return `${PT("錯誤訊息中文字典", "slime")}
   <div class="card"><p style="margin:0">程式出錯時，Python 會印出一段紅色英文。<b>先看最後一行</b>，冒號前面是「錯誤種類」，冒號後面是「原因」。下面依種類解釋。</p></div>
   <div class="card"><h2>新手最常犯的錯（網路整理）</h2>
   ${MISTAKES.map((m, i) => `<details><summary>${i + 1}. ${m.t}</summary><p>${m.d}</p>${m.bad ? `<div class="label">錯誤寫法</div><div class="runbox"><pre>${esc(m.bad)}</pre></div>` : ""}${m.good ? `<div class="label">正確寫法</div><div class="runbox"><pre>${esc(m.good)}</pre></div>` : ""}</details>`).join("")}
   <p class="label" style="margin-bottom:0">有程式碼想確認？到 練習 頁貼上，按 幫我檢查。</p></div>
   <h2 style="margin:16px 4px 8px">錯誤訊息逐一解釋</h2>
-  ${ERRORS.map(e => `<div class="card"><h2 class="mono" style="color:#ff8fa3;font-size:18px;word-break:break-all">${e.name}</h2>
+  ${ERRORS.map(e => `<div class="card"><h2 class="mono" style="font-size:18px;word-break:break-all">${e.name}</h2>
     <div class="label">${e.zh}</div><p>${e.desc}</p>
     ${e.ex ? `<div class="runbox"><pre>${esc(e.ex)}</pre></div>` : ""}
     <p><b>怎麼修：</b>${e.fix}</p></div>`).join("")}`;
@@ -357,7 +378,7 @@ function symbar(target) {
   return `<div class="symbar">${SYMS.map(s => `<button data-t="${target}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
 }
 function playPage() {
-  return `<h1 class="ptitle">練習 ＆ 程式健檢</h1>
+  return `${PT("練習 ＆ 程式健檢", "bot")}
   <p class="label" style="margin:4px">在下面寫程式或<b>貼上別處的程式碼</b>，按「幫我檢查」會逐行找出錯誤並教你怎麼改；按「執行」實際跑跑看。內容會自動暫存在這台裝置；想留下來的程式可以用下面的「我的程式」存起來。</p>
   <div class="note tip only-m"><b class="h">怎麼把程式碼貼進來</b>
     ① 在別的地方（例如備忘錄、LINE、Claude 的回覆）長按程式碼 →「全選」或拖曳選取範圍 →「拷貝」。<br>
@@ -552,6 +573,7 @@ window.addEventListener("offlineprogress", () => {
   const o = window.offlineState;
   if (!pyReady && o.total) { if (o.ok) setStatus("ok", "可離線使用"); else if (o.done < o.total) setStatus("load", `下載中 ${o.done}/${o.total}`); }
 });
+$("#logo").innerHTML = `<svg viewBox="0 0 20 15" aria-hidden="true">${PIXEL.PX(PIXEL.HEADS, 0, 0, 1)}</svg>`;
 setPlat(state.plat);
 render();
 /* 剛自動更新完，顯示一下提示 */

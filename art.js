@@ -63,9 +63,12 @@ return {
 23: { b: `<div class="abox" style="${AT(23, 5, 56, 90)}"><span>角色的方框</span></div><div class="abox red" style="${AT(72, 60, 26, 36)}"><span>怪物</span></div><div class="ahit" style="${AT(72, 60, 7, 35)}"></div><div class="ab" style="left:auto;right:3%;top:30%;width:auto"><div class="al">紫色＝重疊</div><b class="at">撞到！</b></div>`, cap: "電腦看不懂圖片，只比較兩個看不見的方框" },
 };
 })();
+/* 深色（像素風）用像素版插畫 */
+const artSrc = i => document.documentElement.dataset.theme === "dark" ? `art/${document.documentElement.dataset.pal === "red" ? "pr" : "px"}/${i}.png` : `art/${i}.webp`;
+window.addEventListener("themechange", () => document.querySelectorAll(".art img[data-i]").forEach(m => { m.src = artSrc(m.dataset.i); }));
 /* full＝課文頁完整版；沒有 full 是首頁的小圖 */
 const artHTML = (i, full) => {
   const a = ART[i]; if (!a) return "";
   const f = full ? ART_FULL[i] : { s: a.pos, c: 1 };
-  return `<figure class="art"><div class="art-in"><img src="art/${i}.webp" width="1024" height="704" decoding="async" alt="第 ${i} 課插畫：${_e(f.cap || a.say)}">${f.b || ""}${f.s ? `<div class="art-say ${f.s}">${_e(f.say || a.say)}</div>` : ""}${f.c ? `<div class="art-code">${_e(f.code || a.code)}</div>` : ""}</div>${f.cap ? `<figcaption>${_e(f.cap)}</figcaption>` : ""}</figure>`;
+  return `<figure class="art"><div class="art-in"><img src="${artSrc(i)}" data-i="${i}" width="1024" height="704" decoding="async" alt="第 ${i} 課插畫：${_e(f.cap || a.say)}">${f.b || ""}${f.s ? `<div class="art-say ${f.s}">${_e(f.say || a.say)}</div>` : ""}${f.c ? `<div class="art-code">${_e(f.code || a.code)}</div>` : ""}</div>${f.cap ? `<figcaption>${_e(f.cap)}</figcaption>` : ""}</figure>`;
 };
