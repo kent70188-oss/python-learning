@@ -146,7 +146,7 @@ details,.res,.srclink,.rmms{background:var(--card2)}
 @font-face{font-family:"SerifTC";src:url(font/serif.woff2) format("woff2");font-weight:700;font-display:swap}
 :root[data-theme=dark]{
   --sf:"SerifTC","Songti TC","Noto Serif TC",serif;
-  & body::before{background:radial-gradient(120% 60% at 100% 0,rgba(150,18,36,.30),transparent 60%),radial-gradient(90% 45% at 0 100%,rgba(110,12,28,.22),transparent 65%),var(--bg)}
+  & body::before{background:linear-gradient(rgba(11,8,9,.52),rgba(11,8,9,.66)),url(art/dark/wall.webp) 50% 30%/cover}
   & .ptitle,& .sect-title,& .chname,& .hero-big,& .card h2,& .card .ct,& .lhero h1,& .litem .num,& .ring text,& .updrow .t,& .art-say{font-family:var(--sf);font-weight:700}
 
   /* 標題列、底部選單 */
@@ -289,7 +289,7 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
   --cut:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);
   --cutline:linear-gradient(-45deg,var(--edge) 14.3px,transparent 14.8px);
 
-  & body::before{background:linear-gradient(rgba(45,226,238,.055) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(45,226,238,.055) 1px,transparent 1px) 0 0/34px 100%,radial-gradient(90% 40% at 100% 0,rgba(255,46,99,.20),transparent 70%),radial-gradient(90% 45% at 0 100%,rgba(45,226,238,.17),transparent 70%),var(--bg)}
+  & body::before{background:linear-gradient(rgba(45,226,238,.05) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(45,226,238,.05) 1px,transparent 1px) 0 0/34px 100%,linear-gradient(rgba(6,8,13,.5),rgba(6,8,13,.66)),url(art/cyber/wall.webp) 50% 30%/cover}
   & .brand,& .ptitle,& .sect-title,& .chname,& .chno,& .hero-big,& .card h2,& .card .ct,& .lhero h1,& .litem .num,& .ring text,& .btn,& .nav,& .eyebrow,& .toc button,& .tagline,& .art-say,& .updrow .t,& .litem .t{font-family:var(--tf);font-weight:800}
 
   /* 標題列、底部選單 */
@@ -372,7 +372,7 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
   & .abox span{background:#06080d;border-radius:0}& .abox.red span{background:#e01650}
   & .ar.dn{background:linear-gradient(transparent 8.5cqw,#0d1826 8.5cqw)}
   & .art figcaption,& .dg-cap{background:#070b12;color:#ecf7fa}
-  & .dg{background:linear-gradient(rgba(10,111,128,.16) 1px,transparent 1px) 0 0/100% 18px,linear-gradient(90deg,rgba(10,111,128,.16) 1px,transparent 1px) 0 0/18px 100%,linear-gradient(135deg,#e6fafb,#b5e3e8)}
+  & .dg{background-image:var(--bc)}
 
   /* 程式碼＝霓虹終端機 */
   & .runbox,& .anat{background:repeating-linear-gradient(rgba(45,226,238,.028) 0 1px,transparent 1px 4px),#05070b;border:1px solid #2de2ee;box-shadow:0 0 14px rgba(45,226,238,.16)}
@@ -404,5 +404,6 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 @media(max-width:360px){:root[data-theme=cyber]{& .pyst{padding-left:5px;padding-right:5px}& .ver{padding-left:8px;padding-right:8px}}}
 /* 圖解小人：只顯示目前主題的造型 */
 .sk{display:none}:root[data-theme=light] .sk-light,:root[data-theme=dark] .sk-dark,:root[data-theme=cyber] .sk-cyber{display:inline}
-/* 白字的圖解（底圖 3）在賽博主題要用深色底 */
-:root[data-theme=cyber] .dg[style*="art/bg3"]{background:linear-gradient(rgba(45,226,238,.12) 1px,transparent 1px) 0 0/100% 18px,linear-gradient(90deg,rgba(45,226,238,.12) 1px,transparent 1px) 0 0/18px 100%,linear-gradient(135deg,#0c2230,#07101a)}
+/* 直接放在底圖上的字墊一層底，才清楚 */
+:root[data-theme=dark]{& .ptitle+.label{background:rgba(11,8,9,.72);padding:10px 12px;border-radius:3px}& .chlist{background:rgba(11,8,9,.78);padding:0 12px}& .chhead{background:linear-gradient(90deg,rgba(11,8,9,.82),rgba(11,8,9,.3));padding:12px}& .ptitle{background:linear-gradient(90deg,rgba(11,8,9,.72),transparent);padding-left:12px}& .sect-title{background:linear-gradient(90deg,rgba(11,8,9,.8),transparent);padding:6px 12px}& .eyebrow,& .label{text-shadow:none}}
+:root[data-theme=cyber]{& .ptitle+.label{background:rgba(6,8,13,.78);padding:10px 12px}& .chhead{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,#06080d),rgba(6,8,13,.6))}}
