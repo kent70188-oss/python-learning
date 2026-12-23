@@ -77,6 +77,7 @@ print("繼續")`,
   traceNote: "注意：int(text) 失敗後，黃色那行直接跳到 except，try 裡面的 print(\"成功\") 被跳過了。",
   practice: [
     { q: "用 try / except 讓程式不要當掉，印出 <span class='k'>輸入錯誤</span>", starter: 'text = "abc"\ntry:\n    n = int(text)\n    print(n)\n', expect: "輸入錯誤", hint: "在下面加 except ValueError:，再縮排 print(\"輸入錯誤\")", ans: 'text = "abc"\ntry:\n    n = int(text)\n    print(n)\nexcept ValueError:\n    print("輸入錯誤")' },
+    { q: "加碼：補上 except，讓讀不到存檔時印出 <span class='k'>沒有存檔，從頭開始</span>，並回傳預設值 <span class='k'>{\"potions\": 3}</span>", starter: 'import json\n\ndef load_save():\n    try:\n        with open("practice_save.json", "r") as f:\n            return json.load(f)\n    # 在這裡補上 except\n\nsave = load_save()\nprint("藥水", save["potions"])', expect: "沒有存檔，從頭開始\n藥水 3", hint: "讀不到檔案的錯誤叫 FileNotFoundError。在 try 下面、跟 try 對齊寫 except FileNotFoundError:，裡面縮排印出提示，再 return {\"potions\": 3}", ans: 'import json\n\ndef load_save():\n    try:\n        with open("practice_save.json", "r") as f:\n            return json.load(f)\n    except FileNotFoundError:\n        print("沒有存檔，從頭開始")\n        return {"potions": 3}\n\nsave = load_save()\nprint("藥水", save["potions"])' },
   ],
   quiz: [
     { q: "try 裡面某一行出錯後，會發生什麼？", o: ["程式當掉", "跳過 try 剩下的程式，執行 except", "繼續執行 try 剩下的程式", "重新執行一次"], a: 1, why: "一出錯就直接跳到 except。" },

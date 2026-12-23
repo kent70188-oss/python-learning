@@ -145,6 +145,53 @@ ${R(`while True:
 print("你選了", n)`)}
 <p>while True 一直問 → 輸入成功又在範圍內就 break 離開 → 否則印提示再問一次。幾乎每個要玩家輸入的遊戲都會用到。</p>
 ${N("warn", "不要什麼都包起來", "try 只包「可能出錯」的那幾行。整個程式都包起來，真的寫錯時你會不知道錯在哪裡。")}
+</div>
+<div class="card"><h2>加碼挑戰：幫第 17 課的 RPG 加上存檔</h2>
+<p>第 17 課的打怪遊戲每次重開都從頭來過。學會 try / except 之後，就可以讓它<b>記住你打倒過幾隻怪、還剩幾瓶藥水</b>。做法是把資料寫進一個檔案，下次開遊戲再讀回來。</p>
+<ul><li><b>開始時讀存檔</b>：第一次玩還沒有檔案，會出現 <span class="k">FileNotFoundError</span>，用 except 接住，改用新手的預設值。</li>
+<li><b>結束時寫存檔</b>：把最新的藥水數量和勝場數寫回檔案。</li></ul>
+<p>下面先用亂數「假裝」打完一場。<b>多按幾次執行</b>，看勝場和藥水有沒有接著上一次的數字：</p>
+${R(`import json
+import random
+
+FILE = "rpg_save.json"
+
+def load_save():
+    try:
+        with open(FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        print("（沒有存檔，從新手開始）")
+        return {"potions": 3, "wins": 0}
+
+def write_save(data):
+    with open(FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f)
+
+# ---- 1. 遊戲開始：讀存檔 ----
+save = load_save()
+potions = save["potions"]
+print(f"你打倒過 {save['wins']} 隻怪，身上有 {potions} 瓶藥水")
+
+# ---- 2. 這裡放第 17 課的戰鬥（先用亂數假裝打完一場）----
+if potions > 0:
+    potions = potions - 1
+    print("戰鬥中喝了 1 瓶藥水")
+won = random.random() < 0.7
+
+# ---- 3. 遊戲結束：寫存檔 ----
+if won:
+    print("你贏了！")
+    save["wins"] = save["wins"] + 1
+else:
+    print("你輸了…不過紀錄還在")
+save["potions"] = potions
+write_save(save)
+print("已存檔：", save)`, "rpg_save.py")}
+<p><span class="k">json</span> 負責把字典存成文字檔、再讀回字典；<span class="k">with open(...) as f</span> 是「打開檔案，用完自動關好」的固定寫法，<span class="k">"r"</span> 是讀、<span class="k">"w"</span> 是寫。</p>
+${N("tip", "怎麼接到你的 RPG 上", "把第 1 段放在第 17 課程式的最上面（把原本的 potions = 3 換掉），第 3 段放在最下面判斷勝負的地方，中間第 2 段換成真正的戰鬥迴圈。")}
+${N("warn", "網頁裡的存檔是暫時的", "這個網站是在瀏覽器裡模擬電腦，重新整理頁面後存檔就會不見。在自己電腦上跑，檔案才會真的留在資料夾裡。")}
+<button class="btn gray" onclick="go('upd-2026-12-23')">想看更詳細的說明：學習補充「存檔」篇 ›</button>
 </div>`},
 /* ---------- 21 class ---------- */
 { emoji: "", title: "類別 class：做角色的設計圖", goal: "會寫 class、__init__、self 和方法，並用同一個 class 做出多個角色",
