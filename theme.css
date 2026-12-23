@@ -407,3 +407,7 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 /* 直接放在底圖上的字墊一層底，才清楚 */
 :root[data-theme=dark]{& .ptitle+.label{background:rgba(11,8,9,.72);padding:10px 12px;border-radius:3px}& .chlist{background:rgba(11,8,9,.78);padding:0 12px}& .chhead{background:linear-gradient(90deg,rgba(11,8,9,.82),rgba(11,8,9,.3));padding:12px}& .ptitle{background:linear-gradient(90deg,rgba(11,8,9,.72),transparent);padding-left:12px}& .sect-title{background:linear-gradient(90deg,rgba(11,8,9,.8),transparent);padding:6px 12px}& .eyebrow,& .label{text-shadow:none}}
 :root[data-theme=cyber]{& .ptitle+.label{background:rgba(6,8,13,.78);padding:10px 12px}& .chhead{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,#06080d),rgba(6,8,13,.6))}}
+/* 第 23 課：新插畫沒有怪物，在紅框裡放像素史萊姆 */
+.amon{display:none}:root:is([data-theme=dark],[data-theme=cyber]) .amon{display:block;position:absolute;left:6%;width:88%;top:4%}
+/* 第 10 課賽博插畫的臉在右邊，牌子往下放才不會擋到 */
+:root[data-theme=cyber] .art [style*="--no10"]{top:62%!important}

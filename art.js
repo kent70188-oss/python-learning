@@ -47,7 +47,7 @@ return {
 7: { b: A_LIST(AT(60, 5, 37), "", ["<code>100 // 35 = 2</code>", "買得起 2 個"]) + A_LIST(AT(60, 36, 37), "", ["<code>100 % 35 = 30</code>", "剩下 30 元"]), cap: "// 算「能買幾個」，% 算「剩多少」" },
 8: { s: "tr", b: A_LIST(AT(3, 5, 27), "便條紙", ["cups =", '<code class="big">"3"</code>']), c: 1, cap: "便條紙上寫的是「字」，要算錢先用 int()" },
 9: { b: A_ROW([['<code>f"我叫<u>{name}</u>，今年<u>{age}</u>歲"</code>', "→ 我叫 Seb，今年 30 歲"]], 1, 1), cap: "f 寫在最前面，{ } 就會自動填入資料" },
-10: { c: 1, b: A_LIST(AT(3, 34, 28), "", [`${OK}滿 18`, "可以買"]) + A_LIST(AT(70, 34, 27), "", [`${NO}未滿`, "不能買"]), cap: "if 就是店員心裡的這條規定" },
+10: { c: 1, b: A_LIST(AT(3, 34, 28), "", [`${OK}滿 18`, "可以買"]) + A_LIST(AT(70, 34, 27) + ";--no10:1", "", [`${NO}未滿`, "不能買"]), cap: "if 就是店員心裡的這條規定" },
 11: { s: "tr", b: A_LIST(AT(3, 5, 32), "shop", ["<code>[0]</code> 牛奶", "<code>[1]</code> 麵包", "<code>[2]</code> 蛋"]), c: 1, cap: "編號從 0 開始：shop[0] 是牛奶" },
 12: { b: A_LIST(AT(3, 5, 34), "", [`${OK}第 1 圈`, `${OK}第 2 圈`, "<mark>第 3 圈…</mark>", "第 4 圈"]), c: 1, cap: "for item in shelf：每一個都檢查一次" },
 13: { b: A_LIST(AT(3, 5, 35), "", ["目前 3 層", '<span class="blk">■■■□□</span>', "最多 5 層"]), c: 1, cap: "還沒滿 → 再搬一箱；滿了 → 停止" },
@@ -60,7 +60,7 @@ return {
 20: { b: A_ROW([["<code>try</code>", "走走看"], ["<code>except</code>", "安全網接住", "red"]]), cap: "下面有安全網（except）：失手也不會受傷" },
 21: { b: A_LIST(AT(3, 2, 42), "模具 class", ["草莓・抹茶・芋頭"]), c: 1, cap: "一個模具，做出很多個不同口味的蛋糕" },
 22: { s: "tl", b: A_ROW([["第 1 頁", "手放下"], ["第 2 頁", "手抬高"], ["第 3 頁", "跳起來"]]), cap: "每頁只差一點點，翻快就會動（每秒 60 頁）" },
-23: { b: `<div class="abox" style="${AT(23, 5, 56, 90)}"><span>角色的方框</span></div><div class="abox red" style="${AT(72, 60, 26, 36)}"><span>怪物</span></div><div class="ahit" style="${AT(72, 60, 7, 35)}"></div><div class="ab" style="left:auto;right:3%;top:30%;width:auto"><div class="al">紫色＝重疊</div><b class="at">撞到！</b></div>`, cap: "電腦看不懂圖片，只比較兩個看不見的方框" },
+23: { b: `<div class="abox" style="${AT(23, 5, 56, 90)}"><span>角色的方框</span></div><div class="abox red" style="${AT(72, 60, 26, 36)}"><svg class="amon" viewBox="0 0 14 10" aria-hidden="true">${PIXEL.PX(PIXEL.SLM, 0, 0, 1)}</svg><span>怪物</span></div><div class="ahit" style="${AT(72, 60, 7, 35)}"></div><div class="ab" style="left:auto;right:3%;top:30%;width:auto"><div class="al">紫色＝重疊</div><b class="at">撞到！</b></div>`, cap: "電腦看不懂圖片，只比較兩個看不見的方框" },
 };
 })();
 /* 每種畫風用自己顏色的插畫 */
