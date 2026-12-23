@@ -6,10 +6,11 @@
 const { ANALOGY_FIG, BODY_FIG } = (() => {
 
 /* ---------- 顏色：f 填色、t 文字、l 淡色 ---------- */
-const INK = "#231f33", SUB = "#5c566f", PAPER = "#fffaf0";
-const sky = { f: "#6fbdf0", t: "#1a67a8", l: "#dcf0fc" }, mint = { f: "#7fd39b", t: "#17734a", l: "#ddf5e3" }, amber = { f: "#ffd04f", t: "#8f5a00", l: "#fff1c2" },
-  coral = { f: "#ff7f7a", t: "#c22f3d", l: "#ffe0dc" }, lilac = { f: "#bd9ff0", t: "#6239b0", l: "#ece2fc" }, peach = { f: "#ffa860", t: "#ab4f0a", l: "#ffe8d2" }, grey = { f: "#c9c6d3", t: SUB, l: "#f1eff5" };
-const BG = { sky: ["#bfe4f8", "#8fc8e8"], mint: ["#c6edcf", "#93d1a6"], lemon: ["#ffe9a3", "#f3c767"], rose: ["#ffd0ca", "#f39d98"], lilac: ["#e0d2f8", "#b99ee3"] };
+const INK = "#1b2b3a", SUB = "#4f6472", PAPER = "#fbfdfc";
+const sky = { f: "#8fcbe0", t: "#1b6480", l: "#e0f1f6" }, mint = { f: "#62c9bb", t: "#0f6b66", l: "#dcf4f0" }, amber = { f: "#ffdc7d", t: "#8f5a00", l: "#fff3d2" },
+  coral = { f: "#f26b5c", t: "#bf3328", l: "#fde3dd" }, lilac = { f: "#a9bbe0", t: "#3f5596", l: "#e6ecf8" }, peach = { f: "#f9ab93", t: "#a9452b", l: "#fdebe4" }, grey = { f: "#c5d0d6", t: SUB, l: "#eff4f5" };
+/* 整套配色：藍綠＋白＋紅，跟 art/ 裡的插畫一致 */
+const BG = { sky: ["#c4e7ec", "#86c3cd"], mint: ["#c2ebe3", "#83cabf"], lemon: ["#e4f2ee", "#a9d3cb"], rose: ["#fbe0da", "#efa598"], lilac: ["#d6e1f1", "#a0b6d8"] };
 const DEFS = `<defs><pattern id="m-tone" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.5" cy="2.5" r="1.05" fill="${INK}"/></pattern><pattern id="m-tone2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1.5" fill="#fff"/></pattern><pattern id="m-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0,2.5 L5,2.5" stroke="${INK}" stroke-width="1.1"/></pattern></defs>`;
 
 /* 固定亂數：每次打開畫出來都一樣 */
@@ -87,7 +88,7 @@ ${o.girl ? IP("M-21,-4 C-28,8 -27,20 -29,28 C-22,29 -17,26 -14,20 L14,20 C17,26 
 ${L("M-6,45 L-7,55 M6,45 L7,55", INK, 11.5)}${L("M-6,45 L-7,55 M6,45 L7,55", o.pants || "#5d6b99", 7.6)}
 ${IP("M-15,61 C-16,54 -4,53 -3,57 L-3,61Z M3,61 L3,57 C4,53 16,54 15,61Z", o.shoes || coral.f, { sw: 1.9, dx: .6, dy: .9 })}
 ${o.back ? arm(-11, lh) : ""}${IP(body, shirt, { sw: 2 })}${TONE("M12,46 C15,34 14,24 9,20 Q8,36 0,48.500 Q6,48.500 12,46Z", .34)}
-${o.apron ? `${P("M-8,28 L8,28 L10.500,45.500 Q0,48.500 -10.500,45.500Z", o.apron, SK(1.7))}${L("M-7,28 L-5,20 M7,28 L5,20", INK, 1.7)}${L("M-4,38 L4,38", INK, 1.5)}` : L("M-4,20 L0,24.500 L4,20", INK, 1.6)}
+${o.apron ? `${P("M-8,28 L8,28 L10.500,45.500 Q0,48.500 -10.500,45.500Z", o.apron, SK(1.7))}${L("M-7,28 L-5,20 M7,28 L5,20", INK, 1.7)}${L("M-4,38 L4,38", "#fff", 1.5)}` : L("M-4,20 L0,24.500 L4,20", INK, 1.6)}
 ${o.back ? "" : arm(-11, lh)}${arm(11, rh)}
 ${IP("M-21,2 L-26,-3 L-21.500,-6 L-27,-13 L-20,-14 L-22,-23 L-13,-20.500 L-10,-29 L-3,-23 L6,-30 L8,-22 L18,-25 L17,-16.500 L26,-15 L21,-7 L26,-1 L20,3Z", hair, { sw: 2 })}
 ${E(-19, 4, 3.6, 4.6, skin, SK(1.8))}${E(19, 4, 3.6, 4.6, skin, SK(1.8))}
@@ -101,7 +102,8 @@ ${o.hat ? `${IP("M-22,-9 C-24,-34 24,-34 22,-9 Q0,-16 -22,-9Z", o.hat, { sw: 2 }
 ${o.sweat ? P("M25,-12 q6,8 0,11 q-6,-3 0,-11Z", "#a9dcf8", SK(1.5)) : ""}
 </g>`;
 };
-const CLERK = (x, y, o = {}) => MAN(x, y, { shirt: "#fff", apron: mint.f, hat: mint.f, ...o });
+/* 女主角：白短髮、藍綠眼睛、藍綠圍裙 */
+const CLERK = (x, y, o = {}) => MAN(x, y, { girl: 1, shirt: "#fff", apron: "#1f9d98", hair: "#f1f7f8", hl: "#9ccdd4", iris: "#2cc4bd", ...o });
 const GIRL = (x, y, o = {}) => MAN(x, y, { girl: 1, hair: "#7b4a35", hl: "#c98f6c", shirt: "#ffb3c1", iris: "#3e7fa6", ...o });
 const SLIME = (x, y, s = 1, c = "#9be27a") => { const d = "M-31,16 C-33,-8 -14,-22 -4,-34 Q0,-39 3,-33 C12,-20 33,-8 31,16 Q29,26 16,24 Q8,28 0,25 Q-9,28 -17,24 Q-29,26 -31,16Z"; return `${GND(x + 3, y + 26 * s, 36 * s, 5 * s)}<g transform="translate(${x} ${y}) scale(${s})">${IP(d, c)}${TONE("M31,16 C33,-6 16,-18 8,-27 Q18,4 -6,25 Q8,28 16,24 Q29,26 31,16Z", .3)}${L("M-17,-10 Q-22,-3 -23,4", "#fff", 3.4)}${E(-9, 1, 4, 5.6, INK)}${E(10, 1, 4, 5.6, INK)}${O(-10.4, -1.4, 1.5, "#fff")}${O(8.6, -1.4, 1.5, "#fff")}${L("M-15,-8 L-6,-5 M16,-8 L7,-5", INK, 2.3)}${P("M-6,10 Q0,12 7,10 Q5,18 0,18 Q-5,18 -6,10Z", "#a8323f", SK(1.7))}</g>`; };
 
@@ -121,7 +123,7 @@ const CAP = (h, cap) => T(170, h - 13, cap, { size: 14, w: 800, max: 318 });
 /* 漫畫分鏡。o.floor 地板高度、o.rays 集中線中心 */
 const SCENE = (tone, h, cap, inner, o = {}) => { const [a, b] = BG[tone], H = h - 44, fl = o.floor; return wrap(h, cap, `<svg x="6" y="6" width="328" height="${H}" viewBox="6 6 328 ${H}">${`<rect x="0" y="0" width="340" height="${h}" fill="${a}"/>`}${o.rays ? RAYS(o.rays[0], o.rays[1], o.rays[2] || 90) : HT(o.ht || 330, 10, 150)}${fl ? `${P(`M0,${fl} Q90,${fl - 3} 170,${fl} T340,${fl - 1} L340,${h} L0,${h}Z`, b)}${L(`M0,${fl} Q90,${fl - 3} 170,${fl} T340,${fl - 1}`, INK, 2)}${L(`M20,${fl + 9} l26,0 M288,${fl + 13} l30,0 M150,${fl + 17} l20,0`, INK, 1.3, 'opacity=".5"')}` : ""}${inner}</svg>${P(rr(6, 6, 328, H, 3, 1.2), "none", SK(3.4))}${CAP(h, cap)}`); };
 /* 稿紙圖解 */
-const DIAG = (h, cap, inner) => wrap(h, cap, `${HT(336, h, 120, "#ffdf9e", .75)}${HT(4, 4, 90, "#cfe7f7", .8)}${P(rr(5, 5, 330, h - 10, 11, 1.2), "none", SK(2.6))}${inner}${cap ? CAP(h - 4, cap) : ""}`);
+const DIAG = (h, cap, inner) => wrap(h, cap, `${HT(336, h, 120, "#f7c4ba", .6)}${HT(4, 4, 90, "#b5e2de", .9)}${P(rr(5, 5, 330, h - 10, 11, 1.2), "none", SK(2.6))}${inner}${cap ? CAP(h - 4, cap) : ""}`);
 
 const ANALOGY = {
 0: SCENE("sky", 240, "從第 1 行開始，一行做完才做下一行", `
