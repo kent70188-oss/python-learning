@@ -550,7 +550,7 @@ function offText() {
 window.addEventListener("offlineprogress", () => {
   const el = document.getElementById("offInfo"); if (el) el.textContent = offText();
   const o = window.offlineState;
-  if (!pyReady && o.total) { if (o.ok) setStatus("ok", "可離線使用"); else if (o.done < o.total) setStatus("load", `下載離線資料 ${o.done}/${o.total}`); }
+  if (!pyReady && o.total) { if (o.ok) setStatus("ok", "可離線使用"); else if (o.done < o.total) setStatus("load", `下載中 ${o.done}/${o.total}`); }
 });
 setPlat(state.plat);
 render();

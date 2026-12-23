@@ -160,11 +160,12 @@ function explainStep(steps, i, lines) {
 /* 介面 */
 function traceUI(box, code) {
   let panel = box.querySelector(".trace");
-  if (panel) { panel.remove(); return; }
+  if (panel) { const same = panel.srcCode === code; panel.remove(); if (same) return; } /* 同一段程式：收起來；改過了：重新看 */
   panel = document.createElement("div");
-  panel.className = "trace";
+  panel.className = "trace"; panel.srcCode = code;
   panel.innerHTML = `<div class="dim" style="padding:12px">準備中…（第一次需要下載 Python 執行器，約 10～30 秒）</div>`;
   box.appendChild(panel);
+  if (!maskLines(code.split("\n")).some(m => m.code.trim())) { panel.innerHTML = `<div class="dim" style="padding:12px">還沒有可以執行的程式。請先輸入或貼上程式。</div>`; return; }
   if (typeof usesPygame === "function" && usesPygame(code)) { panel.innerHTML = `<div class="dim" style="padding:12px">pygame 程式每秒會跑幾十圈，沒辦法逐步看。請直接按「執行」。</div>`; return; }
   logAct("r");
   getTrace(code).then(res => {

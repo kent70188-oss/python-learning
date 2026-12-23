@@ -5,7 +5,8 @@
   --code:#1a1a1c;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{overflow-x:hidden;max-width:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;margin:0;background:var(--bg);color:var(--text);
+html{overflow-x:hidden} /* 只能設在 html：body 也設的話，上方標題列和課程標籤就不會固定 */
+html,body{max-width:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;margin:0;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
   font-size:17px;line-height:1.75}
 button{font:inherit;color:inherit;cursor:pointer}

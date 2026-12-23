@@ -123,8 +123,14 @@ function loadPg() {
   return pgReady;
 }
 let pgCanvas = null;
+/* 遊戲結束：收起按鈕 */
+function pgEndUI(el) {
+  if (!el) return;
+  $$(".pg-pad, .pg-stop", el).forEach(x => x.remove());
+  $(".pg-tip", el).textContent = "遊戲結束了，再按一次「執行」可以重玩。";
+}
 /* 立刻停掉正在跑的遊戲（執行別的程式、換頁時用） */
-function pgStop() { if (pgPy && pgCanvas) { pgPy.globals.get("_pg_begin")(); pgCanvas = null; try { pgPy.runPython("_guard.off(); pygame.quit()", { filename: "<site>" }); } catch (e) {} } }
+function pgStop() { if (pgPy && pgCanvas) { pgPy.globals.get("_pg_begin")(); pgEndUI(pgCanvas.closest(".pg")); pgCanvas = null; try { pgPy.runPython("_guard.off(); pygame.quit()", { filename: "<site>" }); } catch (e) {} } }
 
 const PG_KEYS = [["←", "ArrowLeft", 37], ["→", "ArrowRight", 39], ["↑", "ArrowUp", 38], ["↓", "ArrowDown", 40], ["空白鍵", "Space", 32]];
 async function pgRun(code, out, note = "") {
@@ -163,7 +169,7 @@ async function pgRun(code, out, note = "") {
   catch (e) { err = String(e.message || e); }
   if (pgCanvas !== cv) return; /* 已經被別的程式取代 */
   pgCanvas = null;
-  $(".pg-pad", out).remove(); $(".pg-stop", out).remove(); $(".pg-tip", out).textContent = "遊戲結束了，再按一次「執行」可以重玩。";
+  pgEndUI($(".pg", out));
   if (err || pyOut) showResult(res, "", { out: pyOut, err: err || null, cut: pyCut });
   if (err && /LoopTimeout/.test(err)) res.insertAdjacentHTML("beforeend", `<span class="zh">pygame 的遊戲迴圈裡一定要有 <b>clock.tick(60)</b>，沒有的話畫面會卡住。</span>`);
 }
