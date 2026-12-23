@@ -402,3 +402,7 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 :root:is([data-theme=dark],[data-theme=cyber]) .ptitle~.hero{margin-top:18px}
 :root[data-theme=dark] .hero .ring circle:first-of-type{stroke:#6b4a50}
 @media(max-width:360px){:root[data-theme=cyber]{& .pyst{padding-left:5px;padding-right:5px}& .ver{padding-left:8px;padding-right:8px}}}
+/* 圖解小人：只顯示目前主題的造型 */
+.sk{display:none}:root[data-theme=light] .sk-light,:root[data-theme=dark] .sk-dark,:root[data-theme=cyber] .sk-cyber{display:inline}
+/* 白字的圖解（底圖 3）在賽博主題要用深色底 */
+:root[data-theme=cyber] .dg[style*="art/bg3"]{background:linear-gradient(rgba(45,226,238,.12) 1px,transparent 1px) 0 0/100% 18px,linear-gradient(90deg,rgba(45,226,238,.12) 1px,transparent 1px) 0 0/18px 100%,linear-gradient(135deg,#0c2230,#07101a)}

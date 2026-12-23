@@ -79,8 +79,9 @@ const SKIN = {
   },
 };
 /* 穿上主題造型的女主角：先把配件疊到字元圖上，再畫 */
-const DRESS = (sk, x, y, o = {}) => { const ov = { ...sk.over, ...(o.eye === "happy" ? sk.lift : {}) }, rows = [...HEAD, ...EYES[o.eye || "open"], ...JAW(o.o), ...BODY[o.arm || "stand"], ...LEGS[o.leg || "stand"]].map((r, j) => ov[j] ? [...r].map((c, i) => ov[j][i] === "." ? c : ov[j][i]).join("") : r); return PX(o.head ? rows.slice(0, 15) : rows, x, y, 1, { pal: sk.pal }); };
-const HERO = (x, y, q, o = {}) => PX([...HEAD, ...EYES[o.eye || "open"], ...JAW(o.o), ...BODY[o.arm || "stand"], ...LEGS[o.leg || "stand"]], x, y, q, o);
+const DRESS = (sk, x, y, o = {}) => { const ov = { ...sk.over, ...(o.eye === "happy" ? sk.lift : {}) }, rows = [...HEAD, ...EYES[o.eye || "open"], ...JAW(o.o), ...BODY[o.arm || "stand"], ...LEGS[o.leg || "stand"]].map((r, j) => ov[j] ? [...r].map((c, i) => ov[j][i] === "." ? c : ov[j][i]).join("") : r); return PX(o.head ? rows.slice(0, 15) : rows, x, y, o.q || 1, { pal: sk.pal, flip: o.flip }); };
+/* 圖解裡的女主角：三個主題各畫一份，用 CSS 只顯示目前主題那一份（指定 pal 的角色不換裝） */
+const HERO = (x, y, q, o = {}) => o.pal ? PX([...HEAD, ...EYES[o.eye || "open"], ...JAW(o.o), ...BODY[o.arm || "stand"], ...LEGS[o.leg || "stand"]], x, y, q, o) : Object.entries(SKIN).map(([t, sk]) => `<g class="sk sk-${t}">${DRESS(sk, x, y, { ...o, q })}</g>`).join("");
 const shade = (x, y, w) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${(w * .18).toFixed(1)}" fill="#0b3a46" opacity=".22"/>`;
 const MEI = { W: "#a9714f", H: "#7d4c33", T: "#5e3725", A: "#ee8d84", a: "#bf5a54", e: "#8a5a3a", E: "#43291b", r: "#f6c453" };
 /* 一張圖解：高度、底圖編號、下方重點、內容 */
