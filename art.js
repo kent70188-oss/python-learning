@@ -34,10 +34,11 @@ const ART_FULL = (() => {
 const AT = (l, t, w, h) => `left:${l}%;top:${t}%;width:${w}%${h ? `;height:${h}%` : ""}`;
 const A_LIST = (st, title, items) => `<div class="ab" style="${st}">${title ? `<b class="at">${title}</b>` : ""}${items.map(x => `<div class="al">${x}</div>`).join("")}</div>`;
 const A_ROW = (cells, cols = cells.length, dn) => `<div class="ar${dn ? " dn" : ""}" style="grid-template-columns:repeat(${cols},1fr)">${cells.map(([k, v, c]) => `<div class="ac ${c || ""}"><span>${k}</span><b>${v}</b></div>`).join("")}</div>`;
+const A_KEY = s => `<span class="ak">${[...s].map(c => `<i class="${/[（）＂]/.test(c) ? "f" : c > "\u2e80" ? "z" : ""}">${c === "＂" ? "\"" : c}</i>`).join("")}</span>`;
 const N = n => `<i class="an">${n}</i>`, OK = `<i class="an ok">✓</i>`, NO = `<i class="an no">✕</i>`;
 return {
 0: { s: "tr", say: "好！", b: A_LIST(AT(3, 5, 38), "工作清單", [`<mark>${N(1)}開燈</mark>`, `${N(2)}掃地`, `${N(3)}排牛奶`]), cap: "從第 1 行開始，一行做完才做下一行" },
-1: { s: "tl", b: A_ROW([[`${OK}半形（英文鍵盤）`, "<code>(</code> 編號 40"], [`${NO}全形（注音鍵盤）`, "<code>（</code> 編號 65288", "red"]]), cap: "長得像雙胞胎，但編號不同。電腦只看編號，不看長相" },
+1: { s: "tl", b: A_ROW([[`${OK}半形（英文鍵盤）`, "<code>(</code> 編號 40"], [`${NO}全形（注音鍵盤）`, "<code>（</code> 編號 65288", "red"], [`${OK}正確：格子都窄`, A_KEY('print("你好")'), "wd"], [`${NO}錯誤：紅格特別寬`, A_KEY("print（＂你好＂）"), "red wd"]], 2, 1), cap: "電腦只看編號，不看長相" },
 2: { s: "tr", c: 1, cap: "你寫 print(…)，電腦就把裡面的字喊出來" },
 3: { s: "tl", b: A_ROW([["<code>line 3</code>", "在第 3 行"], ["<code>NameError</code>", "名字打錯了", "red"]]), cap: "錯誤訊息＝警示燈：告訴你哪裡要檢查" },
 4: { b: A_LIST(AT(3, 5, 47), "番茄炒蛋", [`${N(1)}打蛋`, `${N(2)}加鹽 <em># 太鹹</em>`, `${N(3)}下鍋炒`]), cap: "電腦只做 1、2、3，# 後面的筆記會跳過" },

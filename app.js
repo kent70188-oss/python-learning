@@ -100,7 +100,7 @@ function homePage() {
   const ni = next === -1 ? n - 1 : next;
   const ci = chapterOf(ni), ch = CHAPTERS[ci];
   const weak = Object.entries(state.weak).sort((x, y) => y[1] - x[1])[0];
-  const thumb = (typeof ANALOGY_FIG !== "undefined" && ANALOGY_FIG[ni]) ? `<div class="thumb">${artHTML(ni) || ANALOGY_FIG[ni]}</div>` : "";
+  const thumb = artHTML(ni) ? `<div class="thumb">${artHTML(ni)}</div>` : "";
   return `
   <div class="hero">
     <div class="hero-txt"><div class="eyebrow">學習進度</div><div class="hero-big">${d}<span> / ${n} 課</span></div><div class="label">${d === 0 ? "從第 0 課開始吧！" : d === n ? "全部完成了，太強了！" : "繼續保持，一次一小步。"}</div></div>
@@ -213,7 +213,7 @@ function lessonPage(i) {
 /* ---------- 每課補充 ---------- */
 function extraTop(i) {
   const x = EXTRA[i]; if (!x || !x.analogy) return "";
-  const fig = artHTML(i, true) || (ANALOGY_FIG[i] ? `<div class="afig">${ANALOGY_FIG[i]}</div>` : "");
+  const fig = artHTML(i, true);
   return `<div class="card analogy sec" id="s-analogy"><div class="tagline">生活比喻</div>${fig}${x.analogy}</div>`;
 }
 function extraBottom(i) {

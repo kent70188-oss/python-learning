@@ -203,3 +203,12 @@ table.t th{font-size:13px;letter-spacing:.04em}
 .abox.red span{background:#bf3328;left:auto;right:4px;top:auto;bottom:4px}
 .ahit{position:absolute;background:rgba(150,80,230,.65)}
 .ar.dn{position:relative;left:0;right:0;bottom:0;margin:-9% 0 0;padding:0 2.5% 2.5%;background:linear-gradient(transparent 8.5cqw,#bfe6e2 8.5cqw)}
+/* v4.2：課文圖解（水彩底＋精緻面板） */
+.dg{border-radius:14px;overflow:hidden;background:#dff1ef center/cover;box-shadow:0 6px 18px rgba(0,0,0,.28);text-align:center}
+.fig .dg svg{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
+.dg-cap{background:rgba(251,253,252,.95);color:#14303d;font-weight:700;font-size:14.5px;line-height:1.5;padding:9px 12px;text-wrap:balance}
+@media(min-width:900px){.dg-cap{font-size:17px}}
+.ac .ak{display:flex;justify-content:center;gap:2px;padding:2px 0;font-size:1em}
+.ak i{font:700 1em/1.7 "SF Mono",Menlo,Consolas,"PingFang TC",monospace;width:1.15em;background:#eef7f6;border:1px solid #9dbcc4;border-radius:4px}
+.ak i.z,.ak i.f{width:1.75em}.ak i.f{background:#f26b5c;border-color:#bf3328;color:#fff}
+.ac.wd{grid-column:1/-1}
