@@ -1,4 +1,4 @@
-/* ===== v5.0 介面：兩版畫風不同：淺色＝水彩漫畫、深色＝黑紅電影海報、賽博＝霓虹科技（最後載入，覆蓋前面的顏色） =====
+/* ===== v5.0 介面：三個主題：light＝水彩漫畫、dark＝黑紅海報、cyber＝賽博科技（最後載入，覆蓋前面的顏色） =====
    顏色都放在下面兩組變數；程式碼區兩版都用深色，方便看語法顏色。 */
 :root{
   --bg:#e9f5f4; --card:rgba(255,255,255,.95); --card2:#e6f3f2; --line:#cfe3e3; --edge:#9fc6c8;
@@ -130,7 +130,7 @@ details,.res,.srclink,.rmms{background:var(--card2)}
 .srclink span{color:var(--accent)}
 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.themes button{padding:0 0 8px;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);font-weight:700;font-size:15px;color:var(--text)}
 .themes button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.themes i{display:block;height:72px;margin-bottom:6px;background:url(art/bg5.webp) center/cover}.themes .t-dark i{background-image:url(art/dark/scene.webp)}.themes .t-auto i{background:linear-gradient(115deg,#cdeaf0 50%,#c81e32 50% 52%,#141012 52%)}
+.themes i{display:block;height:72px;margin-bottom:6px;background:url(art/bg5.webp) center/cover}.themes .t-dark i{background-image:url(art/dark/scene.webp)}
 .ring text{font-weight:800}
 .hero:not(:has(.track)){display:flex;padding:14px;align-items:center}
 .dg{background-image:var(--b)}
@@ -395,7 +395,7 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 :root[data-theme=cyber] .nav svg.pn{filter:drop-shadow(1px 0 0 #7df3fb) drop-shadow(-1px 0 0 #7df3fb) grayscale(.3) opacity(.65)}
 :root[data-theme=cyber] .nav.on svg.pn{filter:drop-shadow(1px 0 0 #fcee21) drop-shadow(-1px 0 0 #fcee21)}
 @media(min-width:700px){:root[data-theme=cyber]{& .hero,& .lhero{margin-left:0;margin-right:0}& .hero:has(.track){min-height:440px}& .ptitle{font-size:40px}& .lhero h1{font-size:40px}}}
-.themes{grid-template-columns:1fr 1fr}.themes .t-cyber i{background-image:url(art/cyber/scene.webp)}
+.themes .t-cyber i{background-image:url(art/cyber/scene.webp)}
 :root[data-theme=dark] .lhero .goal b{color:var(--c)}
 :root[data-theme=dark] .updrow{padding:14px 16px}
 :root:is([data-theme=dark],[data-theme=cyber]) .lhero .eyebrow{text-shadow:0 0 4px #000,0 0 12px #000,0 0 18px #000}

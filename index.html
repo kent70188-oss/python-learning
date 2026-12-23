@@ -8,12 +8,12 @@
 <meta name="apple-mobile-web-app-title" content="Python 入門">
 <meta name="theme-color" content="#0f5f66">
 <script>
-/* 外觀：淺色（水彩漫畫）／深色（黑紅電影海報）／賽博（霓虹科技）／跟隨手機（先設定好再畫畫面，才不會閃一下） */
-const DARKQ = matchMedia("(prefers-color-scheme: dark)");
-const themePref = () => { try { return JSON.parse(localStorage.getItem("pyl_theme")) || "auto"; } catch (e) { return "auto"; } };
-function applyTheme() { const p = themePref(), dark = p === "dark" || (p === "auto" && DARKQ.matches); const cy = p === "cyber"; document.documentElement.dataset.theme = cy ? "cyber" : dark ? "dark" : "light"; document.documentElement.style.colorScheme = dark || cy ? "dark" : "light"; document.querySelector('meta[name="theme-color"]').content = cy ? "#06080d" : dark ? "#0b0809" : "#0f5f66"; dispatchEvent(new Event("themechange")); }
+/* 主題：light 水彩漫畫（預設）、dark 黑紅海報、cyber 賽博科技（先設定好再畫畫面，才不會閃一下） */
+const THEMES = { light: "#0f5f66", dark: "#0b0809", cyber: "#06080d" };
+const themePref = () => { try { const p = JSON.parse(localStorage.getItem("pyl_theme")); return THEMES[p] ? p : "light"; } catch (e) { return "light"; } };
+function applyTheme() { const p = themePref(), r = document.documentElement; r.dataset.theme = p; r.style.colorScheme = p === "light" ? "light" : "dark"; document.querySelector('meta[name="theme-color"]').content = THEMES[p]; dispatchEvent(new Event("themechange")); }
 function setTheme(p) { try { localStorage.setItem("pyl_theme", JSON.stringify(p)); } catch (e) {} applyTheme(); }
-applyTheme(); DARKQ.addEventListener("change", applyTheme);
+applyTheme();
 </script>
 <title>Python 從零開始</title>
 <link rel="manifest" href="manifest.json">

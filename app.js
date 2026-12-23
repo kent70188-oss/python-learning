@@ -174,8 +174,8 @@ function settingsPage() {
   const link = (n, u) => `<a class="srclink" href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(u)}</span></a>`;
   const mis = [...new Set(MISTAKES.flatMap(m => m.src))];
   return `${PT("設定", "bot")}
-  <div class="card"><h2>外觀</h2><p class="label" style="margin-top:0">三種畫風：水彩漫畫、黑紅電影海報、賽博霓虹科技。選「跟隨手機」時，手機是淺色就用水彩，變深色就用黑紅。</p>
-    <div class="themes">${[["light", "淺色・水彩"], ["dark", "深色・黑紅"], ["cyber", "深色・賽博"], ["auto", "跟隨手機"]].map(([k, t]) => `<button class="t-${k} ${themePref() === k ? "on" : ""}" onclick="setTheme('${k}');render()"><i></i>${t}</button>`).join("")}</div></div>
+  <div class="card"><h2>主題</h2><p class="label" style="margin-top:0">點一下就換，插畫和配色會一起變。選好的主題會記在這台裝置。</p>
+    <div class="themes">${[["light", "水彩漫畫"], ["dark", "黑紅海報"], ["cyber", "賽博科技"]].map(([k, t]) => `<button class="t-${k} ${themePref() === k ? "on" : ""}" onclick="setTheme('${k}');render()"><i></i>${t}</button>`).join("")}</div></div>
   <div class="card"><h2>顯示模式</h2><p class="label" style="margin-top:0">課程裡「怎麼打字、按哪裡」的說明會依照這裡的選擇顯示手機版或電腦版。</p>
     <div class="row"><button class="btn ${state.plat === "m" ? "" : "gray"}" onclick="setPlat('m');render()">手機版</button><button class="btn ${state.plat === "d" ? "" : "gray"}" onclick="setPlat('d');render()">電腦版</button></div></div>
   <div class="card"><h2>版本與離線使用</h2><p style="margin-top:0">目前版本 v${window.APP_VER}。有網路時打開會自動檢查並更新到最新版。</p>
