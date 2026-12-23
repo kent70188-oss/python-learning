@@ -2,43 +2,6 @@
 /* 不能在網頁執行的程式碼（例如 pygame）用這個顯示 */
 const CODE = (code, cap) => `<div class="runbox static">${RBHEAD(cap || "game.py")}${PRE(code)}<div class="static-note">這段不能在網頁裡直接執行，先看懂就好。</div></div>`;
 
-/* 新插圖 */
-Object.assign(BODY_FIG, {
-dict: SVGB(`${T(170, 24, "hero = {\"名字\": \"Seb\", \"血量\": 30, \"攻擊\": 6}", { mono: true, size: 12 })}
-${[["\"名字\"", "\"Seb\"", C.fp], ["\"血量\"", "30", C.fg], ["\"攻擊\"", "6", C.fo]].map(([k, v, c], i) => `${RR(22 + i * 102, 46, 92, 104, C.lb, { r: 12, s: C.b })}${RR(34 + i * 102, 56, 68, 26, c, { r: 8 })}${T(68 + i * 102, 74, k, { mono: true, size: 13, bold: true })}${T(68 + i * 102, 122, v, { mono: true, size: 18, bold: true, fill: C.y })}`).join("")}
-${T(170, 176, "用「名字」（鍵）找東西，不用記編號", { size: 12, fill: C.dim })}${CHIP(170, 202, 'hero["血量"] → 30', C.g)}`, 220),
-string: SVGB(`${T(20, 28, 'word = "Python"', { anchor: "start", mono: true, size: 14 })}
-${"Python".split("").map((ch, i) => `${RR(28 + i * 48, 44, 42, 46, C.ly, { r: 8, s: C.y })}${T(49 + i * 48, 74, ch, { mono: true, size: 20, bold: true })}${T(49 + i * 48, 108, i, { mono: true, size: 13, fill: C.r, bold: true })}`).join("")}
-${T(170, 136, "word[0] → \"P\"　　word[0:2] → \"Py\"", { mono: true, size: 13, fill: C.b, bold: true })}${T(170, 162, "字串就像一排字，每個字都有編號（從 0 開始）", { size: 12, fill: C.dim })}`, 178),
-tryx: SVGB(`${PERSON(70, 40, C.fb)}${T(70, 112, "try：先試試看", { size: 12, bold: true, fill: C.b })}
-<path d="M20,150 Q170,190 320,150" stroke="${C.g}" stroke-width="3" fill="none"/>${[40, 80, 120, 160, 200, 240, 280].map(x => LN(x, 150 + Math.sin(x / 50) * 6, x, 165 + Math.sin(x / 50) * 6, C.g, 1.5)).join("")}
-${T(170, 196, "except：出錯就被安全網接住，不會摔下去（程式不會當掉）", { size: 11, fill: C.g, bold: true })}
-${AR(110, 70, 200, 130, C.r)}${T(220, 95, "輸入了 \"abc\"", { size: 12, fill: C.r, anchor: "start" })}${T(220, 113, "int() 失敗！", { size: 12, fill: C.r, anchor: "start", bold: true })}`, 210),
-klass: SVGB(`${RR(14, 30, 118, 140, "#e8f0ff", { r: 10, s: C.b })}${T(73, 52, "class Player", { mono: true, size: 13, bold: true, fill: C.b })}${LN(24, 62, 122, 62, C.b, 1.5, "4 3")}
-${T(26, 84, "資料：", { anchor: "start", size: 12, bold: true })}${T(26, 102, "name, hp", { anchor: "start", mono: true, size: 12 })}${T(26, 128, "動作：", { anchor: "start", size: 12, bold: true })}${T(26, 146, "attack()", { anchor: "start", mono: true, size: 12 })}
-${T(73, 190, "設計圖（只有一張）", { size: 11, fill: C.dim })}
-${AR(138, 80, 176, 60, C.y)}${AR(138, 120, 176, 140, C.y)}
-${PERSON(212, 44, C.fg)}${T(272, 46, "a 物件", { size: 12, bold: true, anchor: "start" })}${T(272, 64, "Seb hp=30", { size: 11, mono: true, anchor: "start" })}
-${PERSON(212, 124, C.fp)}${T(272, 126, "b 物件", { size: 12, bold: true, anchor: "start" })}${T(272, 144, "小美 hp=25", { size: 11, mono: true, anchor: "start" })}
-${T(250, 196, "照設計圖做出很多個角色", { size: 11, fill: C.dim })}`, 208),
-coord: SVGB(`${RR(40, 30, 260, 150, "#ffffff", { r: 4, s: "#8e8e93", sw: 1.5, flat: 1 })}
-${[1, 2, 3, 4].map(i => LN(40 + i * 52, 30, 40 + i * 52, 180, "#e5e5ea", 1)).join("")}${[1, 2].map(i => LN(40, 30 + i * 50, 300, 30 + i * 50, "#e5e5ea", 1)).join("")}
-${CI(40, 30, 6, C.r)}${T(40, 22, "(0, 0) 左上角", { size: 11, fill: C.r, bold: true, anchor: "start" })}
-${AR(40, 30, 120, 30, C.b)}${T(124, 26, "x 往右變大", { size: 11, fill: C.b, bold: true, anchor: "start" })}
-${AR(40, 30, 40, 110, C.g)}${T(26, 120, "y", { size: 12, fill: C.g, bold: true })}${T(14, 136, "往下", { size: 10, fill: C.g })}${T(14, 150, "變大", { size: 10, fill: C.g })}
-${CI(196, 130, 10, C.fo, { sh: 1 })}${T(196, 160, "(156, 100)", { mono: true, size: 11 })}
-${T(170, 198, "注意：跟數學課不一樣，y 越大越「下面」", { size: 12, fill: C.dim })}`, 210),
-frames: SVGB(`${[0, 1, 2, 3].map(i => `${RR(14 + i * 80, 30, 72, 70, "#ffffff", { r: 6, s: "#c7c7cc", sw: 1.5 })}${CI(30 + i * 80 + i * 10, 74, 8, C.fo)}${T(50 + i * 80, 118, `第 ${i + 1} 格`, { size: 11, fill: C.dim })}`).join("")}
-${T(170, 22, "遊戲迴圈每跑一圈，就畫出一格新畫面", { size: 12, bold: true })}
-${[["① 看玩家按了什麼", C.b], ["② 更新位置、分數", C.y], ["③ 把畫面重畫一次", C.g]].map(([t, c], i) => T(20 + i * 108, 152, t, { size: 11, fill: c, bold: true, anchor: "start" })).join("")}
-${CHIP(170, 184, "每秒跑 60 圈 → 看起來就像在動", C.r)}`, 204),
-collide: SVGB(`${T(90, 24, "沒撞到", { size: 13, fill: C.g, bold: true })}${RR(24, 40, 50, 50, C.fb, { r: 4 })}${RR(110, 70, 50, 50, C.fr, { r: 4 })}${T(49, 70, "A", { bold: true })}${T(135, 100, "B", { bold: true })}
-${LN(170, 30, 170, 180, "#e5e5ea", 2, "5 4")}
-${T(255, 24, "撞到了！", { size: 13, fill: C.r, bold: true })}${RR(200, 40, 60, 60, C.fb, { r: 4 })}${RR(236, 72, 60, 60, C.fr, { r: 4 })}<rect x="236" y="72" width="24" height="28" fill="${C.p}" opacity=".55"/>${T(220, 62, "A", { bold: true })}${T(280, 120, "B", { bold: true })}
-${T(248, 150, "紫色＝重疊的部分", { size: 11, fill: C.p, bold: true })}
-${T(170, 196, "把角色當成「看不見的方框」，框有重疊就是撞到", { size: 12, fill: C.dim })}`, 210),
-});
-
 const NEW_LESSONS = [
 /* ---------- 18 字典 ---------- */
 { emoji: "", title: "字典 dict：用名字找資料", goal: "會用 { } 建立字典、用鍵拿資料、新增和修改，並用來存角色數值",

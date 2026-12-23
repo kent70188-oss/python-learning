@@ -1,30 +1,4 @@
 /* ===== 進階課程（第 18～23 課）的比喻、逐步看、練習、測驗 ===== */
-/* 比喻插圖 */
-Object.assign(ANALOGY_FIG, {
-18: SVG(`${RR(40, 30, 150, 150, "#c98a4b", { r: 18 })}${RR(55, 20, 120, 30, "#a86d34", { r: 12 })}${RR(70, 70, 90, 90, "#e3b07a", { r: 10, flat: 1 })}
-${[["藥水", "3", C.fr], ["炸彈", "1", C.fo], ["鑰匙", "2", C.fy]].map(([k, v, c], i) => `${RR(76, 78 + i * 26, 78, 22, "#ffffff", { r: 6, flat: 1 })}${CI(88, 89 + i * 26, 6, c)}${T(100, 94 + i * 26, k, { size: 12, anchor: "start" })}${T(146, 94 + i * 26, "×" + v, { size: 12, bold: true, anchor: "end" })}`).join("")}
-${T(115, 196, "背包：每格貼著物品名稱", { size: 11, fill: C.dim })}
-${PERSON(262, 70, C.fg)}${BUBBLE(214, 6, 110, 30, "藥水剩幾瓶？", 250, 46, { size: 12 })}${T(262, 150, 'bag["藥水"] → 3', { mono: true, size: 12, fill: C.g, bold: true })}`, 210),
-19: SVG(`${PERSON(56, 70, C.fp)}${BUBBLE(10, 6, 104, 30, "  YeS  ", 50, 46, { mono: true })}
-${AR(110, 100, 150, 100)}${RR(154, 76, 72, 48, C.lb, { r: 10, s: C.b })}${T(190, 98, ".strip()", { mono: true, size: 11, fill: C.b })}${T(190, 114, ".lower()", { mono: true, size: 11, fill: C.b })}
-${AR(230, 100, 262, 100)}${RR(266, 80, 62, 40, C.lg, { r: 10, s: C.g })}${T(297, 106, '"yes"', { mono: true, bold: true, fill: C.g })}
-${T(170, 170, "像洗菜：先洗掉多餘的東西，再拿來用", { size: 12, fill: C.y, bold: true })}`, 196),
-20: SVG(`${RR(20, 40, 300, 12, "#c7c7cc", { r: 6, flat: 1 })}${T(170, 30, "走鋼索（try）", { size: 12, bold: true })}${PERSON(150, 2 + 20, C.fb)}
-<path d="M30,150 Q170,200 310,150" stroke="${C.g}" stroke-width="3" fill="none"/>${[60, 100, 140, 180, 220, 260].map(x => LN(x, 158, x - 10, 175, C.g, 1.2) + LN(x, 158, x + 10, 175, C.g, 1.2)).join("")}
-${T(170, 200, "下面有安全網（except）：失手也不會受傷", { size: 12, fill: C.g, bold: true })}`, 214),
-21: SVG(`${RR(14, 40, 120, 120, "#e8f0ff", { r: 10, s: C.b })}${T(74, 62, "模具（class）", { size: 12, bold: true, fill: C.b })}<path d="M50,90 Q74,70 98,90 L98,130 L50,130 Z" fill="none" stroke="${C.b}" stroke-width="3" stroke-dasharray="6 4"/>
-${AR(140, 100, 176, 100)}
-${[0, 1, 2].map(i => `<path d="M${190 + i * 46},100 Q${208 + i * 46},84 ${226 + i * 46},100 L${226 + i * 46},132 L${190 + i * 46},132 Z" fill="${[C.fo, C.fg, C.fp][i]}" filter="url(#fSh)"/>${T(208 + i * 46, 150, ["草莓", "抹茶", "芋頭"][i], { size: 11 })}`).join("")}
-${T(170, 186, "一個雞蛋糕模具，可以做出很多個不同口味的雞蛋糕", { size: 11, fill: C.dim })}`, 200),
-22: SVG(`${[0, 1, 2, 3, 4].map(i => `${RR(18 + i * 62, 50, 56, 74, "#fffdf3", { r: 4, s: "#d8cfa8", sw: 1.5 })}${PERSON(46 + i * 62 , 78 - (i === 2 ? 8 : 0) , C.fb)}`).join("")}
-${T(170, 30, "翻頁動畫：每一頁只差一點點", { size: 12, bold: true })}${AR(30, 150, 310, 150, C.y)}${T(170, 176, "快速翻過去 → 看起來在動（遊戲每秒翻 60 頁）", { size: 12, fill: C.y, bold: true })}`, 196),
-23: SVG(`<rect x="40" y="50" width="80" height="80" fill="none" stroke="${C.b}" stroke-width="2" stroke-dasharray="6 4"/>${PERSON(80, 80, C.fb)}
-<rect x="100" y="70" width="80" height="80" fill="none" stroke="${C.r}" stroke-width="2" stroke-dasharray="6 4"/><path d="M120,135 Q120,95 140,95 Q160,95 160,135 Z" fill="#9be38a" filter="url(#fSh)"/>${CI(133, 115, 3, C.dark)}${CI(147, 115, 3, C.dark)}
-<rect x="100" y="70" width="20" height="60" fill="${C.p}" opacity=".35"/>
-${T(250, 90, "虛線方框重疊了", { size: 12, fill: C.p, bold: true })}${T(250, 112, "→ 撞到！", { size: 14, fill: C.r, bold: true })}
-${T(170, 180, "電腦看不懂圖片，只會比較兩個看不見的方框", { size: 12, fill: C.dim })}`, 200),
-});
-
 Object.assign(EXTRA, {
 18: {
   analogy: `<p><b>字典就像遊戲裡的背包，每一格都貼著物品名稱。</b></p>

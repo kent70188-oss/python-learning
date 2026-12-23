@@ -75,18 +75,6 @@ function bindPredict() {
 }
 
 /* ---------- 名牌觀念（第 5、11 課補充） ---------- */
-Object.assign(BODY_FIG, {
-tags: SVGB(`${T(170, 24, "x = 23　　y = x", { mono: true, size: 15, bold: true })}
-${CI(170, 110, 38, C.ly, { s: C.y, sh: 1 })}${T(170, 118, "23", { mono: true, size: 22, bold: true })}
-${RR(28, 62, 70, 30, C.fr, { r: 8 })}${T(63, 82, "x", { mono: true, bold: true, size: 16 })}${AR(98, 80, 134, 98, C.r)}
-${RR(242, 62, 70, 30, C.fb, { r: 8 })}${T(277, 82, "y", { mono: true, bold: true, size: 16 })}${AR(242, 80, 206, 98, C.b)}
-${T(170, 172, "兩個名牌，貼在同一個東西上（沒有複製成兩個 23）", { size: 12, fill: C.dim })}`, 188),
-alias: SVGB(`${T(170, 24, "a = [1, 2]　b = a　b.append(3)", { mono: true, size: 13, bold: true })}
-${RR(110, 70, 120, 50, C.lb, { r: 10, s: C.b })}${T(170, 101, "[1, 2, 3]", { mono: true, size: 17, bold: true })}
-${RR(20, 52, 56, 28, C.fr, { r: 8 })}${T(48, 71, "a", { mono: true, bold: true })}${AR(76, 70, 108, 86, C.r)}
-${RR(264, 52, 56, 28, C.fb, { r: 8 })}${T(292, 71, "b", { mono: true, bold: true })}${AR(264, 70, 232, 86, C.b)}
-${T(170, 150, "透過 b 加了 3，用 a 看也會看到 3", { size: 12, fill: C.r, bold: true })}${T(170, 174, "要真的複製一份：b = a.copy()", { size: 12, fill: C.g, bold: true })}`, 190),
-});
 const TAG_CARD = {
 5: `<div class="card"><h2>進階補充：變數其實更像「名牌」</h2>
   <p>盒子的比喻很好入門，但更精確的說法是：<b>變數是貼在資料上的名牌</b>。<span class="k">x = 23</span> 是把「x」這張名牌貼在 23 上。</p>

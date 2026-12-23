@@ -45,7 +45,7 @@ main{padding:12px 16px calc(110px + env(safe-area-inset-bottom))}
 .ring{flex:0 0 auto}
 .card.cont{background:var(--card)}
 .card.cont .ct{font-size:20px;font-weight:800;line-height:1.45;margin:4px 0 10px}
-.thumb{border-radius:16px;overflow:hidden;margin:6px 0 4px}
+.thumb{border-radius:9px;overflow:hidden;margin:6px 0 4px}
 .thumb svg{display:block;width:100%;height:auto}
 .chgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
 .chcard{text-align:left;background:var(--card);border:1px solid rgba(255,255,255,.05);border-radius:20px;padding:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
@@ -90,7 +90,7 @@ details.howto{padding:16px 20px}
 /* 生活比喻 */
 .card.analogy{background:linear-gradient(170deg,#1f2e25 0%,#202023 60%);border:1px solid rgba(52,199,89,.25)}
 .tagline{border-radius:999px;padding:2px 12px;margin-bottom:12px;font-size:12.5px;letter-spacing:.06em}
-.afig svg,.fig svg,.thumb svg{border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.afig svg,.fig svg,.thumb svg{border-radius:9px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .fig .cap{font-size:12.5px;margin-top:8px}
 
 /* 提示框：左側色帶 */
