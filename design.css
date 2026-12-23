@@ -172,9 +172,9 @@ table.t th{font-size:13px;letter-spacing:.04em}
 }
 
 /* v4.0：課程插畫 */
-.art{position:relative;margin:4px 0 12px;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.3);background:#86c3cd}
+.art{position:relative;container-type:inline-size;margin:4px 0 12px;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.3);background:#86c3cd}
 .thumb .art{margin:0}
 .art img{display:block;width:100%;height:auto}
-.art-say{position:absolute;max-width:46%;background:#fff;color:#1b2b3a;border:2px solid #1b2b3a;border-radius:16px;padding:5px 12px;font-size:clamp(13px,4vw,20px);font-weight:800;line-height:1.35;box-shadow:2px 3px 0 #1b2b3a}
+.art-say{position:absolute;max-width:40%;background:#fff;color:#1b2b3a;border:2px solid #1b2b3a;border-radius:16px;padding:5px 12px;font-size:clamp(13px,4.3cqw,24px);text-wrap:balance;font-weight:800;line-height:1.35;box-shadow:2px 3px 0 #1b2b3a}
 .art-say.tl{left:10px;top:10px}.art-say.tr{right:12px;top:10px}.art-say.ml{left:10px;top:42%}.art-say.mr{right:12px;top:42%}
-.art-code{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);box-sizing:border-box;background:rgba(20,34,46,.9);color:#d9fbf6;border-radius:9px;padding:3px 11px;font:700 clamp(13px,3.7vw,18px)/1.6 "SF Mono",Menlo,Consolas,"PingFang TC",monospace;white-space:pre-wrap}
+.art-code{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);box-sizing:border-box;background:rgba(20,34,46,.9);color:#d9fbf6;border-radius:9px;padding:3px 11px;font:700 clamp(13px,3.8cqw,21px)/1.6 "SF Mono",Menlo,Consolas,"PingFang TC",monospace;white-space:pre-wrap}
