@@ -47,6 +47,39 @@ const PROP = {
 };
 /* 把字元圖畫成像素：q 一格多大、pal 換色、flip 左右翻 */
 const PX = (rows, x, y, q, o = {}) => { const by = {}, W = rows[0].length; rows.forEach((r, j) => { for (let i = 0; i < W;) { const c = r[i]; let n = 1; while (r[i + n] === c) n++; if (c !== ".") (by[c] = by[c] || []).push(`M${i},${j}h${n}v1h-${n}z`); i += n; } }); return `<g transform="translate(${x} ${y}) scale(${o.flip ? -q : q} ${q})${o.flip ? ` translate(${-W} 0)` : ""}" shape-rendering="crispEdges">${Object.entries(by).map(([c, d]) => `<path fill="${(o.pal || {})[c] || ("TEeAarGgLHs".includes(c) ? `var(--p${c},${PAL[c]})` : PAL[c])}" d="${d.join("")}"/>`).join("")}</g>`; };
+/* 底部選單的小人：每個主題一套造型。pal 換色、over 疊在女主角身上的配件（列號: 字元圖）、其餘是夥伴和道具 */
+const SKIN = {
+  light: { pal: {}, over: {}, err: [SLM, 4, 12, 1.4], set: [BOT, 2, 7, 1.1], prop: PROP },
+  dark: {
+    pal: { K: "#1a1013", W: "#fdf7f6", H: "#d3bfc0", T: "#a98f93", E: "#8e1220", e: "#ff5a5f", w: "#54464c", s: "#3c3136", A: "#54464c", a: "#2f262a", r: "#e2303f", M: "#96182a", N: "#54464c", B: "#6b1a28", I: "#fff1ea", Y: "#f0c27a", y: "#a87b35" },
+    over: { 0: "....KKNNNNNNNKK.....", 1: "...KNNNNNNNNNNNK....", 2: "..KNNNNNNNNNNNNNK...", 3: ".KKrrrrrrrrrrrrrrKK.", 14: "...KrrrrrrrrrrrrKKK.", 15: "...KMrrrrrrrrrrMrrrK", 16: "....KKMrrMKKKKKMrrrK", 17: ".......KrrK....KMrrK", 18: ".......KMMK.....KKK." },
+    err: [["....KKKKKK....", "..KKWWWWWWKK..", ".KWWWWWWWWWWK.", ".KWWWWWWWWWWK.", "KWWrrWWWWrrWWK", "KWWrrWWWWrrWWK", "KWWWWWKKWWWWWK", "KWWWWWKKWWWWWK", "KWWWWWWWWWWWWK", "KWHWWWHHWWWHWK", "KHKHHKKKKHHKHK", ".K.KK....KK.K."], 2, 9, 1.4],
+    set: [["KK........KK..", "KNK......KNK..", "KNNKKKKKKNNK..", "KNNNNNNNNNNK..", "KNYYNNNNYYNK..", "KNYKNNNNKYNK..", "KNNNNrrNNNNK..", ".KKNNNNNNKK.KK", "..KrrrrrrK.KNK", "..KNNYYNNK.KNK", ".KNNNNNNNNKNNK", ".KNNNNNNNNNNK.", ".KWWKNNKWWNK..", ".KKKKKKKKKK..."], 1, 7, 1.35],
+    prop: {
+      house: ["KKKKKKKKKKK", "KrrrrrrrrrK", ".KKrKKKrKK.", ".KrrrrrrrK.", ".KKrKKKrKK.", "..KrK.KrK..", "..KrK.KrK..", "..KrK.KrK..", "..KKK.KKK.."],
+      book: ["KKKKKKKKKK", "KrrrrrrrrK", "KrrYYYYrrK", "KrrYrrYrrK", "KrrYYYYrrK", "KrrrrrrrrK", "KIIIIIIIIK", "KKKKKKKKKK"],
+      pencil: ["......KK.", ".....KWWK", "....KWWrK", "...KWWrK.", "..KWWrK..", "..KWrK...", ".KYKK....", "KYK......", "KK......."],
+      sign: ["KYKKKKKKKYK", "KYIIKIKIIYK", "KYIKIIIKIYK", "KYIKIIIKIYK", "KYIIKIKIIYK", "KYKKKKKKKYK"],
+      bang: ["KKKK", "KrrK", "KrrK", "KrrK", "KKKK", "KrrK", "KKKK"], gear: PROP.gear,
+    },
+  },
+  cyber: {
+    pal: { K: "#05080e", W: "#f2fdff", H: "#9fe6f2", T: "#ff5c9a", E: "#0a6a86", e: "#2de2ee", w: "#46566f", s: "#33415a", A: "#46566f", a: "#2a3549", r: "#fcee21", M: "#ff2e63", N: "#46566f", B: "#1f9fb0", Y: "#fcee21", y: "#a59a00", c: "#2de2ee", d: "#0b5566", V: "#19c9dc", I: "#f2fdff" },
+    over: { 0: "......YYYYYYYY......", 1: "....YY........YY....", 2: "...Y............Y...", 7: "KKK..............KKK", 8: "KYK.KKKKKKKKKKKK.KYK", 9: "KcK.VVWVVVVVVVVV.KcK", 10: "KcK.VWVVVVVVVVVV.KcK", 11: "KYK.KKKKKKKKKKKK.KYK", 12: "KKK..............KKK", 14: "....KYYYYYYYYYYK....", 16: "....Y....cc.........", 17: "....Y....cc.........", 18: ".........cc.........", 19: ".........cc........." },
+    lift: { 5: "....KKKKKKKKKKKK....", 6: "....VVWVVVVVVVVV....", 7: "KKK.KKKKKKKKKKKK.KKK", 8: "KYK..............KYK", 9: "KcK..............KcK", 10: "KcK..............KcK", 11: "KYK..............KYK" },
+    err: [["....c....c....", ".....K..K.....", "...KKMMMMKK...", "K.KMMMMMMMMK.K", ".KMMccMMccMMK.", ".KMMccMMccMMK.", "KKMMMMMMMMMMKK", ".KMKcKccKcKMK.", ".KMMKKKKKKMMK.", "K.KMMMMMMMMK.K", "...KKMMMMKK...", "..K..K..K..K.."], 2, 9, 1.4],
+    set: [["YYYYY......YYYYY", "..K..........K..", "..KKKKKKKKKKKK..", ".KNNNNNNNNNNNNK.", "KNNNKKKKKKKKNNNK", "KNNKcWccccccKNNK", "KNNKccccccccKNNK", "KNNNKKKKKKKKNNNK", ".KNNNYYNNYYNNNK.", "..KKKKKKKKKKKK..", "....cc....cc....", "....cc....cc....", ".....c....c....."], 1, 9, 1.15],
+    prop: {
+      house: ["....M....", "....K....", "..KKKKK..", "..KcNYK..", "..KNNNKKK", "..KYNcKcK", "..KNNNKNK", "..KcNYKYK", "..KKKKKKK"],
+      book: ["KKKKKKKKKK", "KddddddddK", "KdcddcccdK", "KdccdddddK", "KdcddccddK", "KddddddddK", "KKKKKKKKKK"],
+      pencil: ["......ccc", ".....cWc.", "....cWc..", "...cWc...", "..cWc....", ".KYK.....", "KYK......", "KK......."],
+      sign: ["ccccccccccc", "cddWdddWddc", "cdWdddddWdc", "cdWdddddWdc", "cddWdddWddc", "ccccccccccc"],
+      bang: ["KKKK", "KMMK", "KMMK", "KMMK", "KKKK", "KMMK", "KKKK"], gear: ["...K...", ".KKcKK.", ".KcccK.", "KccKccK", ".KcccK.", ".KKcKK.", "...K..."],
+    },
+  },
+};
+/* 穿上主題造型的女主角：先把配件疊到字元圖上，再畫 */
+const DRESS = (sk, x, y, o = {}) => { const ov = { ...sk.over, ...(o.eye === "happy" ? sk.lift : {}) }, rows = [...HEAD, ...EYES[o.eye || "open"], ...JAW(o.o), ...BODY[o.arm || "stand"], ...LEGS[o.leg || "stand"]].map((r, j) => ov[j] ? [...r].map((c, i) => ov[j][i] === "." ? c : ov[j][i]).join("") : r); return PX(o.head ? rows.slice(0, 15) : rows, x, y, 1, { pal: sk.pal }); };
 const HERO = (x, y, q, o = {}) => PX([...HEAD, ...EYES[o.eye || "open"], ...JAW(o.o), ...BODY[o.arm || "stand"], ...LEGS[o.leg || "stand"]], x, y, q, o);
 const shade = (x, y, w) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${(w * .18).toFixed(1)}" fill="#0b3a46" opacity=".22"/>`;
 const MEI = { W: "#a9714f", H: "#7d4c33", T: "#5e3725", A: "#ee8d84", a: "#bf5a54", e: "#8a5a3a", E: "#43291b", r: "#f6c453" };
@@ -58,7 +91,7 @@ const K = s => s.split(" ").map(k => { const m = k.match(/^(.+)~([\d.]+)$/); ret
 
 return {
 /* 介面也會用到的像素角色 */
-PIXEL: { HERO, PX, BOT, SLM, PROP, shade, HEADS: [...HEAD, ...EYES.open, ...JAW()] },
+PIXEL: { HERO, PX, BOT, SLM, SKIN, DRESS, shade },
 BODY_FIG: {
 flow: D(156, 1, "電腦一定從第 1 行開始，一行一行往下做",
   `${dark(12, 20, 104, 66)}${dots(24, 32)}${C(22, 54, 'print("A")', { z: 13 })}${C(22, 74, 'print("B")', { z: 13 })}${ar("M122,53 L136,53", "r")}

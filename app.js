@@ -103,13 +103,16 @@ function heroTrack(p) {
     ${PIXEL.shade(x + 25, y + 1, 18)}${PIXEL.HERO(x.toFixed(1), y - 62, 2.5, p >= 1 ? { arm: "wide", eye: "happy" } : { arm: "reach", leg: "w2" })}</svg>`;
 }
 const PIC = { hero: () => PIXEL.HERO(0, 0, 1, { eye: "happy" }), walk: () => PIXEL.HERO(0, 0, 1, { arm: "wide", leg: "jump" }), bot: () => PIXEL.PX(PIXEL.BOT, 2, 7, 1), slime: () => PIXEL.PX(PIXEL.SLM, 1, 11, 1.35) };
-/* 底部選單：像素小人拿不同道具（on＝目前這頁，會跳起來） */
+/* 底部選單：像素小人拿不同道具，造型跟著主題換（on＝目前這頁，會跳起來） */
+const skin = () => PIXEL.SKIN[document.documentElement.dataset.theme] || PIXEL.SKIN.light;
 const NAVPIC = (k, on) => {
-  const { HERO, PX, BOT, SLM, PROP } = PIXEL, H = (x, o = {}) => HERO(x, 1, 1, { eye: on ? "happy" : "open", leg: on ? "jump" : "stand", ...o });
-  const g = { home: () => H(0) + PX(PROP.house, 18, 18, 1), lessons: () => H(4) + PX(PROP.book, 9, 17, 1), play: () => H(1, { arm: "reach" }) + PX(PROP.pencil, 18, 10, 1),
-    symbols: () => H(4) + PX(PROP.sign, 8.5, 17, 1), errors: () => PX(SLM, 4, on ? 10 : 12, 1.4) + PX(PROP.bang, 21, 1, 1.6), settings: () => PX(BOT, 2, 7, 1.1) + PX(PROP.gear, 18.5, 1, 1.35) }[k];
+  const { PX, DRESS } = PIXEL, S = skin(), P = (n, x, y, q = 1) => PX(S.prop[n], x, y, q, { pal: S.pal }), H = (x, o = {}) => DRESS(S, x, 1, { eye: on ? "happy" : "open", leg: on ? "jump" : "stand", ...o });
+  const pal = ([r, x, y, q]) => PX(r, x, on ? y - 2 : y, q, { pal: S.pal });
+  const g = { home: () => H(0) + P("house", 17.5, 17.5), lessons: () => H(4) + P("book", 9, 17), play: () => H(1, { arm: "reach" }) + P("pencil", 18, 9),
+    symbols: () => H(4) + P("sign", 8.5, 17), errors: () => pal(S.err) + P("bang", 21, 0, 1.6), settings: () => pal(S.set) + P("gear", 18.5, 0, 1.35) }[k];
   return `<svg class="pn" viewBox="0 0 28 27" aria-hidden="true">${g()}</svg>`;
 };
+const drawLogo = () => { $("#logo").innerHTML = `<svg viewBox="0 0 20 15" aria-hidden="true">${PIXEL.DRESS(skin(), 0, 0, { head: 1 })}</svg>`; };
 const PT = (t, k = "hero") => `<h1 class="ptitle"><span>${t}</span><svg viewBox="0 0 20 25" aria-hidden="true">${PIC[k]()}</svg></h1>`;
 
 /* ---------- 頁面：總覽 ---------- */
@@ -573,7 +576,7 @@ window.addEventListener("offlineprogress", () => {
   const o = window.offlineState;
   if (!pyReady && o.total) { if (o.ok) setStatus("ok", "可離線使用"); else if (o.done < o.total) setStatus("load", `下載中 ${o.done}/${o.total}`); }
 });
-$("#logo").innerHTML = `<svg viewBox="0 0 20 15" aria-hidden="true">${PIXEL.PX(PIXEL.HEADS, 0, 0, 1)}</svg>`;
+drawLogo(); window.addEventListener("themechange", drawLogo);
 setPlat(state.plat);
 render();
 /* 剛自動更新完，顯示一下提示 */

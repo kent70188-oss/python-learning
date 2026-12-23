@@ -267,8 +267,8 @@ details,.res,.srclink,.rmms{background:var(--card2)}
 @media(prefers-reduced-motion:reduce){.nav.on svg.pn{animation:none}}
 main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 .toast{bottom:calc(98px + env(safe-area-inset-bottom))}
-:root[data-theme=dark] .nav svg.pn{filter:drop-shadow(1px 0 0 #fff4f2) drop-shadow(-1px 0 0 #fff4f2) grayscale(.2) opacity(.7)}
-:root[data-theme=dark] .nav.on svg.pn{filter:drop-shadow(1px 0 0 #fff4f2) drop-shadow(-1px 0 0 #fff4f2)}
+:root[data-theme=dark] .nav svg.pn{filter:drop-shadow(1px 0 0 #fff4f2) drop-shadow(-1px 0 0 #fff4f2) drop-shadow(0 1px 0 #fff4f2) drop-shadow(0 -1px 0 #fff4f2) grayscale(.15) opacity(.78)}
+:root[data-theme=dark] .nav.on svg.pn{filter:drop-shadow(1px 0 0 #fff4f2) drop-shadow(-1px 0 0 #fff4f2) drop-shadow(0 1px 0 #fff4f2) drop-shadow(0 -1px 0 #fff4f2)}
 
 /* =====================================================================
    賽博＝霓虹科技風：黑底格線、螢光黃＋青＋洋紅、切角面板、錯位字、斜紋進度
@@ -392,8 +392,8 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
   & :is(.trace .btn.gray,.pg .btn.gray,.pg-pad button){background:#101b28;border-color:#2de2ee}
 }
 :root[data-theme=cyber] :is(.runbox,.anat,.trace,.editor,.out,.pz-line,.sym .s){--text:#ecf7fa;--muted:#a3bccb;--line:#20364a;--accent:#2de2ee;--onaccent:#00191c;--pink:#ff8fab;--redt:#ff8fab;--green:#4dffb0;--yellow:#fcee21;--card:#0d121b;--card2:#152030;--kbg:#12303b;--kfg:#7df3fb;--edge:#1f7f8c;--off:#8fa9b9}
-:root[data-theme=cyber] .nav svg.pn{filter:drop-shadow(1px 0 0 #7df3fb) drop-shadow(-1px 0 0 #7df3fb) grayscale(.3) opacity(.65)}
-:root[data-theme=cyber] .nav.on svg.pn{filter:drop-shadow(1px 0 0 #fcee21) drop-shadow(-1px 0 0 #fcee21)}
+:root[data-theme=cyber] .nav svg.pn{filter:drop-shadow(1px 0 0 #3c8f9c) drop-shadow(-1px 0 0 #3c8f9c) drop-shadow(0 1px 0 #3c8f9c) drop-shadow(0 -1px 0 #3c8f9c) grayscale(.15) opacity(.8)}
+:root[data-theme=cyber] .nav.on svg.pn{filter:drop-shadow(1px 0 0 #fcee21) drop-shadow(-1px 0 0 #fcee21) drop-shadow(0 1px 0 #fcee21) drop-shadow(0 -1px 0 #fcee21)}
 @media(min-width:700px){:root[data-theme=cyber]{& .hero,& .lhero{margin-left:0;margin-right:0}& .hero:has(.track){min-height:440px}& .ptitle{font-size:40px}& .lhero h1{font-size:40px}}}
 .themes .t-cyber i{background-image:url(art/cyber/scene.webp)}
 :root[data-theme=dark] .lhero .goal b{color:var(--c)}
