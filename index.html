@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-title" content="Python 入門">
 <meta name="theme-color" content="#0f5f66">
 <script>
-/* 外觀：淺色（水彩漫畫）／深色（像素遊戲：黑紅 dark、紫夜 night）／跟隨手機（先設定好再畫畫面，才不會閃一下） */
+/* 外觀：淺色（水彩漫畫）／深色（黑紅電影海報）／賽博（霓虹科技）／跟隨手機（先設定好再畫畫面，才不會閃一下） */
 const DARKQ = matchMedia("(prefers-color-scheme: dark)");
 const themePref = () => { try { return JSON.parse(localStorage.getItem("pyl_theme")) || "auto"; } catch (e) { return "auto"; } };
-function applyTheme() { const p = themePref(), dark = p === "dark" || p === "night" || (p === "auto" && DARKQ.matches); document.documentElement.dataset.theme = dark ? "dark" : "light"; document.documentElement.dataset.pal = !dark ? "" : p === "night" ? "night" : "red"; document.documentElement.style.colorScheme = dark ? "dark" : "light"; document.querySelector('meta[name="theme-color"]').content = !dark ? "#0f5f66" : p === "night" ? "#1b1942" : "#140a0c"; dispatchEvent(new Event("themechange")); }
+function applyTheme() { const p = themePref(), dark = p === "dark" || (p === "auto" && DARKQ.matches); const cy = p === "cyber"; document.documentElement.dataset.theme = cy ? "cyber" : dark ? "dark" : "light"; document.documentElement.style.colorScheme = dark || cy ? "dark" : "light"; document.querySelector('meta[name="theme-color"]').content = cy ? "#06080d" : dark ? "#0b0809" : "#0f5f66"; dispatchEvent(new Event("themechange")); }
 function setTheme(p) { try { localStorage.setItem("pyl_theme", JSON.stringify(p)); } catch (e) {} applyTheme(); }
 applyTheme(); DARKQ.addEventListener("change", applyTheme);
 </script>
@@ -25,7 +25,7 @@ window.APP_FILES = ["./", "index.html", "style.css", "design.css", "theme.css", 
 window.PY_FILES = ["pyodide/pyodide.js", "pyodide/pyodide.mjs", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json", "pyodide/package.json", "pyodide/pygame_ce-2.5.7-cp314-cp314-pyemscripten_2026_0_wasm32.whl"];
 /* 插畫另外存，網站更新版本時不用重新下載；換圖時把編號加 1 */
 const ART_CACHE = "pyl-art-1";
-window.ART_FILES = [...Array.from({ length: 24 }, (_, i) => `art/${i}.webp`), ...[1, 2, 3, 4, 5].flatMap(i => [`art/bg${i}.webp`, `art/px/bg${i}.png`]), ...Array.from({ length: 24 }, (_, i) => `art/px/${i}.png`), "art/px/wall.png", "art/px/scene.png", ...Array.from({ length: 24 }, (_, i) => `art/pr/${i}.png`), ...[1, 2, 3, 4, 5].map(i => `art/pr/bg${i}.png`), "art/pr/wall.png", "art/pr/scene.png", "font/pixel.woff2"];
+window.ART_FILES = ["art", "art/dark"].flatMap(d => [...Array.from({ length: 24 }, (_, i) => `${d}/${i}.webp`), ...[1, 2, 3, 4, 5].map(i => `${d}/bg${i}.webp`)]).concat(Array.from({ length: 24 }, (_, i) => `art/cyber/${i}.webp`), "art/cyber/hero.webp", "art/cyber/scene.webp", "font/tech.woff2", "art/dark/hero.webp", "art/dark/scene.webp", "font/serif.woff2");
 const PY_CACHE = "pyl-pyodide-315.0.8";
 const appCache = () => "pyl-app-" + window.APP_VER;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

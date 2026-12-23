@@ -93,11 +93,11 @@ const chapterOf = i => CHAPTERS.findIndex(c => i >= c.from && i <= c.to);
 const chDone = c => { let t = 0, d = 0; for (let i = c.from; i <= Math.min(c.to, LESSONS.length - 1); i++) { t++; if (state.done.includes(i)) d++; } return [d, t]; };
 const RING = (pct, size = 88, col = "var(--accent)") => { const r = size / 2 - 7, L = 2 * Math.PI * r; return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="ring"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="var(--line)" stroke-width="8" fill="none"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${col}" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - pct)}" transform="rotate(-90 ${size / 2} ${size / 2})"/><text x="50%" y="54%" text-anchor="middle" font-size="${size / 4.4}" font-weight="800" fill="var(--text)">${Math.round(pct * 100)}%</text></svg>`; };
 
-/* 像素小人：首頁進度路線、頁面標題旁的小角色 */
+/* 像素小人：首頁進度路線（淺色版）、頁面標題旁的小角色 */
 function heroTrack(p) {
-  const dk = document.documentElement.dataset.theme === "dark", red = document.documentElement.dataset.pal === "red", x0 = 24, x1 = 296, x = x0 + (x1 - x0 - 24) * p, y = 96;
+  const x0 = 24, x1 = 296, x = x0 + (x1 - x0 - 24) * p, y = 96;
   const stops = CHAPTERS.slice(0, -1).map(c => (Math.min(c.to, LESSONS.length - 1) + 1) / LESSONS.length).map(q => `<circle cx="${(x0 + (x1 - x0) * q).toFixed(1)}" cy="${y}" r="4.5" fill="${q <= p + .001 ? "#f6c453" : "#fff"}" stroke="#14303d" stroke-width="1.5"/>`).join("");
-  return `<svg class="track" viewBox="0 0 340 116" aria-hidden="true"><path d="M0,88 Q60,80 130,87 T270,85 T340,88 V116 H0Z" fill="${dk ? (red ? "#0a0608" : "#0e2c40") : "var(--b2)"}"/><path d="M0,90 Q60,82 130,89 T270,87 T340,90" fill="none" stroke="${dk ? (red ? "#e22c3a" : "#30c4a0") : "#7fe3cf"}" stroke-width="3"/>
+  return `<svg class="track" viewBox="0 0 340 116" aria-hidden="true"><path d="M0,88 Q60,80 130,87 T270,85 T340,88 V116 H0Z" fill="var(--b2)"/><path d="M0,90 Q60,82 130,89 T270,87 T340,90" fill="none" stroke="#7fe3cf" stroke-width="3"/>
     <path d="M${x0},${y} H${x1}" stroke="#14303d" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M${x0},${y} H${(x0 + (x1 - x0) * p).toFixed(1)}" stroke="#ff8a7a" stroke-width="4.5" stroke-linecap="round"/>${stops}
     <path d="M302,98 V44" stroke="#14303d" stroke-width="3" stroke-linecap="round"/><path d="M303,45 l24,9 l-24,10Z" fill="#e8594c" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>
     ${PIXEL.shade(x + 25, y + 1, 18)}${PIXEL.HERO(x.toFixed(1), y - 62, 2.5, p >= 1 ? { arm: "wide", eye: "happy" } : { arm: "reach", leg: "w2" })}</svg>`;
@@ -123,7 +123,7 @@ function homePage() {
   return `
   <div class="hero">
     <div class="hero-row"><div class="hero-txt"><div class="eyebrow">學習進度</div><div class="hero-big">${d}<span> / ${n} 課</span></div><div class="label">${d === 0 ? "從第 0 課開始吧！" : d === n ? "全部完成了，太強了！" : "繼續保持，一次一小步。"}</div></div>${RING(d / n, 76)}</div>
-    ${heroTrack(d / n)}
+    ${heroTrack(d / n)}<div class="hline" style="--p:${Math.round(d / n * 100)}%"><i></i>${Math.round(d / n * 100)}%</div>
   </div>
   <div class="card cont">
     <div class="eyebrow" style="color:${ch.c}">第 ${ci + 1} 章・${ch.n}</div>
@@ -174,8 +174,8 @@ function settingsPage() {
   const link = (n, u) => `<a class="srclink" href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(u)}</span></a>`;
   const mis = [...new Set(MISTAKES.flatMap(m => m.src))];
   return `${PT("設定", "bot")}
-  <div class="card"><h2>外觀</h2><p class="label" style="margin-top:0">兩種畫風：淺色是水彩漫畫，深色是像素遊戲。選「跟隨手機」時，白天用水彩、手機變深色就換成像素黑紅。</p>
-    <div class="themes">${[["light", "水彩・淺色"], ["dark", "像素・黑紅"], ["night", "像素・紫夜"], ["auto", "跟隨手機"]].map(([k, t]) => `<button class="t-${k} ${themePref() === k ? "on" : ""}" onclick="setTheme('${k}');render()"><i></i>${t}</button>`).join("")}</div></div>
+  <div class="card"><h2>外觀</h2><p class="label" style="margin-top:0">三種畫風：水彩漫畫、黑紅電影海報、賽博霓虹科技。選「跟隨手機」時，手機是淺色就用水彩，變深色就用黑紅。</p>
+    <div class="themes">${[["light", "淺色・水彩"], ["dark", "深色・黑紅"], ["cyber", "深色・賽博"], ["auto", "跟隨手機"]].map(([k, t]) => `<button class="t-${k} ${themePref() === k ? "on" : ""}" onclick="setTheme('${k}');render()"><i></i>${t}</button>`).join("")}</div></div>
   <div class="card"><h2>顯示模式</h2><p class="label" style="margin-top:0">課程裡「怎麼打字、按哪裡」的說明會依照這裡的選擇顯示手機版或電腦版。</p>
     <div class="row"><button class="btn ${state.plat === "m" ? "" : "gray"}" onclick="setPlat('m');render()">手機版</button><button class="btn ${state.plat === "d" ? "" : "gray"}" onclick="setPlat('d');render()">電腦版</button></div></div>
   <div class="card"><h2>版本與離線使用</h2><p style="margin-top:0">目前版本 v${window.APP_VER}。有網路時打開會自動檢查並更新到最新版。</p>
