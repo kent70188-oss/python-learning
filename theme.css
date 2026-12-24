@@ -425,3 +425,18 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 :root:is([data-theme=dark],[data-theme=cyber]) :is(.chcard,.chlist,.updrow){border-radius:14px;clip-path:none;overflow:hidden}
 :root[data-theme=cyber]{& .btn.gray{background:#101b28}& .btn.gray:active{background:#1b3a4a}& .updrow{background:linear-gradient(180deg,#0f1622,#0b1018)}}
 :root:is([data-theme=dark],[data-theme=cyber]) details.card{border-radius:14px;clip-path:none}:root[data-theme=cyber] details.card{background:linear-gradient(180deg,#0f1622,#0b1018)}
+/* 黑紅、賽博：卡片、標題、標籤、插畫、小元件也全部圓角 */
+:root:is([data-theme=dark],[data-theme=cyber]){
+  & .card,& .art,& .dg,& .thumb,& .anat,& .trace,& .prac,& .ex,& .res,& .chk,& .static-note,& .hero-txt,& .chhead{border-radius:14px;clip-path:none}
+  & .note,& .toast,& .tr-code,& .tr-out,& .tr-say,& .sect-title,& .ptitle+.label,& .sym .s{border-radius:12px;clip-path:none}
+  & .art-say,& .art-code,& .ab,& .ac{border-radius:10px;clip-path:none}
+  & .logo,& .litem .num{border-radius:10px;clip-path:none}
+  & .ver,& .pyst,& .badge,& .newdot,& .nexttag,& .tagline,& .lhero .goal b,& .bar,& .bar>div,& .lprog,& .lprog div,& .hline i{border-radius:999px;clip-path:none}
+  & .key,& .k,& .ak i,& .art u,& .al mark,& .abox,& .abox span{border-radius:5px}
+  & .dot,& .dots i,& .an,& .hero .ring{border-radius:50%;clip-path:none}
+}
+:root[data-theme=dark] .logo{border-radius:50%}
+:root[data-theme=cyber]{& .card{background:linear-gradient(180deg,#0f1622,#0b1018)}& .litem .num{background:none}& .ptitle{border-left:0;padding-left:20px;position:relative}& .ptitle::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:8px;border-radius:4px;background:#fcee21}}
+:root[data-theme=cyber]{& .card::before{left:18px!important;border-radius:0 0 4px 4px}& .card h2::before{width:6px;border-radius:3px;background:#2de2ee}}
+:root:is([data-theme=dark],[data-theme=cyber]) .ptag{border-radius:6px}
+:root[data-theme=dark]{& .ptitle{border-radius:12px;border-bottom:0}& .litem.next{border-radius:10px}}
