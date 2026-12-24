@@ -413,3 +413,15 @@ main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 .apx{display:none;position:absolute}:root:not([data-theme=dark],[data-theme=cyber]) .a16{display:block;left:33%;top:21%;width:13%}:root[data-theme=dark] .a17{display:block;right:7%;top:36%;width:20%}
 /* 第 10 課賽博插畫的臉在右邊，牌子往下放才不會擋到 */
 :root[data-theme=cyber] .art [style*="--no10"]{top:62%!important}
+/* 黑紅、賽博：所有按鍵改圓角（和水彩版一致） */
+:root:is([data-theme=dark],[data-theme=cyber]){
+  & .btn{border-radius:14px;clip-path:none}
+  & .toc button{border-radius:999px;clip-path:none;padding:6px 14px;margin-right:0}
+  & .symbar button,& .pg-pad button,& .opt,& .pz-line,& .pz-ans,& .themes button,& details,& .rmms,& .srclink,& .search{border-radius:12px;clip-path:none}
+  & .runbox,& .editor{border-radius:14px;clip-path:none}
+}
+:root[data-theme=dark] .toc button{border:1px solid #7d2a36;background:rgba(11,8,9,.6)}
+:root[data-theme=cyber] .toc button{background-image:none}
+:root:is([data-theme=dark],[data-theme=cyber]) :is(.chcard,.chlist,.updrow){border-radius:14px;clip-path:none;overflow:hidden}
+:root[data-theme=cyber]{& .btn.gray{background:#101b28}& .btn.gray:active{background:#1b3a4a}& .updrow{background:linear-gradient(180deg,#0f1622,#0b1018)}}
+:root:is([data-theme=dark],[data-theme=cyber]) details.card{border-radius:14px;clip-path:none}:root[data-theme=cyber] details.card{background:linear-gradient(180deg,#0f1622,#0b1018)}
